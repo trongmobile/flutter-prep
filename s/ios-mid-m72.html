@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz iOS Middle: App ngân hàng có nút sao chép mã OTP hoặc số tài khoản vào clipboard. Nếu chỉ viết UIPastebo…</title>
+<meta name="description" content="Gán trực tiếp UIPasteboard.general.string khiến dữ liệu nhạy cảm nằm vô thời hạn trong clipboard và mặc định được đồng bộ qua Universal Clipboard (Handoff) t…">
+<link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-mid-m72.html">
+<meta name="theme-color" content="#0b1220">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mobile Interview">
+<meta property="og:title" content="Quiz iOS Middle: App ngân hàng có nút sao chép mã OTP hoặc số tài khoản vào clipboard. Nếu chỉ viết UIPastebo…">
+<meta property="og:description" content="Câu trắc nghiệm 4 đáp án — bạn chọn đúng không? Làm thử và xem giải thích chi tiết.">
+<meta property="og:url" content="https://trongmobile.github.io/flutter-prep/s/ios-mid-m72.html">
+<meta property="og:image" content="https://trongmobile.github.io/flutter-prep/assets/og-ios.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="vi_VN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 3h10a5 5 0 0 1 5 5v5a5 5 0 0 1-5 5h-7l-4.2 3.4a.6.6 0 0 1-1-.47V17.6A5 5 0 0 1 2 13V8a5 5 0 0 1 5-5z' fill='%233fb8d6'/%3E%3Cpath d='M7.5 8l3 2.5-3 2.5M12.5 13h4' fill='none' stroke='%230b1220' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/styles.css">
+<script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
+<script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Middle","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/middle/"},{"@type":"ListItem","position":5,"name":"App ngân hàng có nút sao chép mã OTP hoặc số tà…","item":"https://trongmobile.github.io/flutter-prep/s/ios-mid-m72.html"}]}</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path class="brand-mark-bubble" d="M7 3h10a5 5 0 0 1 5 5v5a5 5 0 0 1-5 5h-7l-4.2 3.4a.6.6 0 0 1-1-.47V17.6A5 5 0 0 1 2 13V8a5 5 0 0 1 5-5z"/><path class="brand-mark-prompt" d="M7.5 8l3 2.5-3 2.5M12.5 13h4"/></svg>Interview</a>
+    <nav class="nav" aria-label="Câu hỏi phỏng vấn theo nền tảng">
+      <a href="../phong-van/flutter/">Flutter</a>
+      <a href="../phong-van/android/">Android</a>
+      <a href="../phong-van/ios/" class="active" aria-current="page">iOS</a>
+      <a href="../phong-van/react-native/">React Native</a>
+    </nav>
+    <div class="topbar-actions"><a class="btn btn-primary static-cta" href="../#/ios">Mở app ôn luyện</a></div>
+  </div>
+</header>
+<main class="page static-page">
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="../">Trang chủ</a> <span class="crumb-sep">›</span> <a href="../phong-van/">Câu hỏi phỏng vấn</a> <span class="crumb-sep">›</span> <a href="../phong-van/ios/">iOS</a> <span class="crumb-sep">›</span> <a href="../phong-van/ios/middle/">Middle</a> <span class="crumb-sep">›</span> <span aria-current="page">App ngân hàng có nút sao chép mã OTP hoặc số tà…</span>
+</nav>
+
+<article class="card question-page rank-amber">
+  <div class="quiz-tags"><span class="tag">iOS</span><span class="rank-tag rank-amber">Middle</span><a class="tag" href="../phong-van/ios/chu-de/security/">Security</a><span class="tag">Quiz trắc nghiệm</span></div>
+  <h1 class="question-title">App ngân hàng có nút sao chép mã OTP hoặc số tài khoản vào clipboard. Nếu chỉ viết <code>UIPasteboard.general.string = otp</code>, vấn đề bảo mật nào có thể xảy ra và cách khắc phục đúng là gì?</h1>
+  
+  
+    <ol class="options static-options">
+      <li class="opt"><span class="opt-key">A</span><span class="opt-text">Mọi app khác đọc được clipboard ngầm mà hệ thống không cảnh báo; nên tạo <code>UIPasteboard(name:create:)</code> riêng để các app khác không truy cập được</span></li>
+      <li class="opt"><span class="opt-key">B</span><span class="opt-text">Chuỗi trong <code>UIPasteboard.general</code> bị sao lưu plaintext lên iCloud; nên mã hoá <code>otp</code> bằng CryptoKit trước khi gán vào thuộc tính <code>string</code></span></li>
+      <li class="opt"><span class="opt-key">C</span><span class="opt-text">Dữ liệu tự động bị xoá ngay khi app xuống nền gây lỗi khi dán; nên lưu thêm một bản sao dự phòng vào <code>UserDefaults</code> trong lúc app chạy</span></li>
+      <li class="opt"><span class="opt-key">D</span><span class="opt-text">Dữ liệu tồn tại lâu dài và có thể đồng bộ sang Mac/iPad qua Handoff; nên dùng <code>setItems(_:options:)</code> với <code>.localOnly</code> và <code>.expirationDate</code></span></li>
+    </ol>
+    <details class="reveal">
+      <summary>Xem đáp án</summary>
+      <div class="explain ok"><strong>Đáp án đúng: D</strong><div>Gán trực tiếp <code>UIPasteboard.general.string</code> khiến dữ liệu nhạy cảm nằm vô thời hạn trong clipboard và mặc định được đồng bộ qua Universal Clipboard (Handoff) tới các thiết bị Apple khác dùng chung Apple ID. Dùng <code>setItems(_:options:)</code> với <code>[.localOnly: true, .expirationDate: Date().addingTimeInterval(60)]</code> giúp giữ dữ liệu trên đúng thiết bị hiện tại và tự động xoá sau thời gian ngắn. Với <code>UIPasteboard(name:create:)</code>, từ iOS 10 pasteboard đặt tên riêng không chia sẻ được sang app ngoài app group nên người dùng không dán OTP vào app khác được (và từ iOS 16 hệ thống cũng cảnh báo khi app khác đọc clipboard chung); nếu mã hoá <code>otp</code> trước khi gán thì người dùng chỉ dán ra chuỗi mã hoá vô nghĩa; còn <code>UIPasteboard.general</code> vẫn giữ nội dung khi chuyển app chứ không tự xoá.</div></div>
+      
+    </details>
+  <div class="btn-row"><a class="btn btn-primary" href="../#/q/ios-mid-m72">Luyện câu này trong app</a></div>
+</article>
+<nav class="pager" aria-label="Câu trước, câu sau">
+  <a href="../s/ios-mid-m71.html"><span class="muted small">← Câu trước</span><span>Hàm dưới đây trích phần mã lỗi từ chuỗi log nặng khoảng 10MB rồi lưu kết quả và…</span></a>
+  <a class="pager-next" href="../s/ios-mid-m73.html"><span class="muted small">Câu sau →</span><span>Màn hình feed dùng UITableView tải ảnh bất đồng bộ trong cellForRowAt, nhưng kh…</span></a>
+</nav>
+<section class="card next-steps">
+  <h2>Ôn tiếp iOS Middle</h2>
+  <div class="btn-row">
+    <a class="btn btn-rank rank-amber" href="../phong-van/ios/middle/">Tất cả câu hỏi iOS Middle</a>
+    <a class="btn btn-ghost" href="../#/ios/quiz?rank=middle&amp;start=1">Quiz Middle 10 câu</a>
+    <a class="btn btn-ghost" href="../#/ios/interview">Phỏng vấn thử</a>
+  </div>
+</section>
+<section>
+  <div class="section-head"><h2>Cùng chủ đề Security</h2><a class="section-sub" href="../phong-van/ios/chu-de/security/">Xem tất cả →</a></div>
+  <ul class="link-list">
+    <li><a href="../s/ios-mid-q37.html">Bạn thêm đăng nhập bằng Face ID/Touch ID: gọi LAContext.evaluatePolicy, thành công thì cho vào luôn. Reviewer phản đối cách làm này. Dùng LocalAuthentication đúng cách thế nào, các lỗi cần xử lý là gì, và vì sao nên gắn với Keychain?</a> <span class="rank-tag rank-amber">Middle</span></li>
+    <li><a href="../s/ios-mid-q50.html">App có đăng nhập Google và Facebook, bị App Review từ chối vì chưa có Sign in with Apple. Khi nào Apple bắt buộc, bạn tích hợp thế nào, xử lý email ẩn (relay) ra sao, và cần kiểm tra gì khi mở lại app hoặc khi user xoá tài khoản?</a> <span class="rank-tag rank-amber">Middle</span></li>
+    <li><a href="../s/ios-mid-m43.html">App dùng Face ID để bảo vệ token như đoạn dưới. Điểm yếu chính so với việc lưu token vào Keychain bằng SecAccessControl yêu cầu sinh trắc học là gì?</a> <span class="rank-tag rank-amber">Middle</span> <span class="tag">Quiz</span></li>
+    <li><a href="../s/ios-mid-m53.html">Người dùng nhập vào ô tìm kiếm chuỗi x&#39; OR &#39;1&#39;=&#39;1. Điều gì xảy ra với đoạn code sau, và cách sửa đúng là gì?</a> <span class="rank-tag rank-amber">Middle</span> <span class="tag">Quiz</span></li>
+    <li><a href="../s/ios-mid-m64.html">Đoạn code sau mã hoá cùng một dữ liệu hai lần bằng cùng một khoá AES-GCM của CryptoKit. Nó in ra gì ở dòng đầu tiên?</a> <span class="rank-tag rank-amber">Middle</span> <span class="tag">Quiz</span></li>
+    <li><a href="../s/ios-fre-q49.html">Vì sao không nên hardcode API key hoặc secret trong code app iOS? Người ta lấy ra bằng cách nào, và cách xử lý đúng là gì?</a> <span class="rank-tag rank-green">Fresher</span></li>
+  </ul>
+</section>
+</main>
+<footer class="footer">
+  <p>Flutter · Android · iOS · React Native — câu hỏi phỏng vấn, flashcard, quiz &amp; phỏng vấn thử theo rank</p>
+  <p><a href="../phong-van/">Câu hỏi phỏng vấn</a> · <a href="../#/">Ôn luyện miễn phí</a> · <a href="../#/community">Cộng đồng &amp; góp ý</a> · <a href="../quyen-rieng-tu/">Quyền riêng tư</a></p>
+</footer>
+</body>
+</html>

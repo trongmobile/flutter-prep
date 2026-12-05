@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Câu hỏi phỏng vấn iOS Middle: Universal Links (https://shop.vn/products/42) của app lúc chạy bình thường, lúc…</title>
+<meta name="description" content="App khai báo applinks:shop.vn trong Associated Domains, và khi cài hoặc cập nhật app, iOS sẽ tải file JSON tại https://shop.vn/.well-known/apple-app-site-ass…">
+<link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-mid-q53.html">
+<meta name="theme-color" content="#0b1220">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mobile Interview">
+<meta property="og:title" content="Câu hỏi phỏng vấn iOS Middle: Universal Links (https://shop.vn/products/42) của app lúc chạy bình thường, lúc…">
+<meta property="og:description" content="Bạn trả lời được câu này không? Tự trả lời rồi xem đáp án mẫu, ôn thêm câu hỏi phỏng vấn iOS theo rank.">
+<meta property="og:url" content="https://trongmobile.github.io/flutter-prep/s/ios-mid-q53.html">
+<meta property="og:image" content="https://trongmobile.github.io/flutter-prep/assets/og-ios.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="vi_VN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 3h10a5 5 0 0 1 5 5v5a5 5 0 0 1-5 5h-7l-4.2 3.4a.6.6 0 0 1-1-.47V17.6A5 5 0 0 1 2 13V8a5 5 0 0 1 5-5z' fill='%233fb8d6'/%3E%3Cpath d='M7.5 8l3 2.5-3 2.5M12.5 13h4' fill='none' stroke='%230b1220' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/styles.css">
+<script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
+<script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Middle","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/middle/"},{"@type":"ListItem","position":5,"name":"Universal Links (https://shop.vn/products/42) c…","item":"https://trongmobile.github.io/flutter-prep/s/ios-mid-q53.html"}]}</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path class="brand-mark-bubble" d="M7 3h10a5 5 0 0 1 5 5v5a5 5 0 0 1-5 5h-7l-4.2 3.4a.6.6 0 0 1-1-.47V17.6A5 5 0 0 1 2 13V8a5 5 0 0 1 5-5z"/><path class="brand-mark-prompt" d="M7.5 8l3 2.5-3 2.5M12.5 13h4"/></svg>Interview</a>
+    <nav class="nav" aria-label="Câu hỏi phỏng vấn theo nền tảng">
+      <a href="../phong-van/flutter/">Flutter</a>
+      <a href="../phong-van/android/">Android</a>
+      <a href="../phong-van/ios/" class="active" aria-current="page">iOS</a>
+      <a href="../phong-van/react-native/">React Native</a>
+    </nav>
+    <div class="topbar-actions"><a class="btn btn-primary static-cta" href="../#/ios">Mở app ôn luyện</a></div>
+  </div>
+</header>
+<main class="page static-page">
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="../">Trang chủ</a> <span class="crumb-sep">›</span> <a href="../phong-van/">Câu hỏi phỏng vấn</a> <span class="crumb-sep">›</span> <a href="../phong-van/ios/">iOS</a> <span class="crumb-sep">›</span> <a href="../phong-van/ios/middle/">Middle</a> <span class="crumb-sep">›</span> <span aria-current="page">Universal Links (https://shop.vn/products/42) c…</span>
+</nav>
+
+<article class="card question-page rank-amber">
+  <div class="quiz-tags"><span class="tag">iOS</span><span class="rank-tag rank-amber">Middle</span><a class="tag" href="../phong-van/ios/chu-de/platform/">App lifecycle &amp; Platform</a><span class="tag">Câu hỏi phỏng vấn</span></div>
+  <h1 class="question-title">Universal Links (<code>https://shop.vn/products/42</code>) của app lúc chạy bình thường, lúc lại mở thẳng vào Safari, và có máy QA báo sau khi bấm mở bằng Safari một lần thì các link sau không tự mở app nữa. Cơ chế <code>apple-app-site-association</code> (AASA) hoạt động ra sao, những nguyên nhân nào khiến iOS fallback về Safari, và bạn xử lý nhận link lúc app vừa khởi động lẫn khi đang chạy nền thế nào?</h1>
+  <p class="muted">Tự trả lời thành tiếng trước, rồi mới xem đáp án mẫu nhé.</p>
+  <details class="reveal">
+      <summary>Xem đáp án mẫu</summary>
+      <div class="model-answer">
+        <div class="answer-text">App khai báo <code>applinks:shop.vn</code> trong Associated Domains, và khi cài hoặc cập nhật app, iOS sẽ tải file JSON tại <code>https://shop.vn/.well-known/apple-app-site-association</code> (không đuôi <code>.json</code>, <code>Content-Type: application/json</code>, trả mã HTTP 200 trực tiếp không redirect) thông qua CDN của Apple (<code>app-site-association.cdn-apple.com</code>). Vì CDN có cache nên thay đổi trên server có thể mất vài giờ mới tới máy user; khi test môi trường staging có thể thêm <code>?mode=developer</code> vào entitlement và bật Associated Domains Development trên máy test để iOS tải thẳng từ server. Việc Universal Link fallback về Safari thường do ba lý do: thứ nhất là iOS ghi nhớ lựa chọn theo domain—nếu user từng bấm nút chuyển sang Safari ở góc phải hoặc chọn mở bằng Safari thì các lần sau hệ thống mở Safari cho tới khi user nhấn giữ link và chọn mở lại trong app (hoặc bấm Smart App Banner); thứ hai là Universal Link chỉ kích hoạt khi điều hướng từ app khác hoặc domain khác, còn gõ thẳng URL trên thanh địa chỉ Safari hay chuyển trang cùng domain sẽ ở lại Safari; thứ ba là sai <code>TeamID.BundleID</code>, đường dẫn không khớp <code>components</code> hoặc endpoint AASA trả redirect. Ở phía code UIKit <code>SceneDelegate</code>, bạn phải xử lý cả trường hợp mở app từ trạng thái tắt hẳn qua <code>connectionOptions.userActivities</code> trong <code>scene(_:willConnectTo:options:)</code> lẫn khi app đang chạy qua <code>scene(_:continue:)</code>, kiểm tra <code>activityType == NSUserActivityTypeBrowsingWeb</code>; còn ở SwiftUI thì dùng <code>.onOpenURL</code> cho cả hai trạng thái.</div>
+        <pre class="code-block"><code><span class="tk-kw">final</span> <span class="tk-kw">class</span> <span class="tk-type">SceneDelegate</span>: <span class="tk-type">UIResponder</span>, <span class="tk-type">UIWindowSceneDelegate</span> {
+    <span class="tk-kw">func</span> scene(_ scene: <span class="tk-type">UIScene</span>,
+               willConnectTo session: <span class="tk-type">UISceneSession</span>,
+               options connectionOptions: <span class="tk-type">UIScene</span>.<span class="tk-type">ConnectionOptions</span>) {
+        <span class="tk-kw">if</span> <span class="tk-kw">let</span> activity = connectionOptions.userActivities.first(<span class="tk-kw">where</span>: {
+            $<span class="tk-num">0</span>.activityType == <span class="tk-type">NSUserActivityTypeBrowsingWeb</span>
+        }) {
+            handleUniversalLink(activity.webpageURL)
+        }
+    }
+
+    <span class="tk-kw">func</span> scene(_ scene: <span class="tk-type">UIScene</span>, <span class="tk-kw">continue</span> userActivity: <span class="tk-type">NSUserActivity</span>) {
+        <span class="tk-kw">guard</span> userActivity.activityType == <span class="tk-type">NSUserActivityTypeBrowsingWeb</span> <span class="tk-kw">else</span> { <span class="tk-kw">return</span> }
+        handleUniversalLink(userActivity.webpageURL)
+    }
+
+    <span class="tk-kw">private</span> <span class="tk-kw">func</span> handleUniversalLink(_ url: <span class="tk-type">URL</span>?) {
+        <span class="tk-kw">guard</span> <span class="tk-kw">let</span> url <span class="tk-kw">else</span> { <span class="tk-kw">return</span> }
+        <span class="tk-com">// Parse path/query và điều hướng tới màn hình tương ứng</span>
+    }
+}</code></pre>
+        
+      </div>
+    </details>
+  <div class="btn-row"><a class="btn btn-primary" href="../#/q/ios-mid-q53">Luyện câu này trong app</a></div>
+</article>
+<nav class="pager" aria-label="Câu trước, câu sau">
+  <a href="../s/ios-mid-q52.html"><span class="muted small">← Câu trước</span><span>Trong kiến trúc MVVM-Coordinator dùng một UINavigationController chung, HomeCoo…</span></a>
+  
+</nav>
+<section class="card next-steps">
+  <h2>Ôn tiếp iOS Middle</h2>
+  <div class="btn-row">
+    <a class="btn btn-rank rank-amber" href="../phong-van/ios/middle/">Tất cả câu hỏi iOS Middle</a>
+    <a class="btn btn-ghost" href="../#/ios/quiz?rank=middle&amp;start=1">Quiz Middle 10 câu</a>
+    <a class="btn btn-ghost" href="../#/ios/interview">Phỏng vấn thử</a>
+  </div>
+</section>
+<section>
+  <div class="section-head"><h2>Cùng chủ đề App lifecycle &amp; Platform</h2><a class="section-sub" href="../phong-van/ios/chu-de/platform/">Xem tất cả →</a></div>
+  <ul class="link-list">
+    <li><a href="../s/ios-mid-q33.html">App cần hỗ trợ tiếng Việt và tiếng Anh, sau này có thể thêm tiếng Ả Rập. Bạn tổ chức localization thế nào: String Catalog, số nhiều (plural), định dạng theo locale, layout RTL, và những lỗi nào hay gặp (ghép chuỗi bằng tay, chữ bị cắt)?</a> <span class="rank-tag rank-amber">Middle</span></li>
+    <li><a href="../s/ios-mid-q34.html">Tính năng chọn ảnh cần quyền Photos, tính năng cửa hàng gần đây cần quyền vị trí. User từ chối một lần là tính năng &#39;câm&#39;, và có người chỉ cấp quyền ảnh &#39;đã chọn&#39; (limited) hoặc vị trí gần đúng. Bạn thiết kế luồng xin quyền và xử lý các trạng thái thế nào?</a> <span class="rank-tag rank-amber">Middle</span></li>
+    <li><a href="../s/ios-mid-m44.html">Widget extension luôn đọc ra 0 dù app chính vừa lưu 5 bằng đoạn dưới (hai target cùng team, cùng máy). Cách sửa đúng là gì?</a> <span class="rank-tag rank-amber">Middle</span> <span class="tag">Quiz</span></li>
+    <li><a href="../s/ios-mid-m52.html">Cần nhắc người dùng uống nước đúng 9:00 giờ địa phương mỗi ngày bằng local notification. Cách tạo trigger nào đúng?</a> <span class="rank-tag rank-amber">Middle</span> <span class="tag">Quiz</span></li>
+    <li><a href="../s/ios-mid-m63.html">Label dùng font tuỳ chỉnh UIFont(name: &quot;Roboto-Regular&quot;, size: 16) và đã bật adjustsFontForContentSizeCategory = true, nhưng khi người dùng tăng cỡ chữ trong Cài đặt thì chữ không đổi. Cần bổ sung gì?</a> <span class="rank-tag rank-amber">Middle</span> <span class="tag">Quiz</span></li>
+    <li><a href="../s/ios-fre-q23.html">AppDelegate và SceneDelegate khác nhau thế nào? Vì sao từ iOS 13 lại có thêm SceneDelegate?</a> <span class="rank-tag rank-green">Fresher</span></li>
+  </ul>
+</section>
+</main>
+<footer class="footer">
+  <p>Flutter · Android · iOS · React Native — câu hỏi phỏng vấn, flashcard, quiz &amp; phỏng vấn thử theo rank</p>
+  <p><a href="../phong-van/">Câu hỏi phỏng vấn</a> · <a href="../#/">Ôn luyện miễn phí</a> · <a href="../#/community">Cộng đồng &amp; góp ý</a> · <a href="../quyen-rieng-tu/">Quyền riêng tư</a></p>
+</footer>
+</body>
+</html>

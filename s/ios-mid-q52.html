@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Câu hỏi phỏng vấn iOS Middle: Trong kiến trúc MVVM-Coordinator dùng một UINavigationController chung, HomeCoo…</title>
+<meta name="description" content="Nút Back hệ thống và thao tác vuốt cạnh trái (interactivePopGestureRecognizer) do UINavigationController tự xử lý nên callback onFinish của coordinator con s…">
+<link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-mid-q52.html">
+<meta name="theme-color" content="#0b1220">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mobile Interview">
+<meta property="og:title" content="Câu hỏi phỏng vấn iOS Middle: Trong kiến trúc MVVM-Coordinator dùng một UINavigationController chung, HomeCoo…">
+<meta property="og:description" content="Bạn trả lời được câu này không? Tự trả lời rồi xem đáp án mẫu, ôn thêm câu hỏi phỏng vấn iOS theo rank.">
+<meta property="og:url" content="https://trongmobile.github.io/flutter-prep/s/ios-mid-q52.html">
+<meta property="og:image" content="https://trongmobile.github.io/flutter-prep/assets/og-ios.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="vi_VN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 3h10a5 5 0 0 1 5 5v5a5 5 0 0 1-5 5h-7l-4.2 3.4a.6.6 0 0 1-1-.47V17.6A5 5 0 0 1 2 13V8a5 5 0 0 1 5-5z' fill='%233fb8d6'/%3E%3Cpath d='M7.5 8l3 2.5-3 2.5M12.5 13h4' fill='none' stroke='%230b1220' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/styles.css">
+<script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
+<script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Middle","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/middle/"},{"@type":"ListItem","position":5,"name":"Trong kiến trúc MVVM-Coordinator dùng một UINav…","item":"https://trongmobile.github.io/flutter-prep/s/ios-mid-q52.html"}]}</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path class="brand-mark-bubble" d="M7 3h10a5 5 0 0 1 5 5v5a5 5 0 0 1-5 5h-7l-4.2 3.4a.6.6 0 0 1-1-.47V17.6A5 5 0 0 1 2 13V8a5 5 0 0 1 5-5z"/><path class="brand-mark-prompt" d="M7.5 8l3 2.5-3 2.5M12.5 13h4"/></svg>Interview</a>
+    <nav class="nav" aria-label="Câu hỏi phỏng vấn theo nền tảng">
+      <a href="../phong-van/flutter/">Flutter</a>
+      <a href="../phong-van/android/">Android</a>
+      <a href="../phong-van/ios/" class="active" aria-current="page">iOS</a>
+      <a href="../phong-van/react-native/">React Native</a>
+    </nav>
+    <div class="topbar-actions"><a class="btn btn-primary static-cta" href="../#/ios">Mở app ôn luyện</a></div>
+  </div>
+</header>
+<main class="page static-page">
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="../">Trang chủ</a> <span class="crumb-sep">›</span> <a href="../phong-van/">Câu hỏi phỏng vấn</a> <span class="crumb-sep">›</span> <a href="../phong-van/ios/">iOS</a> <span class="crumb-sep">›</span> <a href="../phong-van/ios/middle/">Middle</a> <span class="crumb-sep">›</span> <span aria-current="page">Trong kiến trúc MVVM-Coordinator dùng một UINav…</span>
+</nav>
+
+<article class="card question-page rank-amber">
+  <div class="quiz-tags"><span class="tag">iOS</span><span class="rank-tag rank-amber">Middle</span><a class="tag" href="../phong-van/ios/chu-de/navigation/">Navigation</a><span class="tag">Câu hỏi phỏng vấn</span></div>
+  <h1 class="question-title">Trong kiến trúc MVVM-Coordinator dùng một <code>UINavigationController</code> chung, <code>HomeCoordinator</code> đẩy <code>CheckoutCoordinator</code> vào mảng <code>childCoordinators</code> rồi push màn hình đầu tiên của luồng thanh toán. Khi người dùng bấm nút Back mặc định trên thanh điều hướng hoặc vuốt cạnh trái để quay lại, <code>CheckoutCoordinator</code> không bao giờ bị gỡ khỏi <code>childCoordinators</code> và gây memory leak. Bạn xử lý việc dọn dẹp child coordinator thế nào?</h1>
+  <p class="muted">Tự trả lời thành tiếng trước, rồi mới xem đáp án mẫu nhé.</p>
+  <details class="reveal">
+      <summary>Xem đáp án mẫu</summary>
+      <div class="model-answer">
+        <div class="answer-text">Nút Back hệ thống và thao tác vuốt cạnh trái (<code>interactivePopGestureRecognizer</code>) do <code>UINavigationController</code> tự xử lý nên callback <code>onFinish</code> của coordinator con sẽ không tự chạy. Để phát hiện chính xác khi nào màn hình bị pop, coordinator cha (hoặc một lớp <code>Router</code> quản lý điều hướng) cần cài <code>UINavigationControllerDelegate</code> và xử lý <code>navigationController(_:didShow:animated:)</code>. Bên trong <code>didShow</code>, bạn lấy <code>fromViewController</code> từ <code>transitionCoordinator?.viewController(forKey: .from)</code> rồi kiểm tra <code>!navigationController.viewControllers.contains(fromViewController)</code> để chắc chắn đó là thao tác pop thật sự chứ không phải push, sau đó đối chiếu xem <code>fromViewController</code> có phải màn hình gốc của child coordinator nào không để gỡ khỏi <code>childCoordinators</code>. Nên dùng <code>didShow</code> thay vì <code>willShow</code> vì khi người dùng vuốt cạnh trái rồi đổi ý thả tay huỷ thao tác, <code>willShow</code> vẫn chạy còn <code>didShow</code> đảm bảo màn hình thực sự đã rời khỏi stack. Ngoài ra, vì một <code>UINavigationController</code> chỉ có một <code>delegate</code>, nếu nhiều coordinator dùng chung stack mà tự gán <code>delegate = self</code> thì sẽ ghi đè lẫn nhau; lúc đó nên tách một <code>Router</code> trung tâm giữ delegate và ánh xạ callback hoàn tất theo từng <code>UIViewController</code> được push, hoặc mở luồng con bằng <code>UINavigationController</code> riêng khi present modal.</div>
+        <pre class="code-block"><code><span class="tk-kw">final</span> <span class="tk-kw">class</span> <span class="tk-type">HomeCoordinator</span>: <span class="tk-type">NSObject</span>, <span class="tk-type">UINavigationControllerDelegate</span> {
+    <span class="tk-kw">let</span> navigationController: <span class="tk-type">UINavigationController</span>
+    <span class="tk-kw">var</span> childCoordinators: [<span class="tk-type">Coordinator</span>] = []
+
+    <span class="tk-kw">init</span>(navigationController: <span class="tk-type">UINavigationController</span>) {
+        <span class="tk-kw">self</span>.navigationController = navigationController
+        <span class="tk-kw">super</span>.<span class="tk-kw">init</span>()
+        navigationController.delegate = <span class="tk-kw">self</span>
+    }
+
+    <span class="tk-kw">func</span> navigationController(_ navigationController: <span class="tk-type">UINavigationController</span>,
+                              didShow viewController: <span class="tk-type">UIViewController</span>,
+                              animated: <span class="tk-type">Bool</span>) {
+        <span class="tk-kw">guard</span> <span class="tk-kw">let</span> fromVC = navigationController.transitionCoordinator?.viewController(forKey: .from),
+              !navigationController.viewControllers.contains(fromVC) <span class="tk-kw">else</span> {
+            <span class="tk-kw">return</span>
+        }
+        <span class="tk-kw">if</span> fromVC <span class="tk-kw">is</span> <span class="tk-type">CheckoutRootViewController</span> {
+            childCoordinators.removeAll { $<span class="tk-num">0</span> <span class="tk-kw">is</span> <span class="tk-type">CheckoutCoordinator</span> }
+        }
+    }
+}</code></pre>
+        <p class="doc-link"><a href="https://developer.apple.com/documentation/uikit/uinavigationcontrollerdelegate" target="_blank" rel="noopener">Đọc thêm trong tài liệu · developer.apple.com ↗</a></p>
+      </div>
+    </details>
+  <div class="btn-row"><a class="btn btn-primary" href="../#/q/ios-mid-q52">Luyện câu này trong app</a></div>
+</article>
+<nav class="pager" aria-label="Câu trước, câu sau">
+  <a href="../s/ios-mid-q51.html"><span class="muted small">← Câu trước</span><span>App có màn Feed, màn Tìm kiếm và màn Chi tiết cùng hiển thị thông tin bài viết.…</span></a>
+  <a class="pager-next" href="../s/ios-mid-q53.html"><span class="muted small">Câu sau →</span><span>Universal Links (https://shop.vn/products/42) của app lúc chạy bình thường, lúc…</span></a>
+</nav>
+<section class="card next-steps">
+  <h2>Ôn tiếp iOS Middle</h2>
+  <div class="btn-row">
+    <a class="btn btn-rank rank-amber" href="../phong-van/ios/middle/">Tất cả câu hỏi iOS Middle</a>
+    <a class="btn btn-ghost" href="../#/ios/quiz?rank=middle&amp;start=1">Quiz Middle 10 câu</a>
+    <a class="btn btn-ghost" href="../#/ios/interview">Phỏng vấn thử</a>
+  </div>
+</section>
+<section>
+  <div class="section-head"><h2>Cùng chủ đề Navigation</h2><a class="section-sub" href="../phong-van/ios/chu-de/navigation/">Xem tất cả →</a></div>
+  <ul class="link-list">
+    <li><a href="../s/ios-mid-q25.html">App SwiftUI cần mở thẳng màn chi tiết đơn hàng khi user bấm universal link https://shop.vn/orders/123, kể cả khi app đang ở tab khác hoặc đã push nhiều màn. Bạn tổ chức navigation thế nào?</a> <span class="rank-tag rank-amber">Middle</span></li>
+    <li><a href="../s/ios-mid-q44.html">App SwiftUI có luồng nhiều màn (danh sách → chi tiết → đánh giá) dùng NavigationStack(path:). Bạn cần nút &quot;Về trang chủ&quot; pop hết về root từ màn sâu và khôi phục đúng chồng màn khi app bị hệ thống kill. NavigationPath khác mảng [Route] ở điểm nào, và bẫy khi trộn nhiều kiểu destination là gì?</a> <span class="rank-tag rank-amber">Middle</span></li>
+    <li><a href="../s/ios-mid-m40.html">Điều nào đúng về universal link so với custom URL scheme (myapp://)?</a> <span class="rank-tag rank-amber">Middle</span> <span class="tag">Quiz</span></li>
+    <li><a href="../s/ios-mid-m45.html">ProductDetail có print trong init. Khi danh sách vừa hiện, trước khi người dùng bấm dòng nào, điều gì xảy ra với ProductDetail của các dòng đang được render?</a> <span class="rank-tag rank-amber">Middle</span> <span class="tag">Quiz</span></li>
+    <li><a href="../s/ios-mid-m62.html">Trong NavigationStack, bạn đặt .navigationDestination(for:) bên trong closure của từng row trong List. Có lúc bấm link không chuyển màn, console cảnh báo về &quot;lazy container&quot;. Khi vẫn dùng NavigationLink(value:), cách chuẩn là gì?</a> <span class="rank-tag rank-amber">Middle</span> <span class="tag">Quiz</span></li>
+    <li><a href="../s/ios-fre-q19.html">Trong UIKit, push một màn hình bằng UINavigationController và present modal khác nhau thế nào? Đóng mỗi loại ra sao?</a> <span class="rank-tag rank-green">Fresher</span></li>
+  </ul>
+</section>
+</main>
+<footer class="footer">
+  <p>Flutter · Android · iOS · React Native — câu hỏi phỏng vấn, flashcard, quiz &amp; phỏng vấn thử theo rank</p>
+  <p><a href="../phong-van/">Câu hỏi phỏng vấn</a> · <a href="../#/">Ôn luyện miễn phí</a> · <a href="../#/community">Cộng đồng &amp; góp ý</a> · <a href="../quyen-rieng-tu/">Quyền riêng tư</a></p>
+</footer>
+</body>
+</html>

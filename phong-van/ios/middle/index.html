@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Middle (50 câu có đáp án) — Mobile Interview</title>
-<meta name="description" content="50 câu hỏi phỏng vấn iOS Middle kèm đáp án mẫu và 70 câu quiz trắc nghiệm: async/await, actor, state trong SwiftUI, Combine, MVVM/Coordinator, Core Data/Swif…">
+<title>Câu hỏi phỏng vấn iOS Middle (53 câu có đáp án) — Mobile Interview</title>
+<meta name="description" content="53 câu hỏi phỏng vấn iOS Middle kèm đáp án mẫu và 73 câu quiz trắc nghiệm: async/await, actor, state trong SwiftUI, Combine, MVVM/Coordinator, Core Data/Swif…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/phong-van/ios/middle/">
 <meta name="theme-color" content="#0b1220">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mobile Interview">
-<meta property="og:title" content="Câu hỏi phỏng vấn iOS Middle (50 câu có đáp án) — Mobile Interview">
-<meta property="og:description" content="50 câu hỏi phỏng vấn iOS Middle kèm đáp án mẫu và 70 câu quiz trắc nghiệm: async/await, actor, state trong SwiftUI, Combine, MVVM/Coordinator, Core Data/Swif…">
+<meta property="og:title" content="Câu hỏi phỏng vấn iOS Middle (53 câu có đáp án) — Mobile Interview">
+<meta property="og:description" content="53 câu hỏi phỏng vấn iOS Middle kèm đáp án mẫu và 73 câu quiz trắc nghiệm: async/await, actor, state trong SwiftUI, Combine, MVVM/Coordinator, Core Data/Swif…">
 <meta property="og:url" content="https://trongmobile.github.io/flutter-prep/phong-van/ios/middle/">
 <meta property="og:image" content="https://trongmobile.github.io/flutter-prep/assets/og-ios.png">
 <meta property="og:image:width" content="1200">
@@ -47,7 +47,7 @@
 <header class="view-head rank-amber">
   <div class="eyebrow">phỏng vấn · ios · middle (2–4 năm)</div>
   <h1>Câu hỏi phỏng vấn iOS Middle</h1>
-  <p class="subtitle">async/await, actor, state trong SwiftUI, Combine, MVVM/Coordinator, Core Data/SwiftData, testing. Gồm 50 câu hỏi kèm đáp án mẫu và 70 câu quiz trắc nghiệm.</p>
+  <p class="subtitle">async/await, actor, state trong SwiftUI, Combine, MVVM/Coordinator, Core Data/SwiftData, testing. Gồm 53 câu hỏi kèm đáp án mẫu và 73 câu quiz trắc nghiệm.</p>
   <div class="btn-row">
     <a class="btn btn-rank rank-amber" href="../../../#/ios/study/middle">Ôn bằng flashcard</a>
     <a class="btn btn-ghost" href="../../../#/ios/quiz?rank=middle&amp;start=1">Làm quiz Middle</a>
@@ -67,16 +67,16 @@
     <li><a href="#concurrency">Concurrency</a> <span class="count">7</span></li>
     <li><a href="#uikit">UIKit &amp; Lifecycle</a> <span class="count">5</span></li>
     <li><a href="#swiftui">SwiftUI</a> <span class="count">5</span></li>
-    <li><a href="#navigation">Navigation</a> <span class="count">2</span></li>
+    <li><a href="#navigation">Navigation</a> <span class="count">3</span></li>
     <li><a href="#arch">Kiến trúc &amp; DI</a> <span class="count">4</span></li>
     <li><a href="#data">Networking &amp; Storage</a> <span class="count">5</span></li>
-    <li><a href="#platform">App lifecycle &amp; Platform</a> <span class="count">2</span></li>
+    <li><a href="#platform">App lifecycle &amp; Platform</a> <span class="count">3</span></li>
     <li><a href="#perf">Performance</a> <span class="count">2</span></li>
     <li><a href="#testing">Testing &amp; CI/CD</a> <span class="count">4</span></li>
     <li><a href="#security">Security</a> <span class="count">2</span></li>
-    <li><a href="#design">System Design</a> <span class="count">2</span></li>
+    <li><a href="#design">System Design</a> <span class="count">3</span></li>
     <li><a href="#soft">Behavioral</a> <span class="count">2</span></li>
-    <li><a href="#quiz">Quiz trắc nghiệm</a> <span class="count">70</span></li>
+    <li><a href="#quiz">Quiz trắc nghiệm</a> <span class="count">73</span></li>
   </ul>
 </nav>
 <section id="swift">
@@ -822,6 +822,38 @@ bottomConstraint.constant = keyboardHeight
       </div>
     </details>
     </li>
+    <li class="qa-item">
+      <h3 class="qa-q"><a href="../../../s/ios-mid-q52.html">Trong kiến trúc MVVM-Coordinator dùng một <code>UINavigationController</code> chung, <code>HomeCoordinator</code> đẩy <code>CheckoutCoordinator</code> vào mảng <code>childCoordinators</code> rồi push màn hình đầu tiên của luồng thanh toán. Khi người dùng bấm nút Back mặc định trên thanh điều hướng hoặc vuốt cạnh trái để quay lại, <code>CheckoutCoordinator</code> không bao giờ bị gỡ khỏi <code>childCoordinators</code> và gây memory leak. Bạn xử lý việc dọn dẹp child coordinator thế nào?</a></h3>
+      <details class="reveal">
+      <summary>Xem đáp án mẫu</summary>
+      <div class="model-answer">
+        <div class="answer-text">Nút Back hệ thống và thao tác vuốt cạnh trái (<code>interactivePopGestureRecognizer</code>) do <code>UINavigationController</code> tự xử lý nên callback <code>onFinish</code> của coordinator con sẽ không tự chạy. Để phát hiện chính xác khi nào màn hình bị pop, coordinator cha (hoặc một lớp <code>Router</code> quản lý điều hướng) cần cài <code>UINavigationControllerDelegate</code> và xử lý <code>navigationController(_:didShow:animated:)</code>. Bên trong <code>didShow</code>, bạn lấy <code>fromViewController</code> từ <code>transitionCoordinator?.viewController(forKey: .from)</code> rồi kiểm tra <code>!navigationController.viewControllers.contains(fromViewController)</code> để chắc chắn đó là thao tác pop thật sự chứ không phải push, sau đó đối chiếu xem <code>fromViewController</code> có phải màn hình gốc của child coordinator nào không để gỡ khỏi <code>childCoordinators</code>. Nên dùng <code>didShow</code> thay vì <code>willShow</code> vì khi người dùng vuốt cạnh trái rồi đổi ý thả tay huỷ thao tác, <code>willShow</code> vẫn chạy còn <code>didShow</code> đảm bảo màn hình thực sự đã rời khỏi stack. Ngoài ra, vì một <code>UINavigationController</code> chỉ có một <code>delegate</code>, nếu nhiều coordinator dùng chung stack mà tự gán <code>delegate = self</code> thì sẽ ghi đè lẫn nhau; lúc đó nên tách một <code>Router</code> trung tâm giữ delegate và ánh xạ callback hoàn tất theo từng <code>UIViewController</code> được push, hoặc mở luồng con bằng <code>UINavigationController</code> riêng khi present modal.</div>
+        <pre class="code-block"><code><span class="tk-kw">final</span> <span class="tk-kw">class</span> <span class="tk-type">HomeCoordinator</span>: <span class="tk-type">NSObject</span>, <span class="tk-type">UINavigationControllerDelegate</span> {
+    <span class="tk-kw">let</span> navigationController: <span class="tk-type">UINavigationController</span>
+    <span class="tk-kw">var</span> childCoordinators: [<span class="tk-type">Coordinator</span>] = []
+
+    <span class="tk-kw">init</span>(navigationController: <span class="tk-type">UINavigationController</span>) {
+        <span class="tk-kw">self</span>.navigationController = navigationController
+        <span class="tk-kw">super</span>.<span class="tk-kw">init</span>()
+        navigationController.delegate = <span class="tk-kw">self</span>
+    }
+
+    <span class="tk-kw">func</span> navigationController(_ navigationController: <span class="tk-type">UINavigationController</span>,
+                              didShow viewController: <span class="tk-type">UIViewController</span>,
+                              animated: <span class="tk-type">Bool</span>) {
+        <span class="tk-kw">guard</span> <span class="tk-kw">let</span> fromVC = navigationController.transitionCoordinator?.viewController(forKey: .from),
+              !navigationController.viewControllers.contains(fromVC) <span class="tk-kw">else</span> {
+            <span class="tk-kw">return</span>
+        }
+        <span class="tk-kw">if</span> fromVC <span class="tk-kw">is</span> <span class="tk-type">CheckoutRootViewController</span> {
+            childCoordinators.removeAll { $<span class="tk-num">0</span> <span class="tk-kw">is</span> <span class="tk-type">CheckoutCoordinator</span> }
+        }
+    }
+}</code></pre>
+        <p class="doc-link"><a href="https://developer.apple.com/documentation/uikit/uinavigationcontrollerdelegate" target="_blank" rel="noopener">Đọc thêm trong tài liệu · developer.apple.com ↗</a></p>
+      </div>
+    </details>
+    </li>
   </ol>
 </section>
 <section id="arch">
@@ -1102,6 +1134,37 @@ bottomConstraint.constant = keyboardHeight
 config.selectionLimit = <span class="tk-num">1</span>
 config.filter = .images
 present(<span class="tk-type">PHPickerViewController</span>(configuration: config), animated: <span class="tk-kw">true</span>)</code></pre>
+        
+      </div>
+    </details>
+    </li>
+    <li class="qa-item">
+      <h3 class="qa-q"><a href="../../../s/ios-mid-q53.html">Universal Links (<code>https://shop.vn/products/42</code>) của app lúc chạy bình thường, lúc lại mở thẳng vào Safari, và có máy QA báo sau khi bấm mở bằng Safari một lần thì các link sau không tự mở app nữa. Cơ chế <code>apple-app-site-association</code> (AASA) hoạt động ra sao, những nguyên nhân nào khiến iOS fallback về Safari, và bạn xử lý nhận link lúc app vừa khởi động lẫn khi đang chạy nền thế nào?</a></h3>
+      <details class="reveal">
+      <summary>Xem đáp án mẫu</summary>
+      <div class="model-answer">
+        <div class="answer-text">App khai báo <code>applinks:shop.vn</code> trong Associated Domains, và khi cài hoặc cập nhật app, iOS sẽ tải file JSON tại <code>https://shop.vn/.well-known/apple-app-site-association</code> (không đuôi <code>.json</code>, <code>Content-Type: application/json</code>, trả mã HTTP 200 trực tiếp không redirect) thông qua CDN của Apple (<code>app-site-association.cdn-apple.com</code>). Vì CDN có cache nên thay đổi trên server có thể mất vài giờ mới tới máy user; khi test môi trường staging có thể thêm <code>?mode=developer</code> vào entitlement và bật Associated Domains Development trên máy test để iOS tải thẳng từ server. Việc Universal Link fallback về Safari thường do ba lý do: thứ nhất là iOS ghi nhớ lựa chọn theo domain—nếu user từng bấm nút chuyển sang Safari ở góc phải hoặc chọn mở bằng Safari thì các lần sau hệ thống mở Safari cho tới khi user nhấn giữ link và chọn mở lại trong app (hoặc bấm Smart App Banner); thứ hai là Universal Link chỉ kích hoạt khi điều hướng từ app khác hoặc domain khác, còn gõ thẳng URL trên thanh địa chỉ Safari hay chuyển trang cùng domain sẽ ở lại Safari; thứ ba là sai <code>TeamID.BundleID</code>, đường dẫn không khớp <code>components</code> hoặc endpoint AASA trả redirect. Ở phía code UIKit <code>SceneDelegate</code>, bạn phải xử lý cả trường hợp mở app từ trạng thái tắt hẳn qua <code>connectionOptions.userActivities</code> trong <code>scene(_:willConnectTo:options:)</code> lẫn khi app đang chạy qua <code>scene(_:continue:)</code>, kiểm tra <code>activityType == NSUserActivityTypeBrowsingWeb</code>; còn ở SwiftUI thì dùng <code>.onOpenURL</code> cho cả hai trạng thái.</div>
+        <pre class="code-block"><code><span class="tk-kw">final</span> <span class="tk-kw">class</span> <span class="tk-type">SceneDelegate</span>: <span class="tk-type">UIResponder</span>, <span class="tk-type">UIWindowSceneDelegate</span> {
+    <span class="tk-kw">func</span> scene(_ scene: <span class="tk-type">UIScene</span>,
+               willConnectTo session: <span class="tk-type">UISceneSession</span>,
+               options connectionOptions: <span class="tk-type">UIScene</span>.<span class="tk-type">ConnectionOptions</span>) {
+        <span class="tk-kw">if</span> <span class="tk-kw">let</span> activity = connectionOptions.userActivities.first(<span class="tk-kw">where</span>: {
+            $<span class="tk-num">0</span>.activityType == <span class="tk-type">NSUserActivityTypeBrowsingWeb</span>
+        }) {
+            handleUniversalLink(activity.webpageURL)
+        }
+    }
+
+    <span class="tk-kw">func</span> scene(_ scene: <span class="tk-type">UIScene</span>, <span class="tk-kw">continue</span> userActivity: <span class="tk-type">NSUserActivity</span>) {
+        <span class="tk-kw">guard</span> userActivity.activityType == <span class="tk-type">NSUserActivityTypeBrowsingWeb</span> <span class="tk-kw">else</span> { <span class="tk-kw">return</span> }
+        handleUniversalLink(userActivity.webpageURL)
+    }
+
+    <span class="tk-kw">private</span> <span class="tk-kw">func</span> handleUniversalLink(_ url: <span class="tk-type">URL</span>?) {
+        <span class="tk-kw">guard</span> <span class="tk-kw">let</span> url <span class="tk-kw">else</span> { <span class="tk-kw">return</span> }
+        <span class="tk-com">// Parse path/query và điều hướng tới màn hình tương ứng</span>
+    }
+}</code></pre>
         
       </div>
     </details>
@@ -1475,6 +1538,47 @@ present(<span class="tk-type">PHPickerViewController</span>(configuration: confi
       </div>
     </details>
     </li>
+    <li class="qa-item">
+      <h3 class="qa-q"><a href="../../../s/ios-mid-q51.html">App có màn Feed, màn Tìm kiếm và màn Chi tiết cùng hiển thị thông tin bài viết. Khi user bấm Like hoặc sửa bài ở màn Chi tiết, quay lại màn Feed và Tìm kiếm phải thấy cập nhật ngay mà không gọi lại toàn bộ API danh sách; nếu API Like thất bại thì UI phải hoàn tác đúng trạng thái cũ. Bạn thiết kế luồng dữ liệu và xử lý trường hợp user bấm Like/Unlike liên tục thế nào?</a></h3>
+      <details class="reveal">
+      <summary>Xem đáp án mẫu</summary>
+      <div class="model-answer">
+        <div class="answer-text">Nếu mỗi ViewModel giữ một mảng <code>Post</code> riêng, việc sửa bản sao ở màn Chi tiết sẽ khiến Feed và Tìm kiếm bị lệch dữ liệu, còn bắn <code>NotificationCenter</code> để vá tay từng mảng rất dễ sót hoặc trùng lặp. Cách bền vững hơn là áp dụng Single Source of Truth bằng một store dùng chung trên <code>@MainActor</code>, chẳng hạn <code>PostStore</code> (dùng <code>@Observable</code> hoặc <code>ObservableObject</code>) lưu dictionary <code>[Post.ID: Post]</code>. Các ViewModel màn hình chỉ giữ danh sách <code>ID</code> theo thứ tự phân trang hoặc kết quả tìm kiếm và đọc dữ liệu <code>Post</code> trực tiếp từ store, nhờ đó mọi thay đổi ở một màn hình tự động phản ánh sang các màn khác. Với thao tác Like, dùng optimistic update: chụp lại trạng thái trước đó, cập nhật store ngay để UI phản hồi tức thì rồi mới gọi API. Khi user bấm Like/Unlike liên tục, không nên để các request cũ ghi đè kết quả mới hoặc roll back nhầm; bạn có thể giữ một bộ đếm version theo từng <code>postID</code> (hoặc huỷ <code>Task</code> đang chạy trước khi tạo <code>Task</code> mới cho cùng <code>postID</code>) để chỉ cập nhật kết quả server hoặc hoàn tác nếu response khớp với version thao tác mới nhất.</div>
+        <pre class="code-block"><code><span class="tk-ann">@MainActor</span>
+<span class="tk-ann">@Observable</span>
+<span class="tk-kw">final</span> <span class="tk-kw">class</span> <span class="tk-type">PostStore</span> {
+    <span class="tk-kw">private</span>(<span class="tk-kw">set</span>) <span class="tk-kw">var</span> posts: [<span class="tk-type">String</span>: <span class="tk-type">Post</span>] = [:]
+    <span class="tk-kw">private</span> <span class="tk-kw">var</span> versions: [<span class="tk-type">String</span>: <span class="tk-type">Int</span>] = [:]
+    <span class="tk-kw">private</span> <span class="tk-kw">let</span> api: <span class="tk-type">PostAPI</span>
+
+    <span class="tk-kw">init</span>(api: <span class="tk-type">PostAPI</span>) { <span class="tk-kw">self</span>.api = api }
+
+    <span class="tk-kw">func</span> upsert(_ items: [<span class="tk-type">Post</span>]) {
+        <span class="tk-kw">for</span> item <span class="tk-kw">in</span> items { posts[item.id] = item }
+    }
+
+    <span class="tk-kw">func</span> toggleLike(id: <span class="tk-type">String</span>) <span class="tk-kw">async</span> {
+        <span class="tk-kw">guard</span> <span class="tk-kw">var</span> current = posts[id] <span class="tk-kw">else</span> { <span class="tk-kw">return</span> }
+        <span class="tk-kw">let</span> snapshot = current
+        <span class="tk-kw">let</span> nextVersion = (versions[id] ?? <span class="tk-num">0</span>) + <span class="tk-num">1</span>
+        versions[id] = nextVersion
+
+        current.isLiked.toggle()
+        current.likeCount += current.isLiked ? <span class="tk-num">1</span> : -<span class="tk-num">1</span>
+        posts[id] = current
+
+        <span class="tk-kw">do</span> {
+            <span class="tk-kw">let</span> updated = <span class="tk-kw">try</span> <span class="tk-kw">await</span> api.setLike(postID: id, isLiked: current.isLiked)
+            <span class="tk-kw">if</span> versions[id] == nextVersion { posts[id] = updated }
+        } <span class="tk-kw">catch</span> {
+            <span class="tk-kw">if</span> versions[id] == nextVersion { posts[id] = snapshot }
+        }
+    }
+}</code></pre>
+        
+      </div>
+    </details>
+    </li>
   </ol>
 </section>
 <section id="soft">
@@ -1577,6 +1681,9 @@ present(<span class="tk-type">PHPickerViewController</span>(configuration: confi
     <li><a href="../../../s/ios-mid-m68.html">Bạn chạy CABasicAnimation đổi position.x của layer từ 50 sang 250 trong 1 giây. Animation chạy mượt nhưng vừa xong là layer nhảy về vị trí cũ. Cách sửa đúng là gì?</a> <span class="tag">Quiz</span></li>
     <li><a href="../../../s/ios-mid-m69.html">User tự viết == chỉ so sánh id, còn Hashable để compiler tự sinh phần còn lại. Đoạn code sau in ra gì?</a> <span class="tag">Quiz</span></li>
     <li><a href="../../../s/ios-mid-m70.html">JSON dùng snake_case và bạn đặt keyDecodingStrategy = .convertFromSnakeCase, nhưng model khai báo userID thì decode ném keyNotFound. Vì sao?</a> <span class="tag">Quiz</span></li>
+    <li><a href="../../../s/ios-mid-m71.html">Hàm dưới đây trích phần mã lỗi từ chuỗi log nặng khoảng 10MB rồi lưu kết quả vào cache dùng suốt phiên làm việc. Sau vài chục lần gọi, bộ nhớ của app tăng hàng trăm MB dù chuỗi mã lỗi chỉ vài ký tự. Nguyên nhân và cách sửa đúng là gì?</a> <span class="tag">Quiz</span></li>
+    <li><a href="../../../s/ios-mid-m72.html">App ngân hàng có nút sao chép mã OTP hoặc số tài khoản vào clipboard. Nếu chỉ viết UIPasteboard.general.string = otp, vấn đề bảo mật nào có thể xảy ra và cách khắc phục đúng là gì?</a> <span class="tag">Quiz</span></li>
+    <li><a href="../../../s/ios-mid-m73.html">Màn hình feed dùng UITableView tải ảnh bất đồng bộ trong cellForRowAt, nhưng khi người dùng cuộn nhanh ảnh vẫn hiện trễ hoặc chớp nháy. Bổ sung UITableViewDataSourcePrefetching giải quyết việc này bằng cơ chế nào?</a> <span class="tag">Quiz</span></li>
   </ul>
 </section>
 </main>
