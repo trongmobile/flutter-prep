@@ -275,3 +275,9 @@ node scripts/build-pages.mjs && node scripts/validate.mjs
 ```
 
 Prompt và model mặc định nằm ở đầu file `scripts/generate.mjs`.
+
+## License
+
+- **Code** (HTML, CSS, JS, script, SQL, workflow): [MIT](LICENSE).
+- **Nội dung phỏng vấn**: [CC BY-NC 4.0](data/LICENSE). Gồm câu hỏi và đáp án mẫu trong `data/<track>/questions/`, câu quiz trong `data/<track>/quiz/`, lộ trình `data/flutter/roadmap.js`, và chính nội dung đó trong các trang tĩnh sinh ra ở `s/` và `phong-van/`. Người khác được chia sẻ và chỉnh sửa nếu ghi nguồn, nhưng không được dùng vào mục đích thương mại.
+- **Font** trong `scripts/mkt/fonts/`: SIL Open Font License 1.1 của tác giả gốc (file `OFL-*.txt`).

@@ -1,6 +1,7 @@
 {
   "name": "flutter-prep",
   "private": true,
+  "license": "(MIT AND CC-BY-NC-4.0)",
   "type": "module",
   "description": "Ôn phỏng vấn Flutter theo rank: câu hỏi, flashcard, quiz, phỏng vấn thử, ôn tập ngắt quãng, lộ trình 35 ngày.",
   "scripts": {
