@@ -1,6 +1,9 @@
 import { RANKS, getRank, questionsFor, allQuestions, allQuiz, topics, roadmap as roadmapData, currentTrack } from "../../data/index.js";
 import { study, quiz, roadmap, activity, srs, interview, SRS_INTERVALS, exportAll, importAll, resetAll, todayKey } from "../store.js";
 import { escapeHtml, percent, stackedBar, formatDate, formatDuration, confirmClick, interviewScope } from "../utils.js";
+import { shareStreak } from "../sharecard.js";
+
+const STREAK_SHARE_MIN = 3; // chuỗi từ 3 ngày mới hiện nút chia sẻ
 
 const HEATMAP_WEEKS = 15;
 
@@ -66,7 +69,9 @@ export function mount(el) {
       </header>
 
       <div class="tile-grid">
-        <div class="tile"><span class="tile-value">${activity.streak()}</span><span class="tile-label">ngày học liên tiếp</span></div>
+        <div class="tile${activity.streak() >= STREAK_SHARE_MIN ? " tile-share" : ""}"><span class="tile-value">${activity.streak()}</span><span class="tile-label">ngày học liên tiếp</span>${
+          activity.streak() >= STREAK_SHARE_MIN ? `<button type="button" class="link-btn tile-action" data-action="share-streak">↗ Chia sẻ</button>` : ""
+        }</div>
         <div class="tile"><span class="tile-value">${known}<small>/${allQuestions().length}</small></span><span class="tile-label">câu hỏi đã thuộc</span></div>
         <div class="tile"><span class="tile-value">${history.length}</span><span class="tile-label">lượt quiz</span></div>
         <div class="tile"><span class="tile-value">${attempts ? percent(correct, attempts) + "%" : "—"}</span><span class="tile-label">độ chính xác quiz</span></div>
@@ -129,7 +134,7 @@ export function mount(el) {
                     return `<tr>
                       <td>${formatDate(h.ts)}</td>
                       <td>${escapeHtml(rank)}</td>
-                      <td>${h.kind === "retry" ? "Làm lại" : h.mode === "exam" ? "Thi thử" : "Luyện tập"}</td>
+                      <td>${h.kind === "retry" ? "Làm lại" : h.kind === "challenge" ? "Thách đấu" : h.mode === "exam" ? "Thi thử" : "Luyện tập"}</td>
                       <td><span class="score-pill ${p >= 70 ? "good" : p >= 50 ? "mid" : "low"}">${h.correct}/${h.total} · ${p}%</span></td>
                       <td>${formatDuration(h.duration)}</td>
                     </tr>`;
@@ -232,6 +237,9 @@ export function mount(el) {
     const t = e.target.closest("button");
     if (!t || !el.contains(t)) return;
     switch (t.dataset.action) {
+      case "share-streak":
+        shareStreak(track.id);
+        break;
       case "export": {
         const blob = new Blob([JSON.stringify(exportAll(), null, 2)], { type: "application/json" });
         const a = document.createElement("a");

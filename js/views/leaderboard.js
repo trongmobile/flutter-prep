@@ -55,7 +55,7 @@ function initials(name) {
   const s = words.length > 1 ? words[0][0] + words[1][0] : (words[0] || name).slice(0, 2);
   return s.toLocaleUpperCase("vi");
 }
-function avatar(name, size = "") {
+export function avatar(name, size = "") {
   let h = 0;
   for (const ch of name.toLowerCase()) h = (h * 31 + ch.codePointAt(0)) >>> 0;
   return `<span class="lb-avatar av-${AVATAR_COLORS[h % AVATAR_COLORS.length]} ${size}" aria-hidden="true">${escapeHtml(initials(name))}</span>`;

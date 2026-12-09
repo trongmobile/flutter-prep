@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chính sách quyền riêng tư — Mobile Interview</title>
-<meta name="description" content="Mobile Interview lưu và gửi dữ liệu gì: tiến độ học nằm trên trình duyệt của bạn, bảng xếp hạng chỉ nhận biệt danh và điểm, thống kê lượt xem không dùng cookie.">
+<meta name="description" content="Mobile Interview lưu và gửi dữ liệu gì: tiến độ học nằm trên trình duyệt của bạn, bảng xếp hạng và thách đấu chỉ nhận tên bạn tự đặt và điểm, thống kê lượt xem không dùng cookie.">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/quyen-rieng-tu/">
 <meta name="theme-color" content="#0b1220">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mobile Interview">
 <meta property="og:title" content="Chính sách quyền riêng tư — Mobile Interview">
-<meta property="og:description" content="Mobile Interview lưu và gửi dữ liệu gì: tiến độ học nằm trên trình duyệt của bạn, bảng xếp hạng chỉ nhận biệt danh và điểm, thống kê lượt xem không dùng cookie.">
+<meta property="og:description" content="Mobile Interview lưu và gửi dữ liệu gì: tiến độ học nằm trên trình duyệt của bạn, bảng xếp hạng và thách đấu chỉ nhận tên bạn tự đặt và điểm, thống kê lượt xem không dùng cookie.">
 <meta property="og:url" content="https://trongmobile.github.io/flutter-prep/quyen-rieng-tu/">
 <meta property="og:image" content="https://trongmobile.github.io/flutter-prep/assets/og.png">
 <meta property="og:image:width" content="1200">
@@ -47,7 +47,7 @@
 <div class="prose">
 <header class="view-head">
   <h1>Chính sách quyền riêng tư</h1>
-  <p class="subtitle">Cập nhật lần cuối: 3/11/2026. Trang này nói rõ site lưu và gửi đi dữ liệu nào, để ở đâu, và bạn xoá được bằng cách nào.</p>
+  <p class="subtitle">Cập nhật lần cuối: 9/12/2026. Trang này nói rõ site lưu và gửi đi dữ liệu nào, để ở đâu, và bạn xoá được bằng cách nào.</p>
 </header>
 <section>
   <h2>Tóm tắt</h2>
@@ -55,6 +55,8 @@
     <li>Không cần đăng ký. Site không hỏi email, số điện thoại hay tên thật của bạn.</li>
     <li>Tiến độ học (câu đã thuộc, lịch ôn, lịch sử quiz) lưu ngay trên trình duyệt của bạn và không gửi lên máy chủ nào.</li>
     <li>Chỉ khi bạn tự đặt biệt danh và nộp bài <em>Thi thử</em> đề chuẩn, biệt danh và điểm mới được gửi lên bảng xếp hạng công khai.</li>
+    <li>Khi bạn tạo hoặc nhận lời <em>thách đấu</em>, tên bạn nhập và kết quả bài đó được lưu trong phòng thách đấu. Ai có link phòng đều xem được.</li>
+    <li>Ảnh chia sẻ kết quả được vẽ ngay trên trình duyệt, không tải lên máy chủ nào.</li>
     <li>Ghi âm khi <em>Phỏng vấn thử</em> chỉ nằm trong trình duyệt của bạn, không được tải lên.</li>
     <li>Site không đặt cookie và không bán dữ liệu cá nhân.</li>
   </ul>
@@ -67,7 +69,7 @@
     <li>Câu hỏi bạn đánh dấu <em>Đã thuộc</em> / <em>Cần ôn lại</em> và lịch ôn tập ngắt quãng.</li>
     <li>Lịch sử quiz và phỏng vấn thử, các ngày bạn đã học (để tính chuỗi ngày), các ngày đã hoàn thành trong lộ trình.</li>
     <li>Tuỳ chọn giao diện (sáng/tối, nền tảng đang chọn).</li>
-    <li>Mã người chơi (chuỗi ngẫu nhiên do trình duyệt tự sinh) và biệt danh, nếu bạn từng đặt biệt danh cho bảng xếp hạng.</li>
+    <li>Mã người chơi (chuỗi ngẫu nhiên do trình duyệt tự sinh), biệt danh nếu bạn từng đặt cho bảng xếp hạng, và tên bạn dùng lần gần nhất trong phòng thách đấu.</li>
     <li>Bản lưu tạm dữ liệu trang Cộng đồng và Việc làm đọc từ GitHub, để tải nhanh hơn.</li>
   </ul>
   <p>Site cũng lưu bản sao các file của trang (và font chữ) trong bộ nhớ đệm của trình duyệt để bạn cài như app và học được khi offline.</p>
@@ -86,6 +88,22 @@
 </section>
 
 <section>
+  <h2>Thách đấu bạn bè</h2>
+  <p>Khi bạn tạo phòng thách đấu hoặc nộp bài trong một phòng, trình duyệt gửi tới <a href="https://supabase.com" target="_blank" rel="noopener">Supabase</a>:</p>
+  <ul>
+    <li>mã người chơi và tên bạn nhập cho phòng (không cần là biệt danh của bảng xếp hạng);</li>
+    <li>nền tảng, rank, danh sách mã câu hỏi của đề (khi tạo phòng);</li>
+    <li>đúng hay sai ở từng câu, số câu đúng, thời gian làm bài và thời điểm nộp.</li>
+  </ul>
+  <p>Ai có link phòng (gồm mã phòng 6 ký tự) đều xem được tên, điểm, thời gian và đúng/sai từng câu của mọi người trong phòng. Phòng không hiện trên trang nào khác của site và không được Google lập chỉ mục. Mã người chơi không hiển thị công khai. Nếu bạn không tạo phòng và không nộp bài thách đấu, không có gì được gửi đi.</p>
+</section>
+
+<section>
+  <h2>Ảnh chia sẻ</h2>
+  <p>Ảnh kết quả quiz, chuỗi ngày học và thách đấu được vẽ ngay trên trình duyệt từ dữ liệu trên máy bạn. Ảnh không được tải lên máy chủ nào; bạn tự chọn tải về, copy hoặc chia sẻ qua ứng dụng trên thiết bị. Khi bạn bấm Facebook, LinkedIn, Threads hoặc X, trang chia sẻ của mạng đó mở trong tab mới kèm link và nội dung bài đăng, và hoạt động theo chính sách riêng của họ.</p>
+</section>
+
+<section>
   <h2>Phỏng vấn thử và micro</h2>
   <p>Trình duyệt chỉ hỏi quyền dùng micro khi bạn bật ghi âm. Bản ghi nằm trong bộ nhớ của tab để bạn nghe lại và tự chấm. Nó không được tải lên máy chủ, không lưu vào <code>localStorage</code> và mất khi bạn đóng hoặc tải lại trang. Nếu muốn giữ, bạn bấm <em>Tải bản ghi</em> để lưu file về máy. Bạn có thể thu hồi quyền micro bất cứ lúc nào trong cài đặt trình duyệt.</p>
 </section>
@@ -96,7 +114,7 @@
     <li><strong>GoatCounter</strong> đếm lượt xem trang (<a href="https://interview.goatcounter.com" target="_blank" rel="noopener">thống kê công khai</a>). Dịch vụ này không đặt cookie và không lưu địa chỉ IP của bạn. Nó ghi các thông tin kỹ thuật cơ bản như trang đã xem, trang giới thiệu, loại trình duyệt, hệ điều hành, kích thước màn hình và quốc gia. Xem <a href="https://www.goatcounter.com/privacy" target="_blank" rel="noopener">chính sách của GoatCounter</a>.</li>
     <li><strong>Google Fonts</strong> cung cấp font chữ. Khi tải font, Google nhận địa chỉ IP và thông tin trình duyệt của bạn. Xem <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">chính sách của Google</a>.</li>
     <li><strong>GitHub</strong> lưu trữ site (GitHub Pages) và cung cấp dữ liệu cho trang Cộng đồng, Việc làm. Trình duyệt của bạn gọi thẳng tới <code>api.github.com</code>, nên GitHub nhận địa chỉ IP của bạn. Khi bạn gửi đóng góp, bạn dùng tài khoản GitHub của mình và nội dung đó công khai trên GitHub; câu hỏi được duyệt hiển thị tên GitHub của người đóng góp. Xem <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">chính sách của GitHub</a>.</li>
-    <li><strong>Supabase</strong> lưu dữ liệu bảng xếp hạng, như ở mục trên.</li>
+    <li><strong>Supabase</strong> lưu dữ liệu bảng xếp hạng và phòng thách đấu, như ở các mục trên.</li>
     <li>Các liên kết ra ngoài (ITviec, TopCV, VietnamWorks, LinkedIn, tài liệu chính thức...) dẫn tới trang của bên khác, họ có chính sách riêng.</li>
   </ul>
 </section>
@@ -110,7 +128,7 @@
   <h2>Quyền của bạn và cách xoá dữ liệu</h2>
   <ul>
     <li><strong>Dữ liệu trên máy:</strong> vào mục Tiến độ, bấm <em>Xoá toàn bộ tiến độ</em>. Nút này giữ lại mã người chơi và biệt danh. Muốn xoá hết, hãy xoá dữ liệu trang (site data) của site này trong cài đặt trình duyệt.</li>
-    <li><strong>Biệt danh và điểm trên bảng xếp hạng:</strong> gửi yêu cầu qua <a href="https://github.com/trongmobile/flutter-prep/issues/new/choose" target="_blank" rel="noopener">GitHub Issues</a> kèm biệt danh của bạn, mình sẽ xoá biệt danh và toàn bộ điểm đi kèm.</li>
+    <li><strong>Biệt danh và điểm trên bảng xếp hạng, kết quả trong phòng thách đấu:</strong> gửi yêu cầu qua <a href="https://github.com/trongmobile/flutter-prep/issues/new/choose" target="_blank" rel="noopener">GitHub Issues</a> kèm biệt danh hoặc mã phòng và tên bạn đã dùng, mình sẽ xoá dữ liệu đó.</li>
     <li><strong>Bộ nhớ đệm offline:</strong> xoá cùng dữ liệu trang trong trình duyệt.</li>
     <li>Bạn cũng có các quyền theo quy định pháp luật Việt Nam về bảo vệ dữ liệu cá nhân, như yêu cầu truy cập, chỉnh sửa hoặc xoá dữ liệu của mình. Gửi yêu cầu qua cùng kênh trên.</li>
   </ul>
@@ -118,7 +136,7 @@
 
 <section>
   <h2>Bảo mật</h2>
-  <p>Site chạy qua HTTPS. Bảng dữ liệu của bảng xếp hạng bật khoá truy cập theo hàng (RLS) và trình duyệt chỉ gọi được vài hàm đã mở sẵn, không đọc hay ghi trực tiếp vào bảng. Không hệ thống nào an toàn tuyệt đối, vì vậy hãy tránh đưa thông tin nhạy cảm vào biệt danh.</p>
+  <p>Site chạy qua HTTPS. Bảng dữ liệu của bảng xếp hạng và thách đấu bật khoá truy cập theo hàng (RLS) và trình duyệt chỉ gọi được vài hàm đã mở sẵn, không đọc hay ghi trực tiếp vào bảng. Không hệ thống nào an toàn tuyệt đối, vì vậy hãy tránh đưa thông tin nhạy cảm vào biệt danh.</p>
 </section>
 
 <section>

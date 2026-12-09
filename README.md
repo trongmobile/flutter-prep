@@ -4,6 +4,8 @@ Website **Mobile Interview**: ôn phỏng vấn mobile theo nền tảng (**Flut
 
 - **Ôn luyện**: câu hỏi phỏng vấn kèm đáp án mẫu, lọc theo chủ đề/trạng thái, tìm kiếm, đánh dấu _Đã thuộc_ / _Cần ôn lại_, chế độ **Flashcard**.
 - **Quiz**: trắc nghiệm 4 đáp án theo rank hoặc tổng hợp, chọn chủ đề và số câu. Chế độ _Luyện tập_ (giải thích ngay) và _Thi thử_ (đếm giờ). Có màn xem lại bài và nút làm lại câu sai.
+- **Thách đấu bạn bè (1v1)**: làm đề 10 câu _Thi thử_ (nút _Tạo đề thách đấu_ ở trang Quiz, hoặc từ kết quả bất kỳ bài Thi thử 5–30 câu), site tạo một phòng thi có link riêng. Bạn bè mở link làm đúng bộ câu đó (đáp án xáo trộn) rồi so điểm trực tiếp: thẻ so điểm hai bên, đúng/sai từng câu, bảng điểm của phòng. Lưu trên Supabase (xem [Bật thách đấu](#bật-thách-đấu-supabase)).
+- **Ảnh chia sẻ**: ảnh 1080×1080 vẽ ngay trên trình duyệt cho kết quả quiz, chuỗi ngày học (tự chúc mừng khi chạm mốc 7, 14, 21, 30... ngày) và thách đấu. Bảng chia sẻ có nút chia sẻ ảnh (điện thoại), tải/copy ảnh, mở Facebook, LinkedIn, Threads, X kèm nội dung soạn sẵn.
 - **Bảng xếp hạng**: bài _Thi thử_ đề chuẩn (20 câu, không lọc chủ đề) được xếp hạng theo nền tảng × rank (và Tổng hợp), có bảng _Tuần này_ và _Mọi thời đại_. Người thi tự đặt biệt danh, không cần đăng nhập. Điểm lưu trên Supabase (xem [Bật bảng xếp hạng](#bật-bảng-xếp-hạng-supabase)).
 - **Ôn hôm nay**: ôn tập ngắt quãng (hộp Leitner 1 → 3 → 7 → 14 → 30 → 60 ngày). Mỗi ngày gồm các câu đến hạn + vài câu mới; tự chấm _Quên / Khó / Nhớ_. Số câu cần ôn hiện trên menu.
 - **Phỏng vấn thử**: bốc câu ngẫu nhiên theo rank (xen kẽ chủ đề), đếm giờ, ghi âm câu trả lời ngay trên trình duyệt để nghe lại, tự chấm; câu chưa tốt tự vào lịch ôn.
@@ -11,7 +13,7 @@ Website **Mobile Interview**: ôn phỏng vấn mobile theo nền tảng (**Flut
 - **Tiến độ**: chuỗi ngày học, mức độ thuộc bài theo rank, chủ đề hay sai, lịch sử quiz, sao lưu/khôi phục JSON.
 - **Cộng đồng**: người dùng đóng góp câu hỏi, đề xuất tính năng, góp ý nội dung, báo lỗi, hỏi đáp; có Roadmap và trạng thái xử lý từng yêu cầu (dữ liệu lấy từ GitHub Issues). Câu hỏi được duyệt hiển thị tên người đóng góp.
 - **Việc làm**: theo từng nền tảng, có lối tắt sang trang tìm kiếm đã lọc sẵn (chọn được Toàn quốc / Hà Nội / TP.HCM / Đà Nẵng) trên ITviec, TopDev, TopCV, VietnamWorks, CareerViet, LinkedIn, kèm tin tuyển dụng do cộng đồng đăng (GitHub Issues).
-- **Chia sẻ**: mỗi câu có trang riêng `#/q/<id>` và link chia sẻ `s/<id>.html` với ảnh/tiêu đề preview riêng khi đăng lên Facebook, Zalo.
+- **Chia sẻ**: mỗi câu có trang riêng `#/q/<id>` và link chia sẻ `s/<id>.html` với ảnh/tiêu đề preview riêng khi đăng lên Facebook, Zalo. Link thách đấu và link kèm ảnh kết quả đi qua `thach-dau/` (ảnh preview `assets/og-challenge.png`) rồi chuyển vào app.
 - **SEO**: site dùng `#hash` nên Google chỉ thấy trang chủ. `scripts/build-pages.mjs` sinh trang HTML tĩnh có sẵn nội dung cho từng câu (`s/<id>.html`), cho từng nền tảng / rank / chủ đề (`phong-van/...`) và `sitemap.xml`. Đáp án nằm trong ô bấm để xem, Google vẫn đọc được.
 - **Cài như app (PWA)**: cài lên màn hình chính điện thoại, học được cả khi offline.
 
@@ -39,8 +41,9 @@ js/main.js              router dạng hash theo track (#/android/study/junior, #
                         link không có track (#/study/junior) tự chuyển sang track đang chọn
 js/store.js             lưu tiến độ trong localStorage
 js/utils.js             escape HTML, tô màu code (Dart, Kotlin, Java, Swift, TS/JSX, XML), helpers
-js/views/               home, study, review (Ôn hôm nay), quiz, leaderboard (Bảng xếp hạng), interview (Phỏng vấn thử),
-                        roadmap, progress, jobs (Việc làm), community, question (#/q/<id>)
+js/views/               home, study, review (Ôn hôm nay), quiz (gồm cả phòng thách đấu #/<track>/challenge/<mã>),
+                        leaderboard (Bảng xếp hạng), interview (Phỏng vấn thử), roadmap, progress, jobs (Việc làm),
+                        community, question (#/q/<id>)
 js/pwa.js, sw.js        đăng ký service worker, cài app, cache offline (network-first)
 manifest.webmanifest    thông tin PWA (tên, icon, shortcut)
 assets/                 icon app, og.png (preview trang chủ), og-<track>.png (preview trang chia sẻ)
@@ -50,7 +53,11 @@ quyen-rieng-tu/         chính sách quyền riêng tư (sinh bởi scripts/page
 sitemap.xml             danh sách trang tĩnh, gửi cho Google Search Console
 js/config.js            repo GitHub dùng cho trang Cộng đồng, Supabase cho bảng xếp hạng
 js/leaderboard.js       gọi API bảng xếp hạng (Supabase RPC), luật đề chuẩn, kiểm tra biệt danh
+js/challenge.js         gọi API phòng thách đấu (ch_create, ch_get, ch_submit), link thach-dau/
+js/sharecard.js         vẽ ảnh chia sẻ bằng canvas, bảng chia sẻ (Facebook, LinkedIn, Threads, X), chúc mừng mốc streak
 supabase/leaderboard.sql  bảng + hàm SQL của bảng xếp hạng (chạy một lần trong Supabase)
+supabase/challenge.sql  bảng + hàm SQL của thách đấu (chạy sau leaderboard.sql)
+thach-dau/              trang chuyển hướng cho link thách đấu / thử sức, có thẻ preview (sinh bởi scripts/pages.mjs)
 js/community.js         đọc GitHub Issues (cache + ETag), map label → trạng thái
 js/jobs.js              trang tuyển dụng ngoài theo track, đọc tin tuyển dụng (label `type: job`)
 .github/ISSUE_TEMPLATE/ form đóng góp (6 loại, gồm tin tuyển dụng) trên GitHub
@@ -110,6 +117,35 @@ delete from lb_players where lower(nickname) = lower('tên');
 ```
 
 Project miễn phí của Supabase tự tạm dừng nếu cả tuần không có request nào. Khi đó bật lại trong dashboard; trong lúc tạm dừng, trang Bảng xếp hạng chỉ báo không kết nối được, các phần khác của site vẫn chạy bình thường.
+
+## Bật thách đấu (Supabase)
+
+Thách đấu dùng chung project Supabase và mã người chơi với bảng xếp hạng. Sau khi bảng xếp hạng đã chạy:
+
+1. Vào **SQL Editor**, dán toàn bộ `supabase/challenge.sql` rồi bấm **Run** (chạy lại nhiều lần cũng được). File dùng hàm `lb_clean_nickname` của `leaderboard.sql` để lọc tên.
+2. Không cần đổi gì trong `js/config.js`. Khi chưa chạy file SQL, nút tạo phòng báo "Tính năng thách đấu chưa được bật trên máy chủ".
+
+Cách hoạt động:
+
+- Người tạo làm bài _Thi thử_ (5–30 câu, nút _Tạo đề thách đấu_ mặc định 10 câu) rồi bấm _Tạo link thách đấu_. Máy chủ tạo phòng có mã 6 ký tự (không có 0/O/1/I/L), lưu danh sách câu và kết quả người tạo.
+- Link gửi đi có dạng `thach-dau/?c=<mã>&t=<track>`. Trang này có thẻ preview riêng và không đặt `og:url`, để Facebook không bỏ mất mã phòng khỏi link.
+- Người nhận làm cùng bộ câu theo đúng thứ tự (chỉ xáo đáp án), 45 giây/câu. Mỗi người chỉ tính lần nộp đầu tiên; làm lại để luyện thì không gửi điểm. Bảng điểm xếp theo số câu đúng, bằng điểm thì ai nhanh hơn đứng trên.
+- Kết quả gửi lên dạng chuỗi đúng/sai từng câu (`1`, `0`, `-` cho câu đã bị xoá khỏi site), máy chủ tự đếm điểm. Luật thời gian giống bảng xếp hạng (2–45 giây/câu). Giới hạn: 1 phòng/15 giây và 30 phòng/ngày cho mỗi người tạo, 100 người/phòng, 200 bài nộp/ngày cho mỗi người.
+
+Quản trị trong **SQL Editor**:
+
+```sql
+-- Phòng mới tạo gần đây kèm số người tham gia
+select r.code, r.track, r.rank, r.created_at, count(e.*) as players
+from ch_rooms r left join ch_entries e on e.room_code = r.code
+group by r.code order by r.created_at desc limit 50;
+-- Xoá một phòng (xoá luôn bảng điểm)
+delete from ch_rooms where code = 'K7M2QX';
+-- Xoá một người khỏi phòng
+delete from ch_entries where room_code = 'K7M2QX' and lower(name) = lower('tên');
+```
+
+Mạng xã hội: Facebook và LinkedIn chỉ nhận link khi chia sẻ từ web (ảnh preview lấy từ trang `thach-dau/`), nên bảng chia sẻ copy sẵn nội dung để dán và gợi ý tải ảnh để đính kèm. Threads và X nhận cả nội dung lẫn link. Trên điện thoại, nút _Chia sẻ ảnh_ gửi thẳng ảnh qua bảng chia sẻ của hệ điều hành (Zalo, Messenger, Instagram...). Lượt bấm chia sẻ được đếm ở mục Events của GoatCounter (`share/<loại>/<kênh>`, `challenge/create`, `challenge/submit`, `streak/<số ngày>`).
 
 ## Thống kê truy cập
 

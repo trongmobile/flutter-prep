@@ -3,7 +3,7 @@
 // - Google Fonts: cache-first.
 // - GitHub API, GoatCounter...: để trình duyệt tự xử lý (không cache ở đây).
 // Danh sách PRECACHE được scripts/validate.mjs kiểm tra khớp với file thật.
-const CACHE = "interview-v3";
+const CACHE = "interview-v4";
 const FONT_CACHE = "interview-fonts-v1";
 const NETWORK_TIMEOUT = 4000;
 
@@ -15,6 +15,7 @@ const PRECACHE = [
   "assets/icon-192.png",
   "assets/icon-512.png",
   "js/analytics.js",
+  "js/challenge.js",
   "js/community.js",
   "js/config.js",
   "js/jd.js",
@@ -22,6 +23,7 @@ const PRECACHE = [
   "js/leaderboard.js",
   "js/main.js",
   "js/pwa.js",
+  "js/sharecard.js",
   "js/store.js",
   "js/utils.js",
   "js/views/community.js",

@@ -39,8 +39,8 @@ const MESSAGES = {
 };
 
 export class LeaderboardError extends Error {
-  constructor(code, message) {
-    super(message || MESSAGES[code] || "Máy chủ bảng xếp hạng đang lỗi, thử lại sau.");
+  constructor(code, message, messages = MESSAGES) {
+    super(message || messages[code] || MESSAGES[code] || "Máy chủ bảng xếp hạng đang lỗi, thử lại sau.");
     this.code = code;
   }
 }
@@ -58,7 +58,8 @@ export function cleanNickname(raw) {
   return v;
 }
 
-async function rpc(fn, body) {
+// Gọi một hàm SQL qua REST. messages: mã lỗi riêng của nhóm hàm (vd. thách đấu trong js/challenge.js).
+export async function rpc(fn, body, messages = MESSAGES) {
   const headers = { "Content-Type": "application/json", apikey: SUPABASE_KEY };
   // Key kiểu cũ (JWT "anon") gửi kèm Authorization; key mới sb_publishable_... chỉ cần apikey.
   if (SUPABASE_KEY.startsWith("eyJ")) headers.Authorization = `Bearer ${SUPABASE_KEY}`;
@@ -84,8 +85,9 @@ async function rpc(fn, body) {
   }
   const data = await res.json().catch(() => null);
   if (!res.ok) {
-    const code = data && typeof data.message === "string" && MESSAGES[data.message] ? data.message : `http_${res.status}`;
-    throw new LeaderboardError(code);
+    const known = (c) => typeof c === "string" && (messages[c] || MESSAGES[c]);
+    const code = data && known(data.message) ? data.message : `http_${res.status}`;
+    throw new LeaderboardError(code, "", messages);
   }
   return data;
 }

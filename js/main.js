@@ -17,8 +17,12 @@ import { TRACKS, DEFAULT_TRACK, getTrack, trackOfId, loadTrack, setActiveTrack }
 import { trackPageview } from "./analytics.js";
 import { initPwa } from "./pwa.js";
 import { leaderboardEnabled } from "./leaderboard.js";
+import { celebrateStreak } from "./sharecard.js";
 
-const VIEWS = { home, study, review, quiz, leaderboard, interview, roadmap, progress, jobs, community, q: question };
+// #/<track>/challenge/<mã>: phòng thách đấu, dùng chung màn làm bài của Quiz.
+const challenge = { mount: (el, params, query) => quiz.mount(el, [], { ...query, challenge: params[0] || "" }) };
+
+const VIEWS = { home, study, review, quiz, challenge, leaderboard, interview, roadmap, progress, jobs, community, q: question };
 const TITLES = {
   home: "Trang chủ",
   study: "Ôn luyện",
@@ -26,6 +30,7 @@ const TITLES = {
   interview: "Phỏng vấn thử",
   q: "Câu hỏi",
   quiz: "Quiz",
+  challenge: "Thách đấu",
   leaderboard: "Bảng xếp hạng",
   roadmap: "Lộ trình 35 ngày",
   progress: "Tiến độ",
@@ -33,7 +38,7 @@ const TITLES = {
   community: "Cộng đồng",
 };
 // View gắn với một track (URL có tiền tố track); các view còn lại dùng chung.
-const TRACK_VIEWS = new Set(["home", "study", "review", "quiz", "leaderboard", "interview", "roadmap", "progress", "jobs"]);
+const TRACK_VIEWS = new Set(["home", "study", "review", "quiz", "challenge", "leaderboard", "interview", "roadmap", "progress", "jobs"]);
 
 const app = document.getElementById("app");
 let current = null; // { destroy?, canLeave? } do view trả về
@@ -109,6 +114,7 @@ async function route() {
 
 // Menu và ô chọn track luôn trỏ tới track đang chọn.
 function updateNav(name, track) {
+  if (name === "challenge") name = "quiz";
   const nav = document.getElementById("nav");
   for (const a of nav.querySelectorAll("[data-nav]")) {
     const view = a.dataset.nav;
@@ -175,6 +181,9 @@ function updateReviewBadge() {
   badge.hidden = n === 0;
 }
 window.addEventListener("srs-change", updateReviewBadge);
+
+// ---- Chuỗi ngày học chạm mốc (7, 14, 21, 30...): chúc mừng + mời chia sẻ ----
+window.addEventListener("streak-milestone", (e) => celebrateStreak(e.detail.days, savedTrack()));
 
 // ---- Báo khi mất mạng (site vẫn chạy offline nhờ service worker) ----
 function updateOnline() {

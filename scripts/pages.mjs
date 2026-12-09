@@ -6,6 +6,7 @@
 //   phong-van/<track>/<rank>/            toàn bộ câu hỏi của một rank kèm đáp án
 //   phong-van/<track>/chu-de/<topic>/    câu hỏi theo chủ đề
 //   quyen-rieng-tu/                      chính sách quyền riêng tư
+//   thach-dau/?c=<mã>&t=<track>          link thách đấu / thử sức: thẻ preview rồi chuyển vào app (không vào sitemap)
 //   sitemap.xml                          danh sách trang gửi cho Google Search Console
 // Đáp án nằm trong <details> (bấm để xem) để người đọc tự trả lời trước; Google vẫn đọc được.
 import { RANKS, TRACKS, getRank, getTrack, loadAllTracks } from "../data/index.js";
@@ -34,7 +35,9 @@ const FAVICON =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 3h10a5 5 0 0 1 5 5v5a5 5 0 0 1-5 5h-7l-4.2 3.4a.6.6 0 0 1-1-.47V17.6A5 5 0 0 1 2 13V8a5 5 0 0 1 5-5z' fill='%233fb8d6'/%3E%3Cpath d='M7.5 8l3 2.5-3 2.5M12.5 13h4' fill='none' stroke='%230b1220' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E";
 
 // path: vị trí file trong site. crumbs: [{ name, path }], mục cuối là trang hiện tại.
-function layout(path, { title, description, ogTitle, ogDescription, ogImage, ogType = "website", track, crumbs, body }) {
+// canonical = false: bỏ rel=canonical và og:url (trang có tham số trong link, vd. thach-dau/?c=...: Facebook
+// sẽ dùng og:url làm link của bài đăng và làm mất tham số). head: thẻ thêm vào cuối <head>.
+function layout(path, { title, description, ogTitle, ogDescription, ogImage, ogType = "website", track, crumbs, body, canonical: withCanonical = true, head = "" }) {
   const base = "../".repeat(path.split("/").length - 1);
   const canonical = urlOf(path);
   crumbs = [{ name: "Trang chủ", path: "" }, ...crumbs];
@@ -50,14 +53,12 @@ function layout(path, { title, description, ogTitle, ogDescription, ogImage, ogT
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-<link rel="canonical" href="${canonical}">
-<meta name="theme-color" content="#0b1220">
+${withCanonical ? `<link rel="canonical" href="${canonical}">\n` : ""}<meta name="theme-color" content="#0b1220">
 <meta property="og:type" content="${ogType}">
 <meta property="og:site_name" content="Mobile Interview">
 <meta property="og:title" content="${esc(ogTitle || title)}">
 <meta property="og:description" content="${esc(ogDescription || description)}">
-<meta property="og:url" content="${canonical}">
-<meta property="og:image" content="${SITE_URL}assets/${ogImage}">
+${withCanonical ? `<meta property="og:url" content="${canonical}">\n` : ""}<meta property="og:image" content="${SITE_URL}assets/${ogImage}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="vi_VN">
@@ -70,7 +71,7 @@ function layout(path, { title, description, ogTitle, ogDescription, ogImage, ogT
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">${JSON.stringify(breadcrumbLd).replace(/</g, "\\u003c")}</script>
-</head>
+${head}</head>
 <body>
 <header class="topbar">
   <div class="topbar-inner">
@@ -398,9 +399,9 @@ function hubPage(all) {
 }
 
 // ---------- Chính sách quyền riêng tư ----------
-// Nội dung phải khớp với những gì site thật sự làm (js/store.js, js/leaderboard.js, js/analytics.js,
-// js/community.js, js/views/interview.js). Đổi cách thu thập dữ liệu hoặc thêm dịch vụ bên thứ ba thì sửa ở đây.
-const PRIVACY_UPDATED = "3/11/2026";
+// Nội dung phải khớp với những gì site thật sự làm (js/store.js, js/leaderboard.js, js/challenge.js,
+// js/sharecard.js, js/analytics.js, js/community.js, js/views/interview.js). Đổi cách thu thập dữ liệu hoặc thêm dịch vụ bên thứ ba thì sửa ở đây.
+const PRIVACY_UPDATED = "9/12/2026";
 
 function privacyPage() {
   const path = "quyen-rieng-tu/index.html";
@@ -408,7 +409,7 @@ function privacyPage() {
   return layout(path, {
     title: "Chính sách quyền riêng tư — Mobile Interview",
     description:
-      "Mobile Interview lưu và gửi dữ liệu gì: tiến độ học nằm trên trình duyệt của bạn, bảng xếp hạng chỉ nhận biệt danh và điểm, thống kê lượt xem không dùng cookie.",
+      "Mobile Interview lưu và gửi dữ liệu gì: tiến độ học nằm trên trình duyệt của bạn, bảng xếp hạng và thách đấu chỉ nhận tên bạn tự đặt và điểm, thống kê lượt xem không dùng cookie.",
     ogImage: "og.png",
     crumbs: [{ name: "Quyền riêng tư", path: "quyen-rieng-tu/" }],
     body: (base) => `
@@ -423,6 +424,8 @@ function privacyPage() {
     <li>Không cần đăng ký. Site không hỏi email, số điện thoại hay tên thật của bạn.</li>
     <li>Tiến độ học (câu đã thuộc, lịch ôn, lịch sử quiz) lưu ngay trên trình duyệt của bạn và không gửi lên máy chủ nào.</li>
     <li>Chỉ khi bạn tự đặt biệt danh và nộp bài <em>Thi thử</em> đề chuẩn, biệt danh và điểm mới được gửi lên bảng xếp hạng công khai.</li>
+    <li>Khi bạn tạo hoặc nhận lời <em>thách đấu</em>, tên bạn nhập và kết quả bài đó được lưu trong phòng thách đấu. Ai có link phòng đều xem được.</li>
+    <li>Ảnh chia sẻ kết quả được vẽ ngay trên trình duyệt, không tải lên máy chủ nào.</li>
     <li>Ghi âm khi <em>Phỏng vấn thử</em> chỉ nằm trong trình duyệt của bạn, không được tải lên.</li>
     <li>Site không đặt cookie và không bán dữ liệu cá nhân.</li>
   </ul>
@@ -435,7 +438,7 @@ function privacyPage() {
     <li>Câu hỏi bạn đánh dấu <em>Đã thuộc</em> / <em>Cần ôn lại</em> và lịch ôn tập ngắt quãng.</li>
     <li>Lịch sử quiz và phỏng vấn thử, các ngày bạn đã học (để tính chuỗi ngày), các ngày đã hoàn thành trong lộ trình.</li>
     <li>Tuỳ chọn giao diện (sáng/tối, nền tảng đang chọn).</li>
-    <li>Mã người chơi (chuỗi ngẫu nhiên do trình duyệt tự sinh) và biệt danh, nếu bạn từng đặt biệt danh cho bảng xếp hạng.</li>
+    <li>Mã người chơi (chuỗi ngẫu nhiên do trình duyệt tự sinh), biệt danh nếu bạn từng đặt cho bảng xếp hạng, và tên bạn dùng lần gần nhất trong phòng thách đấu.</li>
     <li>Bản lưu tạm dữ liệu trang Cộng đồng và Việc làm đọc từ GitHub, để tải nhanh hơn.</li>
   </ul>
   <p>Site cũng lưu bản sao các file của trang (và font chữ) trong bộ nhớ đệm của trình duyệt để bạn cài như app và học được khi offline.</p>
@@ -454,6 +457,22 @@ function privacyPage() {
 </section>
 
 <section>
+  <h2>Thách đấu bạn bè</h2>
+  <p>Khi bạn tạo phòng thách đấu hoặc nộp bài trong một phòng, trình duyệt gửi tới ${ext("https://supabase.com", "Supabase")}:</p>
+  <ul>
+    <li>mã người chơi và tên bạn nhập cho phòng (không cần là biệt danh của bảng xếp hạng);</li>
+    <li>nền tảng, rank, danh sách mã câu hỏi của đề (khi tạo phòng);</li>
+    <li>đúng hay sai ở từng câu, số câu đúng, thời gian làm bài và thời điểm nộp.</li>
+  </ul>
+  <p>Ai có link phòng (gồm mã phòng 6 ký tự) đều xem được tên, điểm, thời gian và đúng/sai từng câu của mọi người trong phòng. Phòng không hiện trên trang nào khác của site và không được Google lập chỉ mục. Mã người chơi không hiển thị công khai. Nếu bạn không tạo phòng và không nộp bài thách đấu, không có gì được gửi đi.</p>
+</section>
+
+<section>
+  <h2>Ảnh chia sẻ</h2>
+  <p>Ảnh kết quả quiz, chuỗi ngày học và thách đấu được vẽ ngay trên trình duyệt từ dữ liệu trên máy bạn. Ảnh không được tải lên máy chủ nào; bạn tự chọn tải về, copy hoặc chia sẻ qua ứng dụng trên thiết bị. Khi bạn bấm Facebook, LinkedIn, Threads hoặc X, trang chia sẻ của mạng đó mở trong tab mới kèm link và nội dung bài đăng, và hoạt động theo chính sách riêng của họ.</p>
+</section>
+
+<section>
   <h2>Phỏng vấn thử và micro</h2>
   <p>Trình duyệt chỉ hỏi quyền dùng micro khi bạn bật ghi âm. Bản ghi nằm trong bộ nhớ của tab để bạn nghe lại và tự chấm. Nó không được tải lên máy chủ, không lưu vào <code>localStorage</code> và mất khi bạn đóng hoặc tải lại trang. Nếu muốn giữ, bạn bấm <em>Tải bản ghi</em> để lưu file về máy. Bạn có thể thu hồi quyền micro bất cứ lúc nào trong cài đặt trình duyệt.</p>
 </section>
@@ -464,7 +483,7 @@ function privacyPage() {
     <li><strong>GoatCounter</strong> đếm lượt xem trang (${ext("https://interview.goatcounter.com", "thống kê công khai")}). Dịch vụ này không đặt cookie và không lưu địa chỉ IP của bạn. Nó ghi các thông tin kỹ thuật cơ bản như trang đã xem, trang giới thiệu, loại trình duyệt, hệ điều hành, kích thước màn hình và quốc gia. Xem ${ext("https://www.goatcounter.com/privacy", "chính sách của GoatCounter")}.</li>
     <li><strong>Google Fonts</strong> cung cấp font chữ. Khi tải font, Google nhận địa chỉ IP và thông tin trình duyệt của bạn. Xem ${ext("https://policies.google.com/privacy", "chính sách của Google")}.</li>
     <li><strong>GitHub</strong> lưu trữ site (GitHub Pages) và cung cấp dữ liệu cho trang Cộng đồng, Việc làm. Trình duyệt của bạn gọi thẳng tới <code>api.github.com</code>, nên GitHub nhận địa chỉ IP của bạn. Khi bạn gửi đóng góp, bạn dùng tài khoản GitHub của mình và nội dung đó công khai trên GitHub; câu hỏi được duyệt hiển thị tên GitHub của người đóng góp. Xem ${ext("https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement", "chính sách của GitHub")}.</li>
-    <li><strong>Supabase</strong> lưu dữ liệu bảng xếp hạng, như ở mục trên.</li>
+    <li><strong>Supabase</strong> lưu dữ liệu bảng xếp hạng và phòng thách đấu, như ở các mục trên.</li>
     <li>Các liên kết ra ngoài (ITviec, TopCV, VietnamWorks, LinkedIn, tài liệu chính thức...) dẫn tới trang của bên khác, họ có chính sách riêng.</li>
   </ul>
 </section>
@@ -478,7 +497,7 @@ function privacyPage() {
   <h2>Quyền của bạn và cách xoá dữ liệu</h2>
   <ul>
     <li><strong>Dữ liệu trên máy:</strong> vào mục Tiến độ, bấm <em>Xoá toàn bộ tiến độ</em>. Nút này giữ lại mã người chơi và biệt danh. Muốn xoá hết, hãy xoá dữ liệu trang (site data) của site này trong cài đặt trình duyệt.</li>
-    <li><strong>Biệt danh và điểm trên bảng xếp hạng:</strong> gửi yêu cầu qua ${ext(`${GITHUB_URL}/issues/new/choose`, "GitHub Issues")} kèm biệt danh của bạn, mình sẽ xoá biệt danh và toàn bộ điểm đi kèm.</li>
+    <li><strong>Biệt danh và điểm trên bảng xếp hạng, kết quả trong phòng thách đấu:</strong> gửi yêu cầu qua ${ext(`${GITHUB_URL}/issues/new/choose`, "GitHub Issues")} kèm biệt danh hoặc mã phòng và tên bạn đã dùng, mình sẽ xoá dữ liệu đó.</li>
     <li><strong>Bộ nhớ đệm offline:</strong> xoá cùng dữ liệu trang trong trình duyệt.</li>
     <li>Bạn cũng có các quyền theo quy định pháp luật Việt Nam về bảo vệ dữ liệu cá nhân, như yêu cầu truy cập, chỉnh sửa hoặc xoá dữ liệu của mình. Gửi yêu cầu qua cùng kênh trên.</li>
   </ul>
@@ -486,7 +505,7 @@ function privacyPage() {
 
 <section>
   <h2>Bảo mật</h2>
-  <p>Site chạy qua HTTPS. Bảng dữ liệu của bảng xếp hạng bật khoá truy cập theo hàng (RLS) và trình duyệt chỉ gọi được vài hàm đã mở sẵn, không đọc hay ghi trực tiếp vào bảng. Không hệ thống nào an toàn tuyệt đối, vì vậy hãy tránh đưa thông tin nhạy cảm vào biệt danh.</p>
+  <p>Site chạy qua HTTPS. Bảng dữ liệu của bảng xếp hạng và thách đấu bật khoá truy cập theo hàng (RLS) và trình duyệt chỉ gọi được vài hàm đã mở sẵn, không đọc hay ghi trực tiếp vào bảng. Không hệ thống nào an toàn tuyệt đối, vì vậy hãy tránh đưa thông tin nhạy cảm vào biệt danh.</p>
 </section>
 
 <section>
@@ -504,6 +523,38 @@ function privacyPage() {
   <p>Câu hỏi, góp ý hoặc yêu cầu về dữ liệu: ${ext(`${GITHUB_URL}/issues/new/choose`, "mở một issue trên GitHub")} hoặc dùng mục <a href="${base}#/community">Cộng đồng</a> của site.</p>
 </section>
 </div>`,
+  });
+}
+
+// ---------- Link thách đấu / thử sức ----------
+// thach-dau/?c=<mã phòng>&t=<track>  -> #/<track>/challenge/<mã>   (phòng thách đấu, js/challenge.js)
+// thach-dau/?t=<track>&r=<rank>      -> #/<track>/quiz?rank=<rank> (link kèm ảnh kết quả quiz)
+// Trang chỉ để có thẻ preview khi dán link lên Facebook, Zalo, LinkedIn rồi chuyển ngay vào app.
+const CHALLENGE_PATH = "thach-dau/index.html";
+
+function challengePage() {
+  const tracks = JSON.stringify(TRACKS.map((t) => t.id));
+  const ranks = JSON.stringify([...RANKS.map((r) => r.id), "all"]);
+  const redirect = `<meta name="robots" content="noindex, follow">
+<script>(function(){var q=new URLSearchParams(location.search),t=q.get("t")||"",c=(q.get("c")||"").toUpperCase(),r=q.get("r")||"";if(${tracks}.indexOf(t)<0)t="";if(!/^[2-9A-HJKMNP-Z]{6}$/.test(c))c="";if(${ranks}.indexOf(r)<0)r="";var p=t?t+"/":"";location.replace("../#/"+p+(c?"challenge/"+c:"quiz"+(r?"?rank="+r:"")))})();</script>
+`;
+  return layout(CHALLENGE_PATH, {
+    title: "Thách đấu quiz phỏng vấn mobile — Mobile Interview",
+    description:
+      "Làm cùng bộ câu hỏi quiz phỏng vấn Flutter, Android, iOS, React Native với bạn bè rồi so điểm trực tiếp. Miễn phí, không cần đăng ký.",
+    ogTitle: "⚔️ Thách đấu quiz phỏng vấn mobile: bạn được mấy điểm?",
+    ogDescription: "Làm cùng đề Flutter, Android, iOS hoặc React Native với bạn bè rồi so điểm. Từ Fresher đến Senior, miễn phí, không cần đăng ký.",
+    ogImage: "og-challenge.png",
+    canonical: false,
+    head: redirect,
+    crumbs: [{ name: "Thách đấu", path: "thach-dau/" }],
+    body: (base) => `
+<header class="view-head">
+  <div class="eyebrow">thách đấu · quiz</div>
+  <h1>Thách đấu quiz phỏng vấn mobile</h1>
+  <p class="subtitle">Làm cùng bộ câu hỏi với bạn bè, đồng nghiệp rồi so điểm trực tiếp. Đang mở phòng thi...</p>
+  <div class="btn-row"><a class="btn btn-primary" href="${base}#/quiz">Mở trang Quiz</a></div>
+</header>`,
   });
 }
 
@@ -546,9 +597,10 @@ export async function allPages() {
   // Hub trước, câu lẻ sau: Google ưu tiên các URL đầu sitemap khi mới index.
   const order = (p) => (p.startsWith("phong-van/") ? 0 : 1);
   const listed = ["", ...pages.map((p) => p.path).sort((a, b) => order(a) - order(b))];
+  pages.push({ path: CHALLENGE_PATH, content: challengePage() }); // không vào sitemap (noindex)
   pages.push({ path: "sitemap.xml", content: sitemap(listed) });
   return pages;
 }
 
 // Thư mục chỉ chứa trang sinh tự động: file .html không có trong allPages() sẽ bị xoá.
-export const GENERATED_DIRS = ["s", "phong-van", "quyen-rieng-tu"];
+export const GENERATED_DIRS = ["s", "phong-van", "quyen-rieng-tu", "thach-dau"];

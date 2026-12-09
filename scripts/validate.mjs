@@ -180,6 +180,7 @@ if (!args.length) {
   for (const t of TRACKS) {
     if (!fs.existsSync(path.join(root, "assets", `og-${t.id}.png`))) errors.push(`assets/og-${t.id}.png: thiếu ảnh preview cho trang chia sẻ của track ${t.name}`);
   }
+  if (!fs.existsSync(path.join(root, "assets", "og-challenge.png"))) errors.push("assets/og-challenge.png: thiếu ảnh preview cho link thách đấu (thach-dau/)");
   if (stale || extra) errors.push(`Trang tĩnh: ${stale} trang cũ/thiếu, ${extra} trang thừa — chạy: node scripts/build-pages.mjs`);
   else console.log(`Static pages: ${pages.length} OK · sw.js precache: ${precache.length} files OK`);
 }

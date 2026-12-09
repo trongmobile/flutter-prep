@@ -65,6 +65,9 @@ export function addDays(n, from = new Date()) {
 }
 
 // ---- Hoạt động hằng ngày (tính chuỗi ngày học) ----
+// Mốc chuỗi ngày học được chúc mừng kèm nút chia sẻ (js/sharecard.js).
+export const STREAK_MILESTONES = [7, 14, 21, 30, 50, 75, 100, 150, 200, 300, 365];
+
 export const activity = {
   days() {
     const list = read(KEYS.activity, []);
@@ -75,6 +78,11 @@ export const activity = {
     const days = activity.days();
     if (!days.includes(today)) {
       write(KEYS.activity, [...days, today].slice(-400));
+      // Hoạt động đầu tiên trong ngày làm chuỗi chạm mốc: báo cho giao diện (mỗi ngày tối đa một lần).
+      const n = activity.streak();
+      if (STREAK_MILESTONES.includes(n) && typeof window !== "undefined") {
+        window.dispatchEvent(new CustomEvent("streak-milestone", { detail: { days: n } }));
+      }
     }
   },
   streak() {

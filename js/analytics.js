@@ -21,6 +21,11 @@ if (script) {
   });
 }
 
+// Sự kiện (vd. "share/result/facebook"): hiện trong mục Events của GoatCounter, không tính là lượt xem.
+export function trackEvent(name, title = name) {
+  send({ path: name, title, event: true });
+}
+
 // path dạng "/flutter-prep/#/quiz": bỏ phần ?query để thống kê gọn theo trang.
 export function trackPageview(title) {
   const hash = location.hash.split("?")[0] || "#/";
