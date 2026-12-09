@@ -30,6 +30,7 @@ const PRECACHE = [
   "js/views/community.js",
   "js/views/home.js",
   "js/views/interview.js",
+  "js/views/jd.js",
   "js/views/jobs.js",
   "js/views/leaderboard.js",
   "js/views/progress.js",

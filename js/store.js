@@ -10,6 +10,7 @@ export const KEYS = {
   interview: "fip.interview.v1",
   prefs: "fip.prefs.v1",
   player: "fip.player.v1",
+  jd: "fip.jd.v1",
 };
 
 const cache = {};
@@ -342,6 +343,37 @@ export const quiz = {
   },
 };
 
+// ---- Ôn theo JD: danh sách ôn tạo từ mô tả công việc ----
+// [{ id, track, name, text (JD đã dán, có thể rỗng), skills: [{ key, label, topics, terms, curated, hits }],
+//    ranks: [] (rỗng = mọi rank), created, updated }]. Câu khớp được tính lại mỗi lần mở (js/jd.js).
+export const JD_MAX_LISTS = 30;
+export const JD_MAX_TEXT = 20000;
+
+export const jdLists = {
+  // Mới cập nhật đứng trước; trackId: chỉ lấy danh sách của nền tảng đó.
+  all(trackId) {
+    const list = read(KEYS.jd, []);
+    const valid = Array.isArray(list) ? list.filter((l) => l && typeof l.id === "string" && Array.isArray(l.skills)) : [];
+    return (trackId ? valid.filter((l) => l.track === trackId) : valid).sort((a, b) => (b.updated || 0) - (a.updated || 0));
+  },
+  get(id) {
+    return jdLists.all().find((l) => l.id === id) || null;
+  },
+  save(list) {
+    const now = Date.now();
+    const next = { ...list, text: String(list.text || "").slice(0, JD_MAX_TEXT), updated: now, created: list.created || now };
+    const rest = jdLists.all().filter((l) => l.id !== next.id);
+    write(KEYS.jd, [next, ...rest].slice(0, JD_MAX_LISTS));
+    return next;
+  },
+  remove(id) {
+    write(KEYS.jd, jdLists.all().filter((l) => l.id !== id));
+  },
+  newId() {
+    return Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  },
+};
+
 // ---- Tuỳ chọn giao diện ----
 export const prefs = {
   get(key, fallback) {
@@ -404,9 +436,10 @@ export function importAll(payload) {
   notifySrs();
 }
 
+// Xoá tiến độ học; giữ tuỳ chọn, mã người chơi và danh sách ôn theo JD (nội dung người dùng tự nhập, không phải tiến độ).
 export function resetAll() {
   for (const key of Object.values(KEYS)) {
-    if (key !== KEYS.prefs && key !== KEYS.player) remove(key);
+    if (key !== KEYS.prefs && key !== KEYS.player && key !== KEYS.jd) remove(key);
   }
   notifySrs();
 }

@@ -1,5 +1,5 @@
 import { RANKS, getRank, getTrack, quizFor, allQuiz, topics, currentTrack } from "../../data/index.js";
-import { quiz as quizStore, prefs } from "../store.js";
+import { quiz as quizStore, prefs, jdLists } from "../store.js";
 import { escapeHtml, fmt, codeOf, topicTag, rankTag, shuffle, percent, formatDuration, docHtml, creditHtml, shareItem, toast } from "../utils.js";
 import { RANKED_COUNT, NICK_MAX, leaderboardEnabled, isRankedRun, currentPlayer, setNickname, submitScore } from "../leaderboard.js";
 import { nickForm, boardHref, boardName, avatar } from "./leaderboard.js";
@@ -22,6 +22,7 @@ import {
 import { openShareSheet, cmp } from "../sharecard.js";
 import { trackEvent } from "../analytics.js";
 import { DRILL_SIZE, weakDrill, drillFocus, trackMastery, masteryPct } from "../mastery.js";
+import { JD_QUIZ_SIZE, jdQuiz, listReport } from "../jd.js";
 
 const COUNTS = [10, 20, 30, 0]; // 0 = tất cả
 const SECONDS_PER_QUESTION = 45; // bảng xếp hạng kiểm tra thời gian theo số này (lb_submit)
@@ -62,6 +63,8 @@ export function mount(el, _params, query) {
     const available = pool().length;
     const wrong = wrongPool().length;
     const focus = drillFocus();
+    const jdSaved = jdLists.all(currentTrack().id);
+    const jdReady = jdSaved.length ? listReport(jdSaved[0]) : null;
     const take = setup.count ? Math.min(setup.count, available) : available;
     const ranked = isRankedRun({ mode: setup.mode, kind: "normal", topicCount: setup.topics.size, total: take });
     const canRank = leaderboardEnabled() && base.length >= RANKED_COUNT;
@@ -161,6 +164,21 @@ export function mount(el, _params, query) {
       }
 
       ${
+        jdReady && jdReady.direct.quiz.length
+          ? `<div class="card drill-cta jd-cta">
+              <div><strong>📋 Quiz theo JD</strong>
+              <p class="muted">${JD_QUIZ_SIZE} câu rải đều các kỹ năng của danh sách
+                <a href="#/${currentTrack().id}/jd/${encodeURIComponent(jdSaved[0].id)}">${escapeHtml(jdSaved[0].name)}</a>${
+                  jdReady.overall.score === null ? "" : ` (độ sẵn sàng ${masteryPct(jdReady.overall.score)})`
+                }, ưu tiên câu bạn đang sai hoặc chưa làm.${
+                  jdSaved.length > 1 ? ` <a href="#/${currentTrack().id}/jd">${jdSaved.length - 1} danh sách khác</a>` : ""
+                }</p></div>
+              <button type="button" class="btn btn-ghost" data-action="start-jd" data-jd="${escapeHtml(jdSaved[0].id)}">Quiz ${JD_QUIZ_SIZE} câu</button>
+            </div>`
+          : ""
+      }
+
+      ${
         wrong
           ? `<div class="card wrong-card">
               <div><strong>${wrong} câu bạn trả lời sai ở lần gần nhất</strong>
@@ -183,10 +201,10 @@ export function mount(el, _params, query) {
   // opts.challenge: { code, name, replay } khi làm bài trong một phòng thách đấu (kind "challenge").
   function start(questions, kind, opts = {}) {
     if (!questions.length) return;
-    const mixed = kind === "retry" || kind === "drill";
+    const mixed = kind === "retry" || kind === "drill" || kind === "jd";
     const mode = opts.mode || (mixed ? "practice" : setup.mode);
     session = {
-      kind, // "normal" | "retry" | "drill" (luyện phần hay sai) | "challenge"
+      kind, // "normal" | "retry" | "drill" (luyện phần hay sai) | "jd" (quiz theo JD) | "challenge"
       track: currentTrack().id,
       rank: mixed ? "mixed" : kind === "challenge" ? challenge.room.rank : setup.rank,
       // Bài luyện phần hay sai: chụp độ vững từng chủ đề lúc bắt đầu để so với sau khi nộp.
@@ -194,6 +212,7 @@ export function mount(el, _params, query) {
       mode,
       makeChallenge: Boolean(opts.makeChallenge),
       challenge: opts.challenge || null,
+      jd: opts.jd || null, // { id, name } của danh sách ôn theo JD
       ranked: isRankedRun({ mode, kind, topicCount: setup.topics.size, total: questions.length }),
       questions: questions.map(prepare),
       answers: new Array(questions.length).fill(null),
@@ -221,6 +240,17 @@ export function mount(el, _params, query) {
     if (!drill) return renderSetup();
     trackEvent("drill/start", "Luyện phần hay sai");
     start(drill.questions, "drill");
+  }
+
+  // Quiz theo JD (#/<track>/quiz?jd=<id>, từ trang Ôn theo JD): câu rải đều các kỹ năng của danh sách,
+  // ưu tiên câu đang sai / chưa làm (js/jd.js), chế độ Luyện tập.
+  function startJd(id) {
+    const list = jdLists.get(id);
+    if (list && list.track !== currentTrack().id && getTrack(list.track)) return location.replace(`#/${list.track}/quiz?jd=${encodeURIComponent(id)}`);
+    const questions = list ? jdQuiz(list) : [];
+    if (!questions.length) return renderSetup();
+    trackEvent("jd/quiz", "Quiz theo JD");
+    start(questions, "jd", { jd: { id: list.id, name: list.name } });
   }
 
   function masteryByTopic() {
@@ -269,6 +299,7 @@ export function mount(el, _params, query) {
     const ok = chosen === q.correctIndex;
     el.innerHTML = `
       ${s.kind === "drill" ? `<p class="drill-playing">🎯 Luyện riêng phần hay sai · tập trung vào chủ đề bạn còn yếu</p>` : ""}
+      ${s.kind === "jd" ? `<p class="drill-playing jd-playing">📋 Quiz theo JD · ${escapeHtml(s.jd.name)}</p>` : ""}
       ${s.challenge ? `<p class="ch-playing">⚔️ Thách đấu · phòng <strong>${escapeHtml(s.challenge.code)}</strong>${s.challenge.replay ? " · làm lại để luyện, không tính điểm" : ""}</p>` : ""}
       <div class="quiz-top">
         <button type="button" class="link-btn" data-action="quit">✕ Thoát</button>
@@ -882,7 +913,15 @@ export function mount(el, _params, query) {
       if (x.correct) t.c++;
     }
     const rankLabel =
-      r.kind === "drill" ? "Luyện phần hay sai" : r.rank === "all" ? "Tổng hợp" : r.rank === "mixed" ? "Làm lại câu sai" : getRank(r.rank).name;
+      r.kind === "drill"
+        ? "Luyện phần hay sai"
+        : r.kind === "jd"
+          ? `Theo JD: ${r.jd.name}`
+          : r.rank === "all"
+            ? "Tổng hợp"
+            : r.rank === "mixed"
+              ? "Làm lại câu sai"
+              : getRank(r.rank).name;
     const studyRank = r.rank === "all" || r.rank === "mixed" ? prefs.get("lastRank", "fresher") : r.rank;
     const shown = reviewFilter === "wrong" ? wrongItems : r.items;
     const canDrill = drillFocus().length > 0;
@@ -907,9 +946,14 @@ export function mount(el, _params, query) {
           <h1>${verdict(p)}</h1>
           <div class="btn-row">
             ${wrongItems.length ? `<button type="button" class="btn btn-primary" data-action="retry">Làm lại ${wrongItems.length} câu sai</button>` : ""}
-            <button type="button" class="btn ${wrongItems.length ? "btn-ghost" : "btn-primary"}" data-action="again">Quiz mới</button>
-            <a class="btn btn-ghost" href="#/study/${studyRank}">Ôn lý thuyết</a>
-            ${r.kind !== "retry" && r.kind !== "drill" ? `<button type="button" class="btn btn-ghost" data-action="share-result">↗ Chia sẻ kết quả</button>` : ""}
+            ${
+              r.kind === "jd"
+                ? `<button type="button" class="btn ${wrongItems.length ? "btn-ghost" : "btn-primary"}" data-action="start-jd">Làm tiếp ${JD_QUIZ_SIZE} câu theo JD</button>
+                   <a class="btn btn-ghost" href="#/${r.track}/jd/${encodeURIComponent(r.jd.id)}">Xem danh sách JD</a>`
+                : `<button type="button" class="btn ${wrongItems.length ? "btn-ghost" : "btn-primary"}" data-action="again">Quiz mới</button>
+                   <a class="btn btn-ghost" href="#/study/${studyRank}">Ôn lý thuyết</a>`
+            }
+            ${r.kind !== "retry" && r.kind !== "drill" && r.kind !== "jd" ? `<button type="button" class="btn btn-ghost" data-action="share-result">↗ Chia sẻ kết quả</button>` : ""}
           </div>
         </div>
       </section>
@@ -1062,6 +1106,10 @@ export function mount(el, _params, query) {
         return start(shuffle(wrongPool()), "retry");
       case "start-drill":
         return startDrill();
+      case "start-jd": {
+        const id = t.dataset.jd || (result && result.jd && result.jd.id);
+        return id ? startJd(id) : renderSetup();
+      }
       case "check":
         return check();
       case "next":
@@ -1136,6 +1184,7 @@ export function mount(el, _params, query) {
   if (query.challenge !== undefined) openChallenge(query.challenge);
   else if (query.wrong === "1" && wrongPool().length) start(shuffle(wrongPool()), "retry");
   else if (query.drill === "1") startDrill(); // từ trang Tiến độ / Trang chủ; chưa có chủ đề yếu thì về màn thiết lập
+  else if (query.jd) startJd(query.jd); // từ trang Ôn theo JD; danh sách không còn thì về màn thiết lập
   else if (query.ranked === "1" && leaderboardEnabled() && quizFor(setup.rank).length >= RANKED_COUNT) {
     // Nút "Thi ngay" ở trang Bảng xếp hạng: vào thẳng đề chuẩn (không đổi tuỳ chọn đã lưu).
     setup.mode = "exam";

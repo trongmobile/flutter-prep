@@ -107,11 +107,11 @@ export function mount(el) {
                 <tbody>${recent
                   .map((h) => {
                     const p = percent(h.correct, h.total);
-                    const rank = h.rank === "all" ? "Tổng hợp" : h.rank === "mixed" ? (h.kind === "drill" ? "Phần hay sai" : "Câu sai") : getRank(h.rank)?.name || h.rank;
+                    const rank = h.rank === "all" ? "Tổng hợp" : h.rank === "mixed" ? (h.kind === "drill" ? "Phần hay sai" : h.kind === "jd" ? "Theo JD" : "Câu sai") : getRank(h.rank)?.name || h.rank;
                     return `<tr>
                       <td>${formatDate(h.ts)}</td>
                       <td>${escapeHtml(rank)}</td>
-                      <td>${h.kind === "retry" ? "Làm lại" : h.kind === "drill" ? "Luyện phần yếu" : h.kind === "challenge" ? "Thách đấu" : h.mode === "exam" ? "Thi thử" : "Luyện tập"}</td>
+                      <td>${h.kind === "retry" ? "Làm lại" : h.kind === "drill" ? "Luyện phần yếu" : h.kind === "jd" ? "Ôn theo JD" : h.kind === "challenge" ? "Thách đấu" : h.mode === "exam" ? "Thi thử" : "Luyện tập"}</td>
                       <td><span class="score-pill ${p >= 70 ? "good" : p >= 50 ? "mid" : "low"}">${h.correct}/${h.total} · ${p}%</span></td>
                       <td>${formatDuration(h.duration)}</td>
                     </tr>`;

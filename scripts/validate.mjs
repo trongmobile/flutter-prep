@@ -73,6 +73,33 @@ for (const track of TRACKS) {
   for (const topic of Object.keys(track.topics)) {
     if (!(track.keywords && track.keywords[topic] && track.keywords[topic].length)) warnings.push(`data/tracks.js: ${track.id} topic "${topic}" has no JD keywords`);
   }
+  // Kỹ năng gợi ý của Ôn theo JD: topic hợp lệ, mỗi term là từ khoá của topic đó (để JD nhắc tới term thì chip được bật),
+  // nhãn không trùng, một term chỉ thuộc một kỹ năng.
+  const fold = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d");
+  const skillLabels = new Set();
+  const termOwner = new Map();
+  for (const [i, s] of (track.skills || []).entries()) {
+    const where = `data/tracks.js: ${track.id} skills[${i}]${s && s.label ? ` "${s.label}"` : ""}`;
+    if (!isStr(s.label)) errors.push(`${where}: missing label`);
+    else if (skillLabels.has(fold(s.label))) errors.push(`${where}: duplicate label`);
+    else skillLabels.add(fold(s.label));
+    if (!(s.topic in track.topics)) {
+      errors.push(`${where}: invalid topic "${s.topic}"`);
+      continue;
+    }
+    if (!Array.isArray(s.terms) || !s.terms.length || !s.terms.every(isStr)) {
+      errors.push(`${where}: terms must be a non-empty array of strings`);
+      continue;
+    }
+    const topicWords = new Set((track.keywords[s.topic] || []).map(fold));
+    for (const term of s.terms) {
+      if (!topicWords.has(fold(term))) errors.push(`${where}: term "${term}" is not in keywords.${s.topic}`);
+      const prev = termOwner.get(fold(term));
+      if (prev && prev !== s.label) warnings.push(`${where}: term "${term}" also belongs to "${prev}"`);
+      termOwner.set(fold(term), s.label);
+    }
+  }
+  if (!(track.skills || []).length) warnings.push(`data/tracks.js: ${track.id} has no JD skills`);
   seenText = new Map();
   const roadmapDays = track.id === "flutter" ? (await import("../data/flutter/roadmap.js")).DAYS : [];
   for (const d of roadmapDays) {

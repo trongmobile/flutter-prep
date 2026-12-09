@@ -3,7 +3,7 @@
 // idPrefix: tiền tố id câu hỏi (vd. "and-jun-q01"); Flutter giữ id cũ không có tiền tố.
 // docs: link tài liệu chính thức của nền tảng, hiển thị trên trang chủ và trang ôn luyện.
 
-// Từ khoá nhận diện chủ đề trong mô tả công việc (JD) cho tính năng phỏng vấn thử theo JD (js/jd.js).
+// Từ khoá nhận diện chủ đề trong mô tả công việc (JD) cho Ôn theo JD và Phỏng vấn thử (js/jd.js).
 // Không phân biệt hoa thường và dấu tiếng Việt; khớp theo từ nguyên vẹn. COMMON_KEYWORDS dùng cho mọi track,
 // mỗi track bổ sung từ khoá riêng qua keywords({ topic: [...] }). Chủ đề track không có (vd. arch của React Native) bị bỏ qua khi nhận diện.
 // Key riêng của track phải là topic của track (scripts/validate.mjs kiểm tra).
@@ -11,7 +11,7 @@ export const COMMON_KEYWORDS = {
   arch: ["clean architecture", "mvvm", "mvi", "mvc", "mvp", "dependency injection", "modularization", "architecture", "solid", "design pattern", "kiến trúc", "monorepo"],
   data: ["rest", "restful", "api", "graphql", "websocket", "json", "networking", "offline", "firebase", "sqlite"],
   perf: ["performance", "optimize", "optimized", "optimizing", "optimise", "optimised", "optimising", "optimization", "profiling", "memory leak", "fps", "startup time", "hiệu năng", "tối ưu"],
-  testing: ["unit test", "testing", "tdd", "e2e", "ci/cd", "cicd", "continuous integration", "continuous delivery", "continuous deployment", "github actions", "fastlane", "bitrise", "jenkins", "kiểm thử"],
+  testing: ["unit test", "testing", "tdd", "e2e", "ci/cd", "cicd", "ci", "continuous integration", "continuous delivery", "continuous deployment", "github actions", "fastlane", "bitrise", "jenkins", "kiểm thử"],
   security: ["security", "bảo mật", "encryption", "mã hóa", "biometric", "ssl pinning", "certificate pinning", "obfuscation", "oauth", "jwt", "owasp", "secure storage"],
   design: ["system design", "thiết kế hệ thống", "scalable", "scalability", "offline-first", "offline first", "architecture design"],
   soft: ["leadership", "tech lead", "team lead", "lead a team", "leading a team", "mentor", "mentoring", "code review", "agile", "scrum", "communication", "teamwork", "soft skill", "kỹ năng mềm", "giao tiếp", "làm việc nhóm", "dẫn dắt"],
@@ -20,6 +20,19 @@ const keywords = (extra) =>
   Object.fromEntries(
     [...new Set([...Object.keys(COMMON_KEYWORDS), ...Object.keys(extra)])].map((topic) => [topic, [...(COMMON_KEYWORDS[topic] || []), ...(extra[topic] || [])]]),
   );
+
+// Kỹ năng gợi ý cho trang Ôn theo JD (js/jd.js, js/views/jd.js): chip chọn nhanh stack/yêu cầu.
+// skill(label, topic, ...terms): câu hỏi/quiz nhắc tới một trong các terms được coi là khớp kỹ năng; bỏ trống terms = label viết thường.
+// Từ khoá trong JD thuộc terms của kỹ năng nào thì JD được tính là yêu cầu kỹ năng đó.
+// Mỗi term phải nằm trong keywords[topic] của track (scripts/validate.mjs kiểm tra).
+const skill = (label, topic, ...terms) => ({ label, topic, terms: terms.length ? terms : [label.toLowerCase()] });
+const CI_TERMS = ["ci/cd", "cicd", "ci", "continuous integration", "continuous delivery", "continuous deployment", "github actions", "fastlane", "bitrise", "jenkins"];
+const PERF_TERMS = COMMON_KEYWORDS.perf;
+const SECURITY_TERMS = COMMON_KEYWORDS.security;
+const SHARED_SKILLS = [
+  skill("System Design", "design", "system design", "offline-first", "offline first", "scalable", "scalability"),
+  skill("Leadership", "soft", "leadership", "tech lead", "team lead", "lead a team", "leading a team", "mentor", "mentoring", "code review", "dẫn dắt"),
+];
 
 export const TRACKS = [
   {
@@ -61,11 +74,39 @@ export const TRACKS = [
       navigation: ["navigation", "go_router", "gorouter", "auto_route", "deep link", "deeplink", "routing", "navigator"],
       arch: ["get_it", "injectable", "melos"],
       data: ["dio", "http", "drift", "hive", "isar", "sharedpreferences", "shared preferences", "local storage", "firestore", "grpc"],
-      native: ["native", "platform channel", "method channel", "ffi", "kotlin", "swift", "objective-c", "plugin", "push notification", "fcm", "apns", "add-to-app", "platform view", "bluetooth", "ble", "nfc"],
+      native: ["native", "platform channel", "method channel", "methodchannel", "eventchannel", "event channel", "pigeon", "ffi", "kotlin", "swift", "objective-c", "plugin", "push notification", "fcm", "apns", "add-to-app", "platform view", "bluetooth", "ble", "nfc"],
       perf: ["jank", "devtools", "app size"],
       testing: ["widget test", "integration test", "codemagic", "gitlab ci", "automation test", "mocktail", "mockito"],
       security: ["keychain", "keystore"],
     }),
+    skills: [
+      skill("Bloc", "state", "bloc", "cubit"),
+      skill("Riverpod", "state"),
+      skill("Provider", "state"),
+      skill("GetX", "state"),
+      skill("Future & Stream", "async", "future", "stream", "async", "await"),
+      skill("Isolate", "async"),
+      skill("Animation", "widget"),
+      skill("Rendering & CustomPaint", "layout", "rendering", "custompaint", "renderobject"),
+      skill("Responsive UI", "layout", "responsive", "adaptive"),
+      skill("Navigation / go_router", "navigation", "go_router", "gorouter", "navigator", "navigation", "deep link", "deeplink"),
+      skill("Clean Architecture & SOLID", "arch", "clean architecture", "solid", "design pattern"),
+      skill("MVVM", "arch"),
+      skill("Dependency Injection", "arch", "dependency injection", "get_it", "injectable"),
+      skill("REST API / Dio", "data", "rest", "restful", "dio", "http"),
+      skill("GraphQL", "data"),
+      skill("Firebase", "data", "firebase", "firestore"),
+      skill("Local DB", "data", "hive", "isar", "drift", "sqlite", "sharedpreferences", "shared preferences", "local storage"),
+      skill("MethodChannel", "native", "methodchannel", "method channel", "platform channel", "eventchannel", "event channel", "pigeon"),
+      skill("FFI", "native"),
+      skill("Push Notification", "native", "push notification", "fcm", "apns"),
+      skill("Performance", "perf", ...PERF_TERMS, "jank", "devtools"),
+      skill("Unit Test", "testing", "unit test", "mocktail", "mockito", "tdd"),
+      skill("Widget & Integration Test", "testing", "widget test", "integration test"),
+      skill("CI/CD", "testing", ...CI_TERMS, "codemagic", "gitlab ci"),
+      skill("Security", "security", ...SECURITY_TERMS, "keychain", "keystore"),
+      ...SHARED_SKILLS,
+    ],
   },
   {
     id: "android",
@@ -112,6 +153,34 @@ export const TRACKS = [
       testing: ["espresso", "ui test", "junit", "mockk", "mockito", "robolectric", "compose test"],
       security: ["keystore", "proguard", "play integrity", "safetynet"],
     }),
+    skills: [
+      skill("Coroutines", "coroutines", "coroutine", "coroutines", "suspend"),
+      skill("Flow / StateFlow", "coroutines", "kotlin flow", "stateflow", "sharedflow"),
+      skill("RxJava", "coroutines", "rxjava", "rxkotlin"),
+      skill("Jetpack Compose", "ui", "jetpack compose", "compose"),
+      skill("XML View & RecyclerView", "ui", "xml layout", "recyclerview", "view system", "custom view", "constraintlayout"),
+      skill("Lifecycle & ViewModel", "components", "lifecycle", "viewmodel", "activity", "fragment", "process death"),
+      skill("Navigation Component", "navigation", "navigation component", "navigation", "deep link", "deeplink", "app link"),
+      skill("Clean Architecture & SOLID", "arch", "clean architecture", "solid", "design pattern"),
+      skill("MVVM / MVI", "arch", "mvvm", "mvi"),
+      skill("Hilt / Dagger", "arch", "hilt", "dagger", "koin", "dependency injection"),
+      skill("Modularization", "arch", "modularization", "multi-module"),
+      skill("Retrofit / OkHttp", "data", "retrofit", "okhttp", "rest", "restful"),
+      skill("Room", "data", "room", "sqlite", "datastore"),
+      skill("GraphQL", "data"),
+      skill("Firebase", "data"),
+      skill("WorkManager & Service", "background", "workmanager", "work manager", "foreground service", "alarmmanager", "jobscheduler"),
+      skill("Push Notification", "background", "push notification", "fcm"),
+      skill("Gradle & Build", "build", "gradle", "build variant", "flavor", "flavors", "proguard", "r8", "version catalog"),
+      skill("Performance", "perf", ...PERF_TERMS, "anr", "jank", "leakcanary"),
+      skill("Kotlin Multiplatform", "kotlin", "kotlin multiplatform", "kmp"),
+      skill("Java & JVM", "java", "java", "jvm", "multithreading"),
+      skill("Unit Test", "testing", "unit test", "junit", "mockk", "mockito", "robolectric", "tdd"),
+      skill("UI Test", "testing", "espresso", "ui test", "compose test"),
+      skill("CI/CD", "testing", ...CI_TERMS),
+      skill("Security", "security", ...SECURITY_TERMS, "keystore", "play integrity"),
+      ...SHARED_SKILLS,
+    ],
   },
   {
     id: "ios",
@@ -156,6 +225,34 @@ export const TRACKS = [
       testing: ["xctest", "xcuitest", "ui test", "swift testing", "snapshot test", "xcode cloud", "mock"],
       security: ["keychain", "face id", "touch id", "app attest", "jailbreak"],
     }),
+    skills: [
+      skill("SwiftUI", "swiftui", "swiftui", "observable", "observableobject", "declarative ui"),
+      skill("UIKit & Auto Layout", "uikit", "uikit", "auto layout", "autolayout", "storyboard", "xib", "uitableview", "uicollectionview", "programmatic ui", "snapkit"),
+      skill("Swift Concurrency", "concurrency", "async/await", "async await", "actor", "structured concurrency", "sendable", "swift 6"),
+      skill("Combine", "concurrency"),
+      skill("GCD & Threading", "concurrency", "gcd", "grand central dispatch", "operationqueue", "multithreading"),
+      skill("RxSwift", "concurrency"),
+      skill("ARC & Memory", "memory", "arc", "memory management", "retain cycle", "unowned"),
+      skill("Protocol & Generics", "swift", "protocol-oriented", "generics", "property wrapper"),
+      skill("Objective-C", "swift", "objective-c", "objc"),
+      skill("Swift Package Manager", "swift", "swift package manager", "spm"),
+      skill("Navigation & Coordinator", "navigation", "navigation", "coordinator", "navigationstack", "deep link", "deeplink", "universal link", "routing"),
+      skill("Clean Architecture & SOLID", "arch", "clean architecture", "solid", "design pattern"),
+      skill("MVVM", "arch"),
+      skill("VIPER / TCA", "arch", "viper", "tca", "composable architecture"),
+      skill("URLSession & Networking", "data", "urlsession", "alamofire", "codable", "rest", "restful"),
+      skill("Core Data / SwiftData", "data", "core data", "coredata", "swiftdata", "realm"),
+      skill("Push Notification", "platform", "push notification", "apns"),
+      skill("In-App Purchase", "platform", "storekit", "in-app purchase", "iap"),
+      skill("Widget & Extension", "platform", "widgetkit", "app extension"),
+      skill("App Store & TestFlight", "platform", "app store", "testflight"),
+      skill("Performance & Instruments", "perf", ...PERF_TERMS, "instruments", "time profiler", "launch time"),
+      skill("Unit Test", "testing", "unit test", "xctest", "tdd"),
+      skill("UI Test", "testing", "xcuitest", "ui test", "snapshot test"),
+      skill("CI/CD", "testing", ...CI_TERMS, "xcode cloud"),
+      skill("Security", "security", ...SECURITY_TERMS, "keychain", "face id", "touch id"),
+      ...SHARED_SKILLS,
+    ],
   },
   {
     id: "react-native",
@@ -201,6 +298,31 @@ export const TRACKS = [
       security: ["keychain", "keystore", "jailbreak", "root detection", "secure storage"],
       design: ["super app", "microfrontend", "micro-frontend", "white label"],
     }),
+    skills: [
+      skill("TypeScript", "js"),
+      skill("React Hooks", "react", "react hooks", "hooks", "useeffect", "usestate", "usememo", "usecallback"),
+      skill("Redux Toolkit", "state", "redux", "redux toolkit"),
+      skill("Zustand", "state"),
+      skill("MobX", "state"),
+      skill("React Query", "data", "react query", "tanstack query", "rtk query", "swr"),
+      skill("REST API / Axios", "data", "axios", "fetch", "rest", "restful"),
+      skill("GraphQL / Apollo", "data", "graphql", "apollo"),
+      skill("AsyncStorage / MMKV", "data", "asyncstorage", "async storage", "mmkv", "realm", "watermelondb", "sqlite"),
+      skill("React Navigation", "navigation", "react navigation", "expo router", "navigation", "deep link", "deeplink"),
+      skill("FlatList / FlashList", "components", "flatlist", "flashlist", "scrollview"),
+      skill("Native Modules", "native", "native module", "native modules", "turbomodule", "turbomodules", "turbo module", "bridge", "expo modules"),
+      skill("New Architecture", "native", "new architecture", "jsi", "fabric", "bridgeless", "codegen"),
+      skill("Push Notification", "native", "push notification", "fcm", "apns"),
+      skill("Reanimated & Gesture", "animation", "reanimated", "gesture handler", "gesture", "animation"),
+      skill("Expo / EAS", "tooling", "expo", "eas"),
+      skill("CodePush / OTA", "tooling", "codepush", "ota", "over-the-air"),
+      skill("Performance & Hermes", "perf", ...PERF_TERMS, "hermes", "re-render", "rerender", "bundle size"),
+      skill("Jest & Testing Library", "testing", "jest", "react native testing library", "testing library", "unit test"),
+      skill("E2E Test", "testing", "detox", "maestro", "appium", "e2e"),
+      skill("CI/CD", "testing", ...CI_TERMS),
+      skill("Security", "security", ...SECURITY_TERMS, "keychain", "keystore"),
+      ...SHARED_SKILLS,
+    ],
   },
 ];
 

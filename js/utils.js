@@ -223,8 +223,9 @@ export function docHtml(item) {
   return `<p class="doc-link"><a href="${escapeHtml(item.doc)}" target="_blank" rel="noopener">Đọc thêm trong tài liệu · ${escapeHtml(host)} ↗</a></p>`;
 }
 
-// Phạm vi một buổi phỏng vấn thử trong lịch sử: "Senior", "Mọi rank · 3 chủ đề".
+// Phạm vi một buổi phỏng vấn thử trong lịch sử: "Senior", "Mọi rank · 3 chủ đề", "Theo JD · <tên danh sách>".
 export function interviewScope(h) {
+  if (h.jd) return `Theo JD · ${h.jd}`;
   const rank = h.rank === "all" ? "Mọi rank" : getRank(h.rank)?.name || h.rank;
   return Array.isArray(h.topics) && h.topics.length ? `${rank} · ${h.topics.length} chủ đề` : rank;
 }

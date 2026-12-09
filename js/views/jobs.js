@@ -64,6 +64,12 @@ export function mount(el) {
       <div class="job-sites"></div>
     </section>
 
+    <section class="card drill-cta jd-cta lead">
+      <div><strong>📋 Đã chọn được vị trí?</strong>
+        <p class="muted">Dán JD vào trang Ôn theo JD: site gom câu hỏi phỏng vấn và quiz ${escapeHtml(track.name)} sát nhất với yêu cầu của vị trí đó, kèm độ sẵn sàng theo từng kỹ năng.</p></div>
+      <a class="btn btn-primary" href="#/${track.id}/jd">Ôn theo JD →</a>
+    </section>
+
     <section>
       <div class="section-head">
         <h2>Tin từ cộng đồng</h2>

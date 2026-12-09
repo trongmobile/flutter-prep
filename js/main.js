@@ -12,6 +12,7 @@ import * as review from "./views/review.js";
 import * as interview from "./views/interview.js";
 import * as question from "./views/question.js";
 import * as leaderboard from "./views/leaderboard.js";
+import * as jd from "./views/jd.js";
 import { prefs } from "./store.js";
 import { TRACKS, DEFAULT_TRACK, getTrack, trackOfId, loadTrack, setActiveTrack } from "../data/index.js";
 import { trackPageview } from "./analytics.js";
@@ -22,12 +23,13 @@ import { celebrateStreak } from "./sharecard.js";
 // #/<track>/challenge/<mã>: phòng thách đấu, dùng chung màn làm bài của Quiz.
 const challenge = { mount: (el, params, query) => quiz.mount(el, [], { ...query, challenge: params[0] || "" }) };
 
-const VIEWS = { home, study, review, quiz, challenge, leaderboard, interview, roadmap, progress, jobs, community, q: question };
+const VIEWS = { home, study, review, quiz, challenge, leaderboard, interview, jd, roadmap, progress, jobs, community, q: question };
 const TITLES = {
   home: "Trang chủ",
   study: "Ôn luyện",
   review: "Ôn hôm nay",
   interview: "Phỏng vấn thử",
+  jd: "Ôn theo JD",
   q: "Câu hỏi",
   quiz: "Quiz",
   challenge: "Thách đấu",
@@ -38,7 +40,7 @@ const TITLES = {
   community: "Cộng đồng",
 };
 // View gắn với một track (URL có tiền tố track); các view còn lại dùng chung.
-const TRACK_VIEWS = new Set(["home", "study", "review", "quiz", "challenge", "leaderboard", "interview", "roadmap", "progress", "jobs"]);
+const TRACK_VIEWS = new Set(["home", "study", "review", "quiz", "challenge", "leaderboard", "interview", "jd", "roadmap", "progress", "jobs"]);
 
 const app = document.getElementById("app");
 let current = null; // { destroy?, canLeave? } do view trả về
@@ -115,6 +117,7 @@ async function route() {
 // Menu và ô chọn track luôn trỏ tới track đang chọn.
 function updateNav(name, track) {
   if (name === "challenge") name = "quiz";
+  if (name === "jd") name = "interview"; // Ôn theo JD không có tab riêng, nằm trong mục Phỏng vấn thử
   const nav = document.getElementById("nav");
   for (const a of nav.querySelectorAll("[data-nav]")) {
     const view = a.dataset.nav;
@@ -142,7 +145,7 @@ trackSelect.addEventListener("change", () => {
   const { name, params } = parseHash();
   let target = `#/${next.id}`;
   if (name === "study" || name === "quiz" || name === "leaderboard") target += `/${name}${name !== "quiz" && params[0] ? "/" + params[0] : ""}`;
-  else if (["review", "interview", "progress", "jobs"].includes(name) || (name === "roadmap" && next.hasRoadmap)) target += `/${name}`;
+  else if (["review", "interview", "jd", "progress", "jobs"].includes(name) || (name === "roadmap" && next.hasRoadmap)) target += `/${name}`;
   else if (name === "community") {
     prefs.set("track", next.id);
     return route();

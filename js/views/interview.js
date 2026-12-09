@@ -1,7 +1,9 @@
-import { RANKS, getRank, questionsFor, allQuestions, topics, topicName, currentTrack } from "../../data/index.js";
-import { srs, interview as interviewStore, prefs } from "../store.js";
+import { RANKS, getRank, getTrack, questionsFor, allQuestions, topics, topicName, currentTrack } from "../../data/index.js";
+import { srs, interview as interviewStore, prefs, jdLists } from "../store.js";
 import { escapeHtml, fmt, codeOf, topicTag, rankTag, shuffle, formatDuration, formatDate, docHtml, creditHtml, percent, interviewScope } from "../utils.js";
-import { detectTopics } from "../jd.js";
+import { detectTopics, jdQuestions, jdQuestionCount } from "../jd.js";
+import { prefillDraft } from "./jd.js";
+import { trackEvent } from "../analytics.js";
 
 const COUNTS = [5, 8, 10];
 const TIMES = [60, 120, 180];
@@ -28,7 +30,13 @@ function pickQuestions(pool, n) {
   return out;
 }
 
-export function mount(el) {
+export function mount(el, _params, query = {}) {
+  // #/<track>/interview?jd=<id>: bốc câu từ danh sách ôn theo JD thay cho rank / chủ đề.
+  const fromJd = query.jd ? jdLists.get(query.jd) : null;
+  if (fromJd && fromJd.track !== currentTrack().id && getTrack(fromJd.track)) {
+    location.replace(`#/${fromJd.track}/interview?jd=${encodeURIComponent(fromJd.id)}`);
+    return;
+  }
   const lastRank = prefs.get("interviewRank", prefs.get("lastRank", "junior"));
   const setup = {
     rank: getRank(lastRank) || lastRank === "all" ? lastRank : "junior", // "all": mọi rank
@@ -38,6 +46,7 @@ export function mount(el) {
     count: COUNTS.includes(Number(prefs.get("interviewCount"))) ? Number(prefs.get("interviewCount")) : 5,
     time: TIMES.includes(Number(prefs.get("interviewTime"))) ? Number(prefs.get("interviewTime")) : 120,
     record: canRecord() && prefs.get("interviewRecord", true) !== false,
+    list: fromJd && fromJd.track === currentTrack().id ? fromJd : null, // danh sách ôn theo JD đang dùng
   };
 
   let s = null; // buổi phỏng vấn đang diễn ra
@@ -59,7 +68,8 @@ export function mount(el) {
   function renderSetup(note = "") {
     const history = interviewStore.history(currentTrack().id).slice(-5).reverse();
     const counts = topicCounts();
-    const available = pool().length;
+    const available = setup.list ? jdQuestionCount(setup.list) : pool().length;
+    const jdSaved = jdLists.all(currentTrack().id);
     const shown = Math.min(setup.count, available);
     const minutes = Math.round((shown * (setup.time + 45)) / 60);
     el.innerHTML = `
@@ -70,6 +80,14 @@ export function mount(el) {
       </header>
       ${note ? `<div class="notice">${escapeHtml(note)}</div>` : ""}
       <div class="card setup">
+        ${
+          setup.list
+            ? `<div class="setup-row">
+                <div class="setup-label">Bộ câu hỏi</div>
+                <p class="jd-source">📋 Theo danh sách <a href="#/${currentTrack().id}/jd/${encodeURIComponent(setup.list.id)}"><strong>${escapeHtml(setup.list.name)}</strong></a> · ${available} câu khớp</p>
+                <p class="muted small">Câu được rải đều các kỹ năng trong JD, ưu tiên câu bạn chưa ôn hoặc còn yếu. <button type="button" class="link-btn" data-action="clear-list">Chọn theo rank / chủ đề thay thế</button></p>
+              </div>`
+            : `
         <div class="setup-row">
           <div class="setup-label">Rank phỏng vấn</div>
           <div class="chips">
@@ -94,13 +112,25 @@ export function mount(el) {
           </div>
         </div>
         <div class="setup-row">
-          <label class="setup-label" for="jd-input">Hoặc dán mô tả công việc (JD) <span class="muted">— tự chọn chủ đề phù hợp</span></label>
+          <label class="setup-label" for="jd-input">Hoặc theo mô tả công việc (JD) <span class="muted">— ${
+            jdSaved.length ? "chọn danh sách ôn theo JD đã lưu, hoặc dán JD mới để tự chọn chủ đề" : "dán JD để tự chọn chủ đề phù hợp"
+          }</span></label>
+          ${
+            jdSaved.length
+              ? `<div class="chips jd-saved" role="group" aria-label="Danh sách ôn theo JD đã lưu">
+                  ${jdSaved.map((l) => `<button type="button" class="chip" data-use-list="${escapeHtml(l.id)}">📋 ${escapeHtml(l.name)}</button>`).join("")}
+                  <a class="link-btn" href="#/${currentTrack().id}/jd">Quản lý danh sách</a>
+                </div>`
+              : ""
+          }
           <textarea class="input jd-input" id="jd-input" rows="4" data-control="jd" placeholder="Dán phần yêu cầu kỹ thuật của JD vào đây, ví dụ: thành thạo Riverpod/Bloc, REST API, unit test, CI/CD…">${escapeHtml(setup.jd)}</textarea>
           <div class="jd-actions">
             <button type="button" class="btn btn-ghost" data-action="detect">Chọn chủ đề theo JD</button>
+            <button type="button" class="link-btn" data-action="to-jd">Lưu thành danh sách ôn theo JD →</button>
             ${setup.jdNote ? `<span class="muted small" role="status">${escapeHtml(setup.jdNote)}</span>` : ""}
           </div>
-        </div>
+        </div>`
+        }
         <div class="setup-row">
           <div class="setup-label">Số câu hỏi</div>
           <div class="seg" role="group" aria-label="Số câu hỏi">
@@ -123,8 +153,8 @@ export function mount(el) {
           </label>
         </div>
         <div class="setup-foot">
-          <span class="muted">Khoảng <strong>${minutes} phút</strong> · ${shown} câu ${escapeHtml(rankName(setup.rank))}${
-            setup.topics.size ? ` · ${setup.topics.size} chủ đề` : ""
+          <span class="muted">Khoảng <strong>${minutes} phút</strong> · ${shown} câu ${setup.list ? "theo JD" : escapeHtml(rankName(setup.rank))}${
+            !setup.list && setup.topics.size ? ` · ${setup.topics.size} chủ đề` : ""
           }${shown < setup.count ? ` <span class="small">(chỉ có ${available} câu phù hợp)</span>` : ""}</span>
           <button type="button" class="btn btn-primary" data-action="start"${available ? "" : " disabled"}>Bắt đầu phỏng vấn →</button>
         </div>
@@ -161,8 +191,9 @@ export function mount(el) {
   // ---------- Buổi phỏng vấn ----------
   async function start() {
     cleanupMedia();
-    const questions = pickQuestions(pool(), setup.count);
+    const questions = setup.list ? jdQuestions(setup.list, setup.count) : pickQuestions(pool(), setup.count);
     if (!questions.length) return renderSetup("Chưa có câu hỏi phù hợp với lựa chọn này. Hãy đổi rank hoặc bỏ bớt chủ đề.");
+    if (setup.list) trackEvent("jd/interview", "Phỏng vấn thử theo JD");
     let note = "";
     if (setup.record) {
       try {
@@ -325,8 +356,8 @@ export function mount(el) {
     interviewStore.record({
       ts: Date.now(),
       track: currentTrack().id,
-      rank: setup.rank,
-      ...(setup.topics.size ? { topics: [...setup.topics] } : {}),
+      rank: setup.list ? "all" : setup.rank,
+      ...(setup.list ? { jd: setup.list.name } : setup.topics.size ? { topics: [...setup.topics] } : {}),
       total: s.questions.length,
       score,
       max,
@@ -356,13 +387,17 @@ export function mount(el) {
           <span class="score-pct">${p}%</span>
         </div>
         <div class="result-info">
-          <div class="eyebrow">phỏng vấn thử · ${escapeHtml(rankName(setup.rank))} · ${formatDuration(duration)}</div>
+          <div class="eyebrow">phỏng vấn thử · ${escapeHtml(setup.list ? `theo JD: ${setup.list.name}` : rankName(setup.rank))} · ${formatDuration(duration)}</div>
           <h1>${verdict(p)}</h1>
           ${weak ? `<p class="muted">${weak} câu chưa tốt đã được thêm vào <a href="#/review">Ôn hôm nay</a>.</p>` : ""}
           <div class="btn-row">
             <button type="button" class="btn btn-primary" data-action="again">Phỏng vấn lại</button>
             <button type="button" class="btn btn-ghost" data-action="setup">Đổi thiết lập</button>
-            <a class="btn btn-ghost" href="#/review">Ôn hôm nay</a>
+            ${
+              setup.list
+                ? `<a class="btn btn-ghost" href="#/${currentTrack().id}/jd/${encodeURIComponent(setup.list.id)}">Xem danh sách JD</a>`
+                : `<a class="btn btn-ghost" href="#/review">Ôn hôm nay</a>`
+            }
           </div>
         </div>
       </section>
@@ -435,6 +470,14 @@ export function mount(el) {
   el.addEventListener("click", (e) => {
     const t = e.target.closest("button");
     if (!t || !el.contains(t)) return;
+    if (t.dataset.useList) {
+      const list = jdLists.get(t.dataset.useList);
+      if (list) {
+        setup.list = list;
+        history.replaceState(null, "", `#/${currentTrack().id}/interview?jd=${encodeURIComponent(list.id)}`);
+      }
+      return renderSetup();
+    }
     if (t.dataset.rank) {
       setup.rank = t.dataset.rank;
       prefs.set("interviewRank", setup.rank);
@@ -468,6 +511,15 @@ export function mount(el) {
         return renderSetup();
       case "detect":
         return detectFromJd();
+      case "to-jd":
+        // Mang JD đã dán sang trang Ôn theo JD.
+        prefillDraft(el.querySelector("[data-control=jd]").value);
+        location.hash = `#/${currentTrack().id}/jd`;
+        return;
+      case "clear-list":
+        setup.list = null;
+        history.replaceState(null, "", `#/${currentTrack().id}/interview`);
+        return renderSetup();
       case "answer":
         return beginAnswer();
       case "done":

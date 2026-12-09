@@ -1,5 +1,5 @@
 import { RANKS, TRACKS, allQuestions, allQuiz, questionsFor, quizFor, roadmap as roadmapData, currentTrack, rankDesc } from "../../data/index.js";
-import { study, quiz, roadmap, activity, prefs } from "../store.js";
+import { study, quiz, roadmap, activity, prefs, jdLists } from "../store.js";
 import { escapeHtml, percent, stackedBar } from "../utils.js";
 import { reviewQueue } from "./review.js";
 import { drillFocus } from "../mastery.js";
@@ -19,6 +19,7 @@ export function mount(el) {
   const plan = roadmapData();
   const doneDays = plan ? roadmap.completed(plan.DAYS.length) : new Set();
   const nextDay = plan && plan.DAYS.find((d) => !doneDays.has(d.day));
+  const jdSaved = jdLists.all(track.id);
 
   const rankCards = RANKS.map((r) => {
     const qs = questionsFor(r.id);
@@ -100,6 +101,16 @@ export function mount(el) {
         <span class="today-title">Phỏng vấn thử</span>
         <span class="today-count">Câu hỏi theo rank hoặc theo JD bạn nhắm tới, đếm giờ, ghi âm câu trả lời rồi tự chấm.</span>
         <span class="today-cta">Bắt đầu phỏng vấn →</span>
+      </a>
+      <a class="card today-card" href="${jdSaved.length ? `#/${track.id}/jd/${encodeURIComponent(jdSaved[0].id)}` : "#/jd"}">
+        <span class="eyebrow">ôn trúng trọng tâm</span>
+        <span class="today-title">Ôn theo JD</span>
+        <span class="today-count">${
+          jdSaved.length
+            ? `Tiếp tục <strong>${escapeHtml(jdSaved[0].name)}</strong>${jdSaved.length > 1 ? ` · ${jdSaved.length} danh sách` : ""}`
+            : "Dán mô tả công việc hoặc chọn stack, site gom câu hỏi + quiz sát nhất thành danh sách ôn riêng."
+        }</span>
+        <span class="today-cta">${jdSaved.length ? "Mở danh sách →" : "Tạo danh sách →"}</span>
       </a>
     </section>
 

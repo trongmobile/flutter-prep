@@ -9,6 +9,7 @@ Website **Mobile Interview**: ôn phỏng vấn mobile theo nền tảng (**Flut
 - **Bảng xếp hạng**: bài _Thi thử_ đề chuẩn (20 câu, không lọc chủ đề) được xếp hạng theo nền tảng × rank (và Tổng hợp), có bảng _Tuần này_ và _Mọi thời đại_. Người thi tự đặt biệt danh, không cần đăng nhập. Điểm lưu trên Supabase (xem [Bật bảng xếp hạng](#bật-bảng-xếp-hạng-supabase)).
 - **Ôn hôm nay**: ôn tập ngắt quãng (hộp Leitner 1 → 3 → 7 → 14 → 30 → 60 ngày). Mỗi ngày gồm các câu đến hạn + vài câu mới; tự chấm _Quên / Khó / Nhớ_. Số câu cần ôn hiện trên menu.
 - **Phỏng vấn thử**: bốc câu ngẫu nhiên theo rank (xen kẽ chủ đề), đếm giờ, ghi âm câu trả lời ngay trên trình duyệt để nghe lại, tự chấm; câu chưa tốt tự vào lịch ôn.
+- **Ôn theo JD** (`#/<track>/jd`, không có tab riêng: nằm trong mục Phỏng vấn thử, mở từ thẻ ở Trang chủ, ô JD của Phỏng vấn thử, thẻ Quiz theo JD ở trang Quiz và trang Việc làm): dán mô tả công việc hoặc bấm chọn stack (Bloc, Riverpod, Clean Architecture, MethodChannel, CI/CD, Unit Test...). Site nhận ra kỹ năng và rank (theo chức danh hoặc số năm kinh nghiệm), rồi gom câu hỏi phỏng vấn và câu quiz sát nhất thành một danh sách ôn riêng, lưu trên trình duyệt. Câu nhắc trực tiếp kỹ năng của JD đứng đầu, kỹ năng càng đặc thù (Riverpod so với API) càng được ưu tiên; sau đó là câu cùng chủ đề. Mỗi danh sách (`#/<track>/jd/<id>`) có độ sẵn sàng theo từng kỹ năng (cách tính như bản đồ lỗ hổng), ôn từng câu, **Quiz theo JD** 10 câu (`#/<track>/quiz?jd=<id>`) và **Phỏng vấn thử theo JD** (`#/<track>/interview?jd=<id>`), rải đều các kỹ năng và ưu tiên câu đang sai hoặc chưa làm. Kỹ năng không có câu nào hiện nút góp câu hỏi. JD dán nhầm nền tảng thì site gợi ý chuyển sang nền tảng phù hợp.
 - **Lộ trình 35 ngày** (chỉ Flutter): lộ trình ~5 phút/ngày từ phiên bản đầu tiên. Tiến độ cũ vẫn được giữ.
 - **Tiến độ**: chuỗi ngày học, mức độ thuộc bài theo rank, lịch sử quiz, sao lưu/khôi phục JSON.
 - **Bản đồ lỗ hổng kiến thức** (trang Tiến độ): mỗi chủ đề một ô màu _Hổng / Chưa vững / Vững_, gộp kết quả quiz và phần tự chấm khi ôn (Ôn luyện, Ôn hôm nay, Phỏng vấn thử), ưu tiên lần làm gần nhất; ô ít dữ liệu có viền nét đứt. Nút **Luyện riêng phần hay sai** (trang Tiến độ, Quiz, Trang chủ, `#/<track>/quiz?drill=1`) tạo bài 10 câu _Luyện tập_ tập trung vào tối đa 3 chủ đề yếu nhất, hỏi lại câu đang sai trước rồi tới câu mới cùng chủ đề; kết quả hiện độ vững từng chủ đề trước → sau bài luyện.
@@ -42,10 +43,11 @@ js/main.js              router dạng hash theo track (#/android/study/junior, #
                         link không có track (#/study/junior) tự chuyển sang track đang chọn
 js/store.js             lưu tiến độ trong localStorage
 js/mastery.js           độ vững theo chủ đề (bản đồ lỗ hổng) + chọn câu cho bài Luyện phần hay sai
+js/jd.js                Ôn theo JD: nhận diện kỹ năng / rank / nền tảng trong JD, chấm độ liên quan từng câu, chọn câu cho quiz và phỏng vấn thử
 js/utils.js             escape HTML, tô màu code (Dart, Kotlin, Java, Swift, TS/JSX, XML), helpers
 js/views/               home, study, review (Ôn hôm nay), quiz (gồm cả phòng thách đấu #/<track>/challenge/<mã>),
-                        leaderboard (Bảng xếp hạng), interview (Phỏng vấn thử), roadmap, progress, jobs (Việc làm),
-                        community, question (#/q/<id>)
+                        leaderboard (Bảng xếp hạng), interview (Phỏng vấn thử), jd (Ôn theo JD), roadmap, progress,
+                        jobs (Việc làm), community, question (#/q/<id>)
 js/pwa.js, sw.js        đăng ký service worker, cài app, cache offline (network-first)
 manifest.webmanifest    thông tin PWA (tên, icon, shortcut)
 assets/                 icon app, og.png (preview trang chủ), og-<track>.png (preview trang chia sẻ)
@@ -65,7 +67,8 @@ js/jobs.js              trang tuyển dụng ngoài theo track, đọc tin tuy�
 .github/ISSUE_TEMPLATE/ form đóng góp (6 loại, gồm tin tuyển dụng) trên GitHub
 .github/labels.json     label loại + trạng thái, được workflow labels.yml tự tạo
 data/meta.js            danh sách rank (dùng chung)
-data/tracks.js          danh sách track: tên, tiền tố id, ngôn ngữ code mặc định, mô tả rank, chủ đề
+data/tracks.js          danh sách track: tên, tiền tố id, ngôn ngữ code mặc định, mô tả rank, chủ đề,
+                        từ khoá nhận diện JD (keywords) và kỹ năng gợi ý của Ôn theo JD (skills)
 data/index.js           tải dữ liệu từng track khi cần (dynamic import) + các hàm truy vấn
 data/<track>/index.js   gom dữ liệu của track (flutter, android, ios, react-native)
 data/<track>/questions/<rank>.js  câu hỏi phỏng vấn theo rank
