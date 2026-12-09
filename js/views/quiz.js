@@ -141,7 +141,7 @@ export function mount(el, _params, query) {
           ? `<div class="card ch-cta">
               <div><strong>⚔️ Thách đấu bạn bè</strong>
               <p class="muted">Làm ${Math.min(CHALLENGE_COUNT, available)} câu ở chế độ Thi thử với rank và chủ đề đã chọn, rồi gửi link để bạn bè, đồng nghiệp làm cùng đề và so điểm với bạn.</p></div>
-              <button type="button" class="btn btn-ghost" data-action="start-challenge" ${available >= CHALLENGE_MIN ? "" : "disabled"}>Tạo đề thách đấu</button>
+              <button type="button" class="btn btn-primary" data-action="start-challenge" ${available >= CHALLENGE_MIN ? "" : "disabled"}>⚔️ Tạo đề thách đấu</button>
             </div>`
           : ""
       }

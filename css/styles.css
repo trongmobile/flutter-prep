@@ -1546,9 +1546,38 @@ a.hub-card:hover { border-color: var(--rank, var(--accent-blue)); }
 .tile-action { justify-self: start; padding: 2px 0; }
 
 /* ============ Thách đấu bạn bè ============ */
+/* Nền riêng cho mọi thẻ thách đấu: gradient theo --ch (đỏ; xanh khi thắng, vàng khi thua) + viền cùng màu. */
+.ch-cta, .ch-card, .ch-intro, .ch-result {
+  --ch: var(--accent-red);
+  position: relative; isolation: isolate; overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--ch) 45%, var(--border-soft));
+  background:
+    radial-gradient(85% 150% at 100% 0%, color-mix(in srgb, var(--ch) var(--ch-glow, 26%), transparent), transparent 62%),
+    radial-gradient(60% 120% at 0% 100%, color-mix(in srgb, var(--accent-amber) 14%, transparent), transparent 70%),
+    linear-gradient(135deg, color-mix(in srgb, var(--ch) 7%, var(--bg-elevated)), var(--bg-elevated));
+  box-shadow: inset 4px 0 0 var(--ch), 0 8px 24px color-mix(in srgb, var(--ch) 12%, transparent);
+}
+:root[data-theme="dark"] :is(.ch-cta, .ch-card, .ch-intro, .ch-result) { --ch-glow: 34%; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) :is(.ch-cta, .ch-card, .ch-intro, .ch-result) { --ch-glow: 34%; }
+}
+/* Chữ "VS" mờ ở góc phải làm điểm nhấn */
+.ch-cta::after, .ch-card::after, .ch-intro::after {
+  content: "VS"; position: absolute; right: 18px; top: 50%; transform: translateY(-50%) rotate(-10deg); z-index: -1;
+  font-family: var(--font-display); font-weight: 700; font-size: 128px; line-height: 1; letter-spacing: -0.04em;
+  color: var(--ch); opacity: 0.09; pointer-events: none;
+}
+.ch-cta::after, .ch-card:not(.done)::after { font-size: 88px; }
+.ch-cta strong, .ch-card-text strong { color: color-mix(in srgb, var(--ch) 70%, var(--text)); }
+.ch-cta .btn-primary, .ch-card .btn-primary, .ch-intro .btn-primary, .ch-result .btn-primary {
+  background: var(--ch); border-color: var(--ch); color: var(--on-accent);
+}
+.ch-cta .btn-ghost, .ch-card .btn-ghost, .ch-intro .btn-ghost, .ch-result .btn-ghost {
+  background: color-mix(in srgb, var(--bg-elevated) 70%, transparent);
+}
+.ch-cta .btn-ghost:hover, .ch-card .btn-ghost:hover, .ch-intro .btn-ghost:hover, .ch-result .btn-ghost:hover { border-color: var(--ch); }
 .ch-cta, .ch-card {
   margin-top: 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px 16px; flex-wrap: wrap;
-  border-left: 3px solid var(--accent-red);
 }
 .ch-cta > div { flex: 1 1 280px; }
 .ch-cta p { font-size: 13.5px; margin-top: 2px; }
@@ -1593,9 +1622,9 @@ a.hub-card:hover { border-color: var(--rank, var(--accent-blue)); }
 .ch-dots.lg i, .ch-dots.lg b { display: block; width: 22px; height: 22px; border-radius: 5px; }
 .ch-dots.nums b { height: auto; font-family: var(--font-mono); font-size: 11px; font-weight: 500; color: var(--text-faint); text-align: center; }
 
-.ch-result { margin-top: 14px; display: grid; gap: 18px; border-top: 3px solid var(--accent-red); }
-.ch-result.win { border-top-color: var(--accent-green); }
-.ch-result.lose { border-top-color: var(--accent-amber); }
+.ch-result { margin-top: 14px; display: grid; gap: 18px; box-shadow: inset 0 4px 0 var(--ch), 0 8px 24px color-mix(in srgb, var(--ch) 12%, transparent); }
+.ch-result.win { --ch: var(--accent-green); }
+.ch-result.lose { --ch: var(--accent-amber); }
 .ch-verdict { display: grid; gap: 4px; justify-items: center; text-align: center; }
 .ch-verdict strong { font-family: var(--font-display); font-size: clamp(22px, 4vw, 30px); line-height: 1.2; }
 .ch-result.win .ch-verdict strong { color: var(--accent-green); }
@@ -1629,6 +1658,7 @@ a.hub-card:hover { border-color: var(--rank, var(--accent-blue)); }
   .ch-dots.lg i, .ch-dots.lg b { width: 16px; height: 16px; border-radius: 4px; }
   .ch-dots.nums b { font-size: 9.5px; }
   .ch-side { padding: 18px 8px 12px; }
+  .ch-cta::after, .ch-card::after, .ch-intro::after { font-size: 88px; right: 10px; top: 14px; transform: rotate(-10deg); }
   .ch-side-score { font-size: 28px; }
   .ch-vs { gap: 8px; }
   .ch-vs-badge { width: 36px; height: 36px; font-size: 13px; }
