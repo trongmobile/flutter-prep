@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn React Native Senior: Công ty có 3 app RN (khách hàng, tài xế, merchant) dùng chung nhiều UI…</title>
+<title>Công ty có 3 app RN (khách hàng, tài xế, merchant) dùng chung nhiều UI và… | Phỏng vấn React Native</title>
 <meta name="description" content="Tôi dùng workspace của package manager (pnpm hoặc Yarn workspaces), thêm Turborepo/Nx để cache và chỉ chạy task bị ảnh hưởng. Cấu trúc: apps/* cho từng app;…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/rn-sen-q19.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"React Native","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/"},{"@type":"ListItem","position":4,"name":"Senior","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/senior/"},{"@type":"ListItem","position":5,"name":"Công ty có 3 app RN (khách hàng, tài xế, mercha…","item":"https://trongmobile.github.io/flutter-prep/s/rn-sen-q19.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Công ty có 3 app RN (khách hàng, tài xế, merchant) dùng chung nhiều UI và logic. Bạn tổ chức monorepo thế nào, và những bẫy riêng của RN trong monorepo là gì?","acceptedAnswer":{"@type":"Answer","text":"Tôi dùng workspace của package manager (pnpm hoặc Yarn workspaces), thêm Turborepo/Nx để cache và chỉ chạy task bị ảnh hưởng. Cấu trúc: apps/* cho từng app; packages/* cho design system (token, component), API client có type, utils và các feature package có ranh giới rõ, chỉ export qua entry public. Bẫy riêng của RN: thứ nhất, cả repo chỉ được có một bản react và react-native — hai bản react gây lỗi 'Invalid hook call', hai bản thư viện native gây đăng ký trùng hoặc autolinking sai — nên package dùng chung khai báo chúng là peerDependencies và ép version thống nhất ở root. Thứ hai, Metro phải được cấu hình để thấy code ngoài thư mục app (watchFolders, resolve node_modules ở root; Expo tự cấu hình việc này trong các SDK gần đây). Thứ ba, thư viện có native code nên được khai báo trong package.json của app để autolinking nhận đúng. Cuối cùng, các app nên đi cùng phiên bản RN để chia sẻ được native dependency, nên cần lịch nâng cấp chung."}}]}</script>
 </head>
 <body>
 <header class="topbar">

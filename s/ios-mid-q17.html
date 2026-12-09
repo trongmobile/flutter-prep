@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Middle: App bắt đầu lớn, build chậm và các feature import chéo nhau. Bạn chia thành các…</title>
+<title>App bắt đầu lớn, build chậm và các feature import chéo nhau. Bạn chia thàn… | Phỏng vấn iOS</title>
 <meta name="description" content="Chia theo tầng: module nền như Networking, DesignSystem, Models không phụ thuộc feature nào; mỗi feature là một target riêng chỉ phụ thuộc module nền; app ta…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-mid-q17.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Middle","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/middle/"},{"@type":"ListItem","position":5,"name":"App bắt đầu lớn, build chậm và các feature impo…","item":"https://trongmobile.github.io/flutter-prep/s/ios-mid-q17.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"App bắt đầu lớn, build chậm và các feature import chéo nhau. Bạn chia thành các Swift Package local thế nào, và làm sao để feature Cart mở được màn Product Detail mà không import trực tiếp module của nó?","acceptedAnswer":{"@type":"Answer","text":"Chia theo tầng: module nền như Networking, DesignSystem, Models không phụ thuộc feature nào; mỗi feature là một target riêng chỉ phụ thuộc module nền; app target là nơi duy nhất import mọi feature và lắp ráp chúng. Để feature gọi nhau, tách phần interface (protocol như ProductDetailBuilding hoặc enum route) ra một module nhẹ dùng chung, implementation nằm trong feature, rồi app target inject implementation lúc khởi tạo. Nhờ vậy dependency graph một chiều, không vòng, sửa một feature chỉ build lại module đó và những module phụ thuộc nó, mỗi feature có thể có demo app và test riêng. Chỉ đánh dấu public phần API thật sự cần lộ, còn lại để internal mặc định để giữ ranh giới giữa các module."}}]}</script>
 </head>
 <body>
 <header class="topbar">

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn React Native Middle: Feed sản phẩm dùng FlatList vài nghìn item, cuộn nhanh thì thấy vùng t…</title>
+<title>Feed sản phẩm dùng FlatList vài nghìn item, cuộn nhanh thì thấy vùng trắng… | Phỏng vấn React Native</title>
 <meta name="description" content="Trước hết làm item rẻ: renderItem trả về component bọc React.memo, không tạo object/hàm inline, ảnh có kích thước cố định và được cache (ví dụ expo-image), k…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/rn-mid-q13.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"React Native","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/"},{"@type":"ListItem","position":4,"name":"Middle","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/middle/"},{"@type":"ListItem","position":5,"name":"Feed sản phẩm dùng FlatList vài nghìn item, cuộ…","item":"https://trongmobile.github.io/flutter-prep/s/rn-mid-q13.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Feed sản phẩm dùng FlatList vài nghìn item, cuộn nhanh thì thấy vùng trắng và giật. Bạn sẽ tinh chỉnh những gì?","acceptedAnswer":{"@type":"Answer","text":"Trước hết làm item rẻ: renderItem trả về component bọc React.memo, không tạo object/hàm inline, ảnh có kích thước cố định và được cache (ví dụ expo-image), keyExtractor dùng id ổn định; nếu item cao cố định thì cung cấp getItemLayout để FlatList khỏi phải đo. Sau đó chỉnh virtualization: windowSize (mặc định 21 màn hình) nhỏ lại giúp giảm bộ nhớ nhưng dễ thấy vùng trắng hơn; initialNumToRender, maxToRenderPerBatch, updateCellsBatchingPeriod cân bằng giữa độ mượt và tốc độ lấp đầy; removeClippedSubviews tách view ngoài màn hình khỏi hierarchy nhưng đôi khi gây mất nội dung. Nếu vẫn chưa đạt thì chuyển sang FlashList: nó recycle view thay vì mount/unmount, nhưng vì thế state cục bộ trong item phải được reset theo dữ liệu mới."}}]}</script>
 </head>
 <body>
 <header class="topbar">

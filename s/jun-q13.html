@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Flutter Junior: Validate form bằng Form, TextFormField và GlobalKey&lt;FormState&gt; hoạt động th…</title>
+<title>Validate form bằng Form, TextFormField và GlobalKey&lt;FormState&gt; hoạt động t… | Phỏng vấn Flutter</title>
 <meta name="description" content="Bọc các TextFormField trong một Form có key là GlobalKey&lt;FormState&gt; được tạo một lần trong State; mỗi field có validator trả về chuỗi lỗi nếu sai và null nếu…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/jun-q13.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Flutter","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/junior/"},{"@type":"ListItem","position":5,"name":"Validate form bằng Form, TextFormField và Globa…","item":"https://trongmobile.github.io/flutter-prep/s/jun-q13.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Validate form bằng Form, TextFormField và GlobalKey\u003cFormState> hoạt động thế nào?","acceptedAnswer":{"@type":"Answer","text":"Bọc các TextFormField trong một Form có key là GlobalKey\u003cFormState> được tạo một lần trong State; mỗi field có validator trả về chuỗi lỗi nếu sai và null nếu hợp lệ. Khi bấm submit, gọi _formKey.currentState!.validate(): nó chạy mọi validator, hiện lỗi dưới từng field và trả về true nếu tất cả hợp lệ; sau đó có thể gọi save() để kích hoạt các onSaved. Muốn báo lỗi ngay khi người dùng tương tác thì đặt autovalidateMode: AutovalidateMode.onUserInteraction."}}]}</script>
 </head>
 <body>
 <header class="topbar">

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Flutter Fresher: Làm sao truyền dữ liệu sang màn hình mới và nhận kết quả trả về khi quay l…</title>
+<title>Làm sao truyền dữ liệu sang màn hình mới và nhận kết quả trả về khi quay l… | Phỏng vấn Flutter</title>
 <meta name="description" content="Cách đơn giản nhất là truyền qua constructor của màn hình đích, ví dụ DetailPage(productId: 42). Để nhận kết quả, await lời gọi Navigator.push (nó trả về một…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/fre-q28.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Flutter","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/fresher/"},{"@type":"ListItem","position":5,"name":"Làm sao truyền dữ liệu sang màn hình mới và nhậ…","item":"https://trongmobile.github.io/flutter-prep/s/fre-q28.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Làm sao truyền dữ liệu sang màn hình mới và nhận kết quả trả về khi quay lại?","acceptedAnswer":{"@type":"Answer","text":"Cách đơn giản nhất là truyền qua constructor của màn hình đích, ví dụ DetailPage(productId: 42). Để nhận kết quả, await lời gọi Navigator.push (nó trả về một Future), còn màn hình đích gọi Navigator.pop(context, value) để trả giá trị về. Nếu người dùng bấm back mà không chọn gì thì kết quả là null, nên phải xử lý trường hợp này."}}]}</script>
 </head>
 <body>
 <header class="topbar">

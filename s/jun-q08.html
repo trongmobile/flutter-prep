@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Flutter Junior: Khi xử lý lỗi trong Dart, on, catch (e, st), rethrow và finally khác nhau t…</title>
+<title>Khi xử lý lỗi trong Dart, on, catch (e, st), rethrow và finally khác nhau… | Phỏng vấn Flutter</title>
 <meta name="description" content="on FormatException bắt theo kiểu lỗi (viết on X catch (e) nếu cần object lỗi), nên đặt các nhánh cụ thể trước nhánh catch chung. catch (e, st) lấy thêm stack…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/jun-q08.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Flutter","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/junior/"},{"@type":"ListItem","position":5,"name":"Khi xử lý lỗi trong Dart, on, catch (e, st), re…","item":"https://trongmobile.github.io/flutter-prep/s/jun-q08.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Khi xử lý lỗi trong Dart, on, catch (e, st), rethrow và finally khác nhau thế nào?","acceptedAnswer":{"@type":"Answer","text":"on FormatException bắt theo kiểu lỗi (viết on X catch (e) nếu cần object lỗi), nên đặt các nhánh cụ thể trước nhánh catch chung. catch (e, st) lấy thêm stack trace để log hoặc gửi lên hệ thống crash report; rethrow ném lại lỗi đang bắt và giữ nguyên stack trace gốc, còn throw e tạo stack trace mới tại chỗ ném lại. finally luôn chạy dù thành công hay lỗi, hợp để tắt loading. Với code async, tất cả chỉ có tác dụng khi lời gọi trong try được await."}}]}</script>
 </head>
 <body>
 <header class="topbar">

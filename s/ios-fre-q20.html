@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Fresher: Muốn truyền productId sang màn hình chi tiết, rồi gửi kết quả chỉnh sửa ngược…</title>
+<title>Muốn truyền productId sang màn hình chi tiết, rồi gửi kết quả chỉnh sửa ng… | Phỏng vấn iOS</title>
 <meta name="description" content="Truyền đi: gán dữ liệu vào property (hoặc initializer) của view controller đích trước khi push/present; với segue thì gán trong prepare(for:sender:). Đừng gá…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-fre-q20.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/fresher/"},{"@type":"ListItem","position":5,"name":"Muốn truyền productId sang màn hình chi tiết, r…","item":"https://trongmobile.github.io/flutter-prep/s/ios-fre-q20.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Muốn truyền productId sang màn hình chi tiết, rồi gửi kết quả chỉnh sửa ngược về màn hình trước, bạn làm thế nào?","acceptedAnswer":{"@type":"Answer","text":"Truyền đi: gán dữ liệu vào property (hoặc initializer) của view controller đích trước khi push/present; với segue thì gán trong prepare(for:sender:). Đừng gán thẳng vào outlet như detailVC.nameLabel.text = ... lúc này, vì view chưa load nên outlet còn nil và app crash; hãy lưu vào property rồi đổ lên UI trong viewDidLoad. Truyền ngược về: dùng delegate (protocol) hoặc closure callback do màn hình trước gán, màn hình sau gọi khi có kết quả rồi pop/dismiss. Trong closure nên dùng [weak self] khi tham chiếu màn hình trước, đây là thói quen tốt để tránh retain cycle."}}]}</script>
 </head>
 <body>
 <header class="topbar">

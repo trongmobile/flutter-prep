@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Middle: Module Java cũ dùng ExecutorService để tải ảnh nền. Những lỗi hay gặp khi d…</title>
+<title>Module Java cũ dùng ExecutorService để tải ảnh nền. Những lỗi hay gặp khi… | Phỏng vấn Android</title>
 <meta name="description" content="Lỗi hay gặp: tạo pool mới cho mỗi request hoặc không bao giờ shutdown(), làm rò rỉ thread; dùng Executors.newCachedThreadPool() không giới hạn số thread khi…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-mid-q24.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Middle","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/middle/"},{"@type":"ListItem","position":5,"name":"Module Java cũ dùng ExecutorService để tải ảnh…","item":"https://trongmobile.github.io/flutter-prep/s/and-mid-q24.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Module Java cũ dùng ExecutorService để tải ảnh nền. Những lỗi hay gặp khi dùng ExecutorService trên Android là gì, và khi chuyển sang Kotlin bạn nối nó với coroutines thế nào?","acceptedAnswer":{"@type":"Answer","text":"Lỗi hay gặp: tạo pool mới cho mỗi request hoặc không bao giờ shutdown(), làm rò rỉ thread; dùng Executors.newCachedThreadPool() không giới hạn số thread khi tải hàng trăm ảnh cùng lúc; gọi future.get() trên main thread làm chặn UI và dễ gây ANR. Task cũng không biết vòng đời màn hình nên vẫn chạy và giữ tham chiếu tới Activity sau khi nó bị huỷ, còn future.cancel(true) chỉ interrupt thread, task không kiểm tra interrupt thì vẫn chạy tiếp. Khi chuyển sang Kotlin, có thể giữ pool hiện có và biến nó thành dispatcher bằng executor.asCoroutineDispatcher(), gọi qua withContext từ viewModelScope để có structured concurrency và cancellation theo vòng đời; hoặc dùng luôn Dispatchers.IO/Dispatchers.Default."}}]}</script>
 </head>
 <body>
 <header class="topbar">

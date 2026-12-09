@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Fresher: Viết unit test cơ bản bằng XCTest thế nào? @testable import, setUp và các hàm…</title>
+<title>Viết unit test cơ bản bằng XCTest thế nào? @testable import, setUp và các… | Phỏng vấn iOS</title>
 <meta name="description" content="Unit test nằm trong target Unit Testing Bundle: tạo class kế thừa XCTestCase, mỗi method bắt đầu bằng test (không tham số) được Xcode tự chạy bằng ⌘U hoặc nú…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-fre-q48.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/fresher/"},{"@type":"ListItem","position":5,"name":"Viết unit test cơ bản bằng XCTest thế nào? @tes…","item":"https://trongmobile.github.io/flutter-prep/s/ios-fre-q48.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Viết unit test cơ bản bằng XCTest thế nào? @testable import, setUp và các hàm XCTAssert... dùng ra sao, và vì sao test hàm thuần dễ hơn test cả ViewController?","acceptedAnswer":{"@type":"Answer","text":"Unit test nằm trong target Unit Testing Bundle: tạo class kế thừa XCTestCase, mỗi method bắt đầu bằng test (không tham số) được Xcode tự chạy bằng ⌘U hoặc nút kim cương cạnh method. @testable import TênApp cho test truy cập được cả những thứ internal của module app (chỉ hoạt động với build Debug). setUp() chạy trước mỗi test để dựng đối tượng mới và tearDown() chạy sau để dọn, nhờ đó các test độc lập, không phụ thuộc thứ tự chạy. Kiểm tra bằng XCTAssertEqual, XCTAssertTrue, XCTAssertNil, XCTAssertThrowsError; test có thể khai báo throws và dùng XCTUnwrap để unwrap Optional, fail gọn thay vì crash. Hàm thuần (cùng input luôn ra cùng output, không đụng mạng, đồng hồ, UserDefaults) rất dễ test: gọi và so kết quả. UIViewController thì phụ thuộc vòng đời view, mạng và state bên ngoài nên khó test, vì vậy hãy đưa logic (tính tiền, validate, format) ra struct hoặc ViewModel để test riêng, còn ViewController chỉ làm việc nối. Từ Xcode 16 có thêm framework Swift Testing (@Test, #expect), nhưng XCTest vẫn phải nắm vì UI test còn dùng nó. Bẫy: test phụ thuộc mạng hoặc giờ hệ thống thật sẽ lúc pass lúc fail (flaky)."}}]}</script>
 </head>
 <body>
 <header class="topbar">

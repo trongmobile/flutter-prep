@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn React Native Junior: Trang chủ gồm banner, danh mục và một danh sách sản phẩm dọc dài, được…</title>
+<title>Trang chủ gồm banner, danh mục và một danh sách sản phẩm dọc dài, được viế… | Phỏng vấn React Native</title>
 <meta name="description" content="Cảnh báo này nói đúng vấn đề: ScrollView cho con chiều cao theo nội dung, nên FlatList bên trong không biết chỉ một phần của nó đang nằm trong màn hình và th…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/rn-jun-q27.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"React Native","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/junior/"},{"@type":"ListItem","position":5,"name":"Trang chủ gồm banner, danh mục và một danh sách…","item":"https://trongmobile.github.io/flutter-prep/s/rn-jun-q27.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Trang chủ gồm banner, danh mục và một danh sách sản phẩm dọc dài, được viết là ScrollView bọc FlatList. Console báo VirtualizedLists should never be nested inside plain ScrollViews và danh sách vài trăm item render chậm. Nguyên nhân và cách tổ chức lại?","acceptedAnswer":{"@type":"Answer","text":"Cảnh báo này nói đúng vấn đề: ScrollView cho con chiều cao theo nội dung, nên FlatList bên trong không biết chỉ một phần của nó đang nằm trong màn hình và thường render gần như toàn bộ item; ảo hoá (windowing) mất tác dụng, màn hình chậm và tốn RAM khi dữ liệu lớn. Hai thứ cuộn cùng chiều còn dễ tranh cử chỉ vuốt của nhau. Cách đúng là chỉ để một list cuộn: đưa banner và danh mục vào ListHeaderComponent (phần cuối vào ListFooterComponent) của chính FlatList. Màn có nhiều khu vực khác loại thì dùng SectionList, hoặc một FlatList với dữ liệu gồm nhiều kiểu item. Nên truyền element (ListHeaderComponent={\u003cHeader />}) thay vì một hàm tạo component mới sau mỗi render, nếu không phần header bị mount lại. List ngang nằm trong ScrollView dọc, như carousel, thì không sao vì khác chiều cuộn."}}]}</script>
 </head>
 <body>
 <header class="topbar">

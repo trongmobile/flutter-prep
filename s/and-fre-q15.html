@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Fresher: Explicit intent và implicit intent khác nhau thế nào? Khi dùng implicit in…</title>
+<title>Explicit intent và implicit intent khác nhau thế nào? Khi dùng implicit in… | Phỏng vấn Android</title>
 <meta name="description" content="Explicit intent chỉ rõ component đích bằng class, dùng để mở màn hình hay service trong chính app: Intent(this, DetailActivity::class.java). Implicit intent…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-fre-q15.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/fresher/"},{"@type":"ListItem","position":5,"name":"Explicit intent và implicit intent khác nhau th…","item":"https://trongmobile.github.io/flutter-prep/s/and-fre-q15.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Explicit intent và implicit intent khác nhau thế nào? Khi dùng implicit intent cần cẩn thận điều gì?","acceptedAnswer":{"@type":"Answer","text":"Explicit intent chỉ rõ component đích bằng class, dùng để mở màn hình hay service trong chính app: Intent(this, DetailActivity::class.java). Implicit intent chỉ mô tả hành động (ACTION_VIEW, ACTION_SEND, ACTION_DIAL) kèm data, hệ thống tìm các app có intent-filter phù hợp để xử lý, có nhiều app thì hiện hộp chọn. Nếu không có app nào nhận, startActivity ném ActivityNotFoundException, nên phải bắt exception này. Khi target Android 11 trở lên, kiểm tra trước bằng resolveActivity còn cần khai báo \u003cqueries> trong manifest, vì vậy bắt exception là cách đơn giản hơn. Riêng Service thì luôn dùng explicit intent."}}]}</script>
 </head>
 <body>
 <header class="topbar">

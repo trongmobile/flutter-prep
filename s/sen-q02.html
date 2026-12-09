@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Flutter Senior: Relayout boundary là gì? Khi nào một RenderObject tự trở thành relayout bou…</title>
+<title>Relayout boundary là gì? Khi nào một RenderObject tự trở thành relayout bo… | Phỏng vấn Flutter</title>
 <meta name="description" content="Khi một RenderObject gọi markNeedsLayout, nếu nó không phải boundary thì framework đánh dấu tiếp lên cha, cho tới relayout boundary gần nhất, rồi chỉ layout…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/sen-q02.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Flutter","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/"},{"@type":"ListItem","position":4,"name":"Senior","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/senior/"},{"@type":"ListItem","position":5,"name":"Relayout boundary là gì? Khi nào một RenderObje…","item":"https://trongmobile.github.io/flutter-prep/s/sen-q02.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Relayout boundary là gì? Khi nào một RenderObject tự trở thành relayout boundary, và nó liên quan gì đến markNeedsLayout?","acceptedAnswer":{"@type":"Answer","text":"Khi một RenderObject gọi markNeedsLayout, nếu nó không phải boundary thì framework đánh dấu tiếp lên cha, cho tới relayout boundary gần nhất, rồi chỉ layout lại từ điểm đó — nên boundary quyết định phạm vi của một lần relayout. Một node là relayout boundary khi cha không dùng size của nó (parentUsesSize: false), khi nó sizedByParent, khi constraints nhận được là tight, hoặc khi nó là root, vì trong các trường hợp đó size của nó thay đổi cũng không bắt cha phải tính lại. Khác với RepaintBoundary là widget bạn chủ động đặt để tách layer, relayout boundary do framework tự suy ra trong layout(); muốn tận dụng thì cho subtree hay thay đổi nhận tight constraints, ví dụ bọc trong SizedBox kích thước cố định. Còn markNeedsPaint chỉ đi lên tới repaint boundary gần nhất và không kéo theo layout, nên property chỉ ảnh hưởng hình vẽ thì đừng gọi markNeedsLayout."}}]}</script>
 </head>
 <body>
 <header class="topbar">

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Fresher: Gradle làm gì trong một dự án Android? build.gradle.kts cấp project và cấp…</title>
+<title>Gradle làm gì trong một dự án Android? build.gradle.kts cấp project và cấp… | Phỏng vấn Android</title>
 <meta name="description" content="Gradle là công cụ build: tải dependency, biên dịch, rồi đóng gói APK/AAB thông qua Android Gradle Plugin (AGP). settings.gradle.kts khai báo các module (incl…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-fre-q46.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/fresher/"},{"@type":"ListItem","position":5,"name":"Gradle làm gì trong một dự án Android? build.gr…","item":"https://trongmobile.github.io/flutter-prep/s/and-fre-q46.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Gradle làm gì trong một dự án Android? build.gradle.kts cấp project và cấp module khác nhau thế nào, implementation nghĩa là gì, và khi \"Gradle sync failed\" hoặc lỗi dependency thì bạn xem gì?","acceptedAnswer":{"@type":"Answer","text":"Gradle là công cụ build: tải dependency, biên dịch, rồi đóng gói APK/AAB thông qua Android Gradle Plugin (AGP). settings.gradle.kts khai báo các module (include(\":app\")) và repository tải plugin/thư viện (google(), mavenCentral()). build.gradle.kts cấp project chủ yếu khai báo plugin dùng chung (thường kèm apply false); app/build.gradle.kts cấp module chứa khối android { } (namespace, compileSdk, buildTypes) và dependencies { }. implementation(\"group:artifact:version\") thêm thư viện cho module hiện tại mà không lộ ra module khác phụ thuộc vào nó; testImplementation và androidTestImplementation chỉ dùng cho test. Version nên gom vào Version Catalog (libs.versions.toml). Gradle sync đọc các file cấu hình để IDE hiểu dự án nên phải sync lại sau mỗi lần sửa. Khi lỗi, đọc thông báo lỗi đầu tiên trong tab Build chứ không phải dòng cuối: Could not resolve ... thường do sai tên hoặc version, thiếu repository, mất mạng hay proxy; Duplicate class là hai thư viện kéo cùng một class; lỗi Unsupported/requires Gradle ... là Gradle, AGP và JDK không khớp. Thêm --stacktrace hoặc chạy ./gradlew app:dependencies để xem cây phụ thuộc; xoá cache là biện pháp cuối cùng."}}]}</script>
 </head>
 <body>
 <header class="topbar">

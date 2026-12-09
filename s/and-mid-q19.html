@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Middle: Unit test cho ViewModel dùng viewModelScope.launch và repository chạy trên…</title>
+<title>Unit test cho ViewModel dùng viewModelScope.launch và repository chạy trên… | Phỏng vấn Android</title>
 <meta name="description" content="Unit test chạy trên JVM, không có main looper của Android, nên mọi code dựa vào Dispatchers.Main như viewModelScope không chạy đúng. Cần Dispatchers.setMain(…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-mid-q19.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Middle","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/middle/"},{"@type":"ListItem","position":5,"name":"Unit test cho ViewModel dùng viewModelScope.lau…","item":"https://trongmobile.github.io/flutter-prep/s/and-mid-q19.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Unit test cho ViewModel dùng viewModelScope.launch và repository chạy trên Dispatchers.IO hay lỗi liên quan tới Main dispatcher hoặc pass/fail chập chờn. Vì sao, và cách viết test đúng là gì?","acceptedAnswer":{"@type":"Answer","text":"Unit test chạy trên JVM, không có main looper của Android, nên mọi code dựa vào Dispatchers.Main như viewModelScope không chạy đúng. Cần Dispatchers.setMain(testDispatcher) trước test và resetMain() sau test, thường gói thành một JUnit rule. Dispatcher cứng Dispatchers.IO trong code khiến test chạy trên thread thật, không kiểm soát được thứ tự, nên hãy inject CoroutineDispatcher qua constructor rồi truyền test dispatcher vào. Bọc test trong runTest: delay được bỏ qua bằng thời gian ảo; với StandardTestDispatcher, coroutine mới chỉ được xếp hàng, phải gọi advanceUntilIdle() hoặc runCurrent() mới chạy, còn UnconfinedTestDispatcher chạy ngay, tiện cho test đơn giản. Các test dispatcher nên dùng chung một TestCoroutineScheduler để thời gian ảo đồng bộ."}}]}</script>
 </head>
 <body>
 <header class="topbar">

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Fresher: Certificate, App ID và provisioning profile liên quan với nhau thế nào? Vì sao…</title>
+<title>Certificate, App ID và provisioning profile liên quan với nhau thế nào? Vì… | Phỏng vấn iOS</title>
 <meta name="description" content="Simulator không yêu cầu ký app, còn thiết bị thật thì bắt buộc. Có ba thành phần: Certificate (development hoặc distribution) chứng minh bạn là nhà phát triể…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-fre-q35.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/fresher/"},{"@type":"ListItem","position":5,"name":"Certificate, App ID và provisioning profile liê…","item":"https://trongmobile.github.io/flutter-prep/s/ios-fre-q35.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Certificate, App ID và provisioning profile liên quan với nhau thế nào? Vì sao app chạy được trên simulator nhưng lên máy thật lại báo lỗi signing?","acceptedAnswer":{"@type":"Answer","text":"Simulator không yêu cầu ký app, còn thiết bị thật thì bắt buộc. Có ba thành phần: Certificate (development hoặc distribution) chứng minh bạn là nhà phát triển do Apple cấp, và cặp private key của nó nằm trong Keychain trên máy bạn, mất key thì phải tạo lại hoặc export file .p12 sang máy khác; App ID (gắn với bundle identifier) định danh app cùng các capability được bật cho nó như push notification; Provisioning profile gắn App ID, certificate và danh sách thiết bị được phép (với bản development, ad hoc) hoặc kiểu phân phối (App Store), và được đóng gói vào app khi build. Hệ thống chỉ cho chạy khi chữ ký khớp profile. Các lỗi hay gặp: No profiles for 'com.x.y' were found, bundle ID đã bị tài khoản khác đăng ký, máy chưa nằm trong profile, certificate hoặc profile hết hạn. Người mới chỉ cần bật Automatically manage signing và chọn Team trong Signing & Capabilities để Xcode tự tạo profile; Apple ID miễn phí (Personal Team) cài app lên máy thật được nhưng app chỉ chạy được 7 ngày và bị giới hạn capability."}}]}</script>
 </head>
 <body>
 <header class="topbar">

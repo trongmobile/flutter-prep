@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Fresher: Tài nguyên (resource) trong Android được tổ chức thế nào? Vì sao không nên…</title>
+<title>Tài nguyên (resource) trong Android được tổ chức thế nào? Vì sao không nên… | Phỏng vấn Android</title>
 <meta name="description" content="Mọi thứ không phải code đặt trong res/: layout/, drawable/, mipmap/ (icon launcher), values/ (strings.xml, colors.xml, dimens.xml, themes.xml), font/... Buil…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-fre-q33.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/fresher/"},{"@type":"ListItem","position":5,"name":"Tài nguyên (resource) trong Android được tổ chứ…","item":"https://trongmobile.github.io/flutter-prep/s/and-fre-q33.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Tài nguyên (resource) trong Android được tổ chức thế nào? Vì sao không nên viết thẳng chuỗi, màu vào code?","acceptedAnswer":{"@type":"Answer","text":"Mọi thứ không phải code đặt trong res/: layout/, drawable/, mipmap/ (icon launcher), values/ (strings.xml, colors.xml, dimens.xml, themes.xml), font/... Build sinh ra class R chứa id, dùng là R.string.app_name trong code hoặc @string/app_name trong XML. Thêm hậu tố cấu hình (qualifier) vào tên thư mục thì hệ thống tự chọn bản phù hợp lúc chạy: values-vi cho tiếng Việt, values-night hoặc drawable-night cho dark mode, layout-land cho màn ngang, drawable-xxhdpi theo mật độ màn hình, values-sw600dp cho tablet. Không nên hard-code chuỗi và màu vì không dịch được đa ngôn ngữ, không đổi theo theme hay dark mode được, đổi một màu phải sửa nhiều nơi, và lint sẽ cảnh báo \"Hardcoded string\". Chuỗi có tham số thì dùng placeholder như %1$s (số nhiều dùng plurals) thay vì nối chuỗi."}}]}</script>
 </head>
 <body>
 <header class="topbar">

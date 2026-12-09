@@ -7,7 +7,10 @@
 //   phong-van/<track>/chu-de/<topic>/    câu hỏi theo chủ đề
 //   quyen-rieng-tu/                      chính sách quyền riêng tư
 //   thach-dau/?c=<mã>&t=<track>          link thách đấu / thử sức: thẻ preview rồi chuyển vào app (không vào sitemap)
+//   404.html                             trang GitHub Pages trả cho link hỏng (noindex, không vào sitemap)
 //   sitemap.xml                          danh sách trang gửi cho Google Search Console
+// Trang từng câu hỏi phỏng vấn có thêm JSON-LD FAQPage. Không có robots.txt: site nằm ở /flutter-prep/ còn
+// Google chỉ đọc robots.txt ở gốc tên miền (trongmobile.github.io/robots.txt, thuộc repo khác). Nộp sitemap qua Search Console.
 // Đáp án nằm trong <details> (bấm để xem) để người đọc tự trả lời trước; Google vẫn đọc được.
 import { RANKS, TRACKS, getRank, getTrack, loadAllTracks } from "../data/index.js";
 import { GITHUB_URL, SITE_URL } from "../js/config.js";
@@ -22,6 +25,8 @@ const cut = (s, n) => {
   return s.slice(0, end).trimEnd() + "…";
 };
 const LETTERS = ["A", "B", "C", "D"];
+// JSON-LD nhúng trong <script>: escape "<" để chuỗi như "</script>" trong nội dung không đóng thẻ sớm.
+const ldJson = (data) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`;
 
 // Đường dẫn trong site (vd. "phong-van/flutter/") -> URL đầy đủ.
 const urlOf = (path) => SITE_URL + path.replace(/index\.html$/, "");
@@ -37,8 +42,9 @@ const FAVICON =
 // path: vị trí file trong site. crumbs: [{ name, path }], mục cuối là trang hiện tại.
 // canonical = false: bỏ rel=canonical và og:url (trang có tham số trong link, vd. thach-dau/?c=...: Facebook
 // sẽ dùng og:url làm link của bài đăng và làm mất tham số). head: thẻ thêm vào cuối <head>.
-function layout(path, { title, description, ogTitle, ogDescription, ogImage, ogType = "website", track, crumbs, body, canonical: withCanonical = true, head = "" }) {
-  const base = "../".repeat(path.split("/").length - 1);
+// base: tiền tố cho link trong site; mặc định là đường dẫn tương đối ("../") theo độ sâu của path.
+function layout(path, { title, description, ogTitle, ogDescription, ogImage, ogType = "website", track, crumbs, body, canonical: withCanonical = true, head = "", base }) {
+  base ??= "../".repeat(path.split("/").length - 1);
   const canonical = urlOf(path);
   crumbs = [{ name: "Trang chủ", path: "" }, ...crumbs];
   const breadcrumbLd = {
@@ -70,7 +76,7 @@ ${withCanonical ? `<meta property="og:url" content="${canonical}">\n` : ""}<meta
 <link rel="stylesheet" href="${base}css/styles.css">
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<script type="application/ld+json">${JSON.stringify(breadcrumbLd).replace(/</g, "\\u003c")}</script>
+${ldJson(breadcrumbLd)}
 ${head}</head>
 <body>
 <header class="topbar">
@@ -149,11 +155,26 @@ function itemPage(entry, ctx) {
   const rank = getRank(item.rank);
   const topicName = track.topics[item.topic] || item.topic;
   const text = plain(item.q);
-  const title = cut(`${kind === "quiz" ? "Quiz" : "Câu hỏi phỏng vấn"} ${track.name} ${rank.name}: ${text}`, 110);
+  // Google chỉ hiện khoảng 60 ký tự đầu của title, nên đặt câu hỏi (phần khớp với từ khoá người tìm gõ) lên đầu.
+  // Quiz có vài câu trùng chữ giữa các track ("Đoạn code sau chạy thế nào?"), nên thêm track + rank để title không trùng.
+  const title = `${cut(text, 75)} | ${kind === "quiz" ? `Quiz ${track.name} ${rank.name}` : `Phỏng vấn ${track.name}`}`;
   const path = itemPath(item.id);
   const { prev, next, related } = ctx;
+  // FAQPage chỉ cho câu hỏi phỏng vấn: một câu, một đáp án mẫu, khớp với nội dung hiện trên trang.
+  // Không gắn cho trang rank/chủ đề vì Google yêu cầu mỗi cặp hỏi–đáp chỉ được đánh dấu ở một trang.
+  const faqLd =
+    kind === "quiz"
+      ? ""
+      : ldJson({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: [{ "@type": "Question", name: text, acceptedAnswer: { "@type": "Answer", text: plain(item.a) } }],
+        }) + "\n";
   return layout(path, {
     title,
+    head: faqLd,
+    // Bài đăng Facebook/Zalo giữ tiêu đề cũ (có rank, đọc tự nhiên hơn khi chia sẻ).
+    ogTitle: cut(`${kind === "quiz" ? "Quiz" : "Câu hỏi phỏng vấn"} ${track.name} ${rank.name}: ${text}`, 110),
     description: cut(plain(kind === "quiz" ? item.explain : item.a), 158),
     // Ảnh/tiêu đề khi chia sẻ: không lộ đáp án trên Facebook.
     ogDescription:
@@ -367,6 +388,20 @@ function trackPage(data) {
   });
 }
 
+// Thẻ 4 nền tảng kèm link từng rank (trang tổng hợp và trang 404).
+const trackCards = (all, base) => `<div class="hub-grid">
+  ${all
+    .map(
+      (d) => `<div class="hub-card">
+    <a class="hub-title" href="${base}${trackPath(d.track.id)}">Câu hỏi phỏng vấn ${esc(d.track.name)}</a>
+    <span>${esc(d.track.tagline)}</span>
+    <span class="hub-count">${d.allQuestions.length} câu hỏi · ${d.allQuiz.length} quiz</span>
+    <span class="hub-ranks">${RANKS.map((r) => `<a class="rank-tag rank-${r.color}" href="${base}${rankPath(d.track.id, r.id)}">${esc(r.name)}</a>`).join(" ")}</span>
+  </div>`,
+    )
+    .join("\n  ")}
+</div>`;
+
 // ---------- Trang tổng hợp ----------
 function hubPage(all) {
   const path = "phong-van/index.html";
@@ -383,18 +418,37 @@ function hubPage(all) {
   <p class="subtitle">${all.reduce((n, d) => n + d.allQuestions.length, 0)} câu hỏi kèm đáp án mẫu và ${all.reduce((n, d) => n + d.allQuiz.length, 0)} câu quiz trắc nghiệm cho Flutter, Android, iOS và React Native, chia theo rank từ Fresher đến Senior. Miễn phí, không cần đăng ký.</p>
   <div class="btn-row"><a class="btn btn-primary" href="${base}#/">Ôn luyện trong app</a></div>
 </header>
-<div class="hub-grid">
-  ${all
-    .map(
-      (d) => `<div class="hub-card">
-    <a class="hub-title" href="${base}${trackPath(d.track.id)}">Câu hỏi phỏng vấn ${esc(d.track.name)}</a>
-    <span>${esc(d.track.tagline)}</span>
-    <span class="hub-count">${d.allQuestions.length} câu hỏi · ${d.allQuiz.length} quiz</span>
-    <span class="hub-ranks">${RANKS.map((r) => `<a class="rank-tag rank-${r.color}" href="${base}${rankPath(d.track.id, r.id)}">${esc(r.name)}</a>`).join(" ")}</span>
-  </div>`,
-    )
-    .join("\n  ")}
-</div>`,
+${trackCards(all, base)}`,
+  });
+}
+
+// ---------- Trang 404 ----------
+// GitHub Pages trả file này (mã 404) cho mọi đường dẫn không tồn tại trong site, ở bất kỳ độ sâu nào,
+// nên link phải là đường dẫn tuyệt đối (/flutter-prep/...) thay vì "../".
+const NOT_FOUND_PATH = "404.html";
+
+function notFoundPage(all) {
+  const site = new URL(SITE_URL);
+  return layout(NOT_FOUND_PATH, {
+    title: "Không tìm thấy trang — Mobile Interview",
+    description: "Trang bạn mở không tồn tại hoặc đã đổi địa chỉ. Xem câu hỏi phỏng vấn Flutter, Android, iOS, React Native theo rank.",
+    ogImage: "og.png",
+    canonical: false,
+    head: `<meta name="robots" content="noindex">\n`,
+    base: site.pathname,
+    crumbs: [{ name: "Không tìm thấy trang", path: NOT_FOUND_PATH }],
+    body: (base) => `
+<header class="view-head">
+  <div class="eyebrow">404</div>
+  <h1>Không tìm thấy trang này</h1>
+  <p class="subtitle">Link có thể đã cũ hoặc bị gõ nhầm. Bạn tìm câu hỏi theo từ khoá, hoặc chọn nền tảng và rank bên dưới.</p>
+  <form class="btn-row" action="https://www.google.com/search" method="get" role="search">
+    <input type="hidden" name="as_sitesearch" value="${esc(site.host + site.pathname.replace(/\/$/, ""))}">
+    <input class="search" type="search" name="q" placeholder="Ví dụ: StatefulWidget, coroutine, ARC..." aria-label="Tìm câu hỏi phỏng vấn" required>
+    <button class="btn btn-primary" type="submit">Tìm</button>
+  </form>
+</header>
+${trackCards(all, base)}`,
   });
 }
 
@@ -598,6 +652,7 @@ export async function allPages() {
   const order = (p) => (p.startsWith("phong-van/") ? 0 : 1);
   const listed = ["", ...pages.map((p) => p.path).sort((a, b) => order(a) - order(b))];
   pages.push({ path: CHALLENGE_PATH, content: challengePage() }); // không vào sitemap (noindex)
+  pages.push({ path: NOT_FOUND_PATH, content: notFoundPage(all) }); // không vào sitemap (noindex)
   pages.push({ path: "sitemap.xml", content: sitemap(listed) });
   return pages;
 }

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Middle: Khi test ViewModel, bạn dùng fake repository hay mock bằng MockK? Mỗi cách…</title>
+<title>Khi test ViewModel, bạn dùng fake repository hay mock bằng MockK? Mỗi cách… | Phỏng vấn Android</title>
 <meta name="description" content="Mock bằng MockK cho phép stub nhanh từng lời gọi (coEvery { repo.getUser(any()) } returns user) và kiểm tra tương tác (coVerify), hợp khi cần xác nhận một si…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-mid-q20.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Middle","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/middle/"},{"@type":"ListItem","position":5,"name":"Khi test ViewModel, bạn dùng fake repository ha…","item":"https://trongmobile.github.io/flutter-prep/s/and-mid-q20.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Khi test ViewModel, bạn dùng fake repository hay mock bằng MockK? Mỗi cách có đánh đổi gì?","acceptedAnswer":{"@type":"Answer","text":"Mock bằng MockK cho phép stub nhanh từng lời gọi (coEvery { repo.getUser(any()) } returns user) và kiểm tra tương tác (coVerify), hợp khi cần xác nhận một side effect như có gửi analytics đúng tham số không, hoặc với dependency khó tạo. Nhược điểm là test gắn chặt với chi tiết implementation: đổi cách gọi repository là test vỡ dù hành vi không đổi, và stub có thể khác hành vi thật (vd. Flow không emit lại sau khi ghi) khiến test xanh giả. Fake là implementation đơn giản chạy thật trong bộ nhớ, như repository dùng MutableStateFlow, test theo state đầu ra nên bền khi refactor và dùng lại được ở nhiều test; dự án mẫu Now in Android chọn fake thay vì thư viện mock. Thực tế: fake cho repository và data source mình sở hữu, mock cho side effect cần verify hoặc class bên ngoài; với hàm suspend nhớ dùng coEvery/coVerify."}}]}</script>
 </head>
 <body>
 <header class="topbar">

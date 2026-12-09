@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Junior: Luồng tải ảnh gồm các bước tải về, áp filter rồi lưu cache, và phải huỷ được cả…</title>
+<title>Luồng tải ảnh gồm các bước tải về, áp filter rồi lưu cache, và phải huỷ đư… | Phỏng vấn iOS</title>
 <meta name="description" content="GCD gọn cho việc đơn giản, còn OperationQueue đáng dùng khi cần quản lý cả nhóm việc: addDependency để bước sau chỉ chạy khi bước trước xong, maxConcurrentOp…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-jun-q29.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/junior/"},{"@type":"ListItem","position":5,"name":"Luồng tải ảnh gồm các bước tải về, áp filter rồ…","item":"https://trongmobile.github.io/flutter-prep/s/ios-jun-q29.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Luồng tải ảnh gồm các bước tải về, áp filter rồi lưu cache, và phải huỷ được cả chuỗi khi người dùng rời màn hình. Khi nào bạn chọn OperationQueue thay vì GCD, và gọi cancel() lên một Operation có dừng ngay việc đang chạy không?","acceptedAnswer":{"@type":"Answer","text":"GCD gọn cho việc đơn giản, còn OperationQueue đáng dùng khi cần quản lý cả nhóm việc: addDependency để bước sau chỉ chạy khi bước trước xong, maxConcurrentOperationCount giới hạn số việc chạy song song (đặt bằng 1 là hàng đợi tuần tự), cancelAllOperations() huỷ cả hàng đợi, và qualityOfService cho từng việc. cancel() không dừng cưỡng bức, nó chỉ đặt isCancelled = true: operation chưa bắt đầu sẽ bị bỏ qua, còn operation đang chạy phải tự kiểm tra isCancelled ở những điểm hợp lý trong main() rồi thoát sớm. Bẫy hay gặp là huỷ một operation không huỷ các operation phụ thuộc vào nó, chúng vẫn chạy tiếp, nên cần huỷ cả queue hoặc tự kiểm tra. Với code mới dùng async/await, Task thường gọn hơn."}}]}</script>
 </head>
 <body>
 <header class="topbar">

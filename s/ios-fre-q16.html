@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Fresher: @State dùng để làm gì? Vì sao trong Button không thể viết count += 1 nếu count…</title>
+<title>@State dùng để làm gì? Vì sao trong Button không thể viết count += 1 nếu c… | Phỏng vấn iOS</title>
 <meta name="description" content="View là struct và body không phải mutating, nên property thường không sửa được từ bên trong view (lỗi Cannot assign to property: &#39;self&#39; is immutable). @State…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-fre-q16.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/fresher/"},{"@type":"ListItem","position":5,"name":"@State dùng để làm gì? Vì sao trong Button khôn…","item":"https://trongmobile.github.io/flutter-prep/s/ios-fre-q16.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"@State dùng để làm gì? Vì sao trong Button không thể viết count += 1 nếu count chỉ là property thường của view?","acceptedAnswer":{"@type":"Answer","text":"View là struct và body không phải mutating, nên property thường không sửa được từ bên trong view (lỗi Cannot assign to property: 'self' is immutable). @State để SwiftUI lưu giá trị ở vùng nhớ do framework quản lý, tách khỏi struct, nên giá trị không mất khi view struct được tạo lại; mỗi lần giá trị đổi, SwiftUI chạy lại body để cập nhật UI. @State dành cho state đơn giản thuộc riêng view đó (bộ đếm, công tắc, text đang nhập) nên khai báo private; muốn view con sửa được thì truyền $count, tức một binding."}}]}</script>
 </head>
 <body>
 <header class="topbar">

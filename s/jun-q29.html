@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Flutter Junior: Viết unit test cho một class Dart thuần (không có UI) gồm những thành phần…</title>
+<title>Viết unit test cho một class Dart thuần (không có UI) gồm những thành phần… | Phỏng vấn Flutter</title>
 <meta name="description" content="Dùng package test (hoặc flutter_test): group gom các test liên quan, setUp tạo lại object trước mỗi test để các test độc lập, mỗi test là một kịch bản và dùn…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/jun-q29.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Flutter","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/junior/"},{"@type":"ListItem","position":5,"name":"Viết unit test cho một class Dart thuần (không…","item":"https://trongmobile.github.io/flutter-prep/s/jun-q29.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Viết unit test cho một class Dart thuần (không có UI) gồm những thành phần nào? Test hàm async và hàm ném lỗi thế nào?","acceptedAnswer":{"@type":"Answer","text":"Dùng package test (hoặc flutter_test): group gom các test liên quan, setUp tạo lại object trước mỗi test để các test độc lập, mỗi test là một kịch bản và dùng expect(actual, matcher) để kiểm tra. Với hàm async thì đánh dấu callback là async và await kết quả; với hàm ném lỗi phải truyền closure: expect(() => parse('x'), throwsFormatException). Mỗi test nên kiểm một hành vi và đặt tên mô tả hành vi đó để khi fail đọc là hiểu."}}]}</script>
 </head>
 <body>
 <header class="topbar">

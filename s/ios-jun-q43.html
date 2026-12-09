@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Junior: Màn danh sách sản phẩm tải 20 item mỗi trang. Bạn gọi trang tiếp theo trong wil…</title>
+<title>Màn danh sách sản phẩm tải 20 item mỗi trang. Bạn gọi trang tiếp theo tron… | Phỏng vấn iOS</title>
 <meta name="description" content="Giữ trạng thái phân trang trong ViewModel: trang hoặc cursor kế tiếp, isLoading, hasMore, lỗi. Điều kiện gọi là guard !isLoading, hasMore, và phải đặt isLoad…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-jun-q43.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/junior/"},{"@type":"ListItem","position":5,"name":"Màn danh sách sản phẩm tải 20 item mỗi trang. B…","item":"https://trongmobile.github.io/flutter-prep/s/ios-jun-q43.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Màn danh sách sản phẩm tải 20 item mỗi trang. Bạn gọi trang tiếp theo trong willDisplay khi cell cuối xuất hiện, nhưng cuộn nhanh thì cùng một trang bị gọi 3 lần, danh sách có item trùng, và khi mạng lỗi thì spinner ở cuối quay mãi. Bạn làm load more đúng cách thế nào?","acceptedAnswer":{"@type":"Answer","text":"Giữ trạng thái phân trang trong ViewModel: trang hoặc cursor kế tiếp, isLoading, hasMore, lỗi. Điều kiện gọi là guard !isLoading, hasMore, và phải đặt isLoading = true đồng bộ ngay trước khi bắt đầu request: đặt sau await thì hai lần gọi liền nhau vẫn lọt qua. willDisplay được gọi lại mỗi lần cell hiện ra khi cuộn lên xuống nên bắt buộc chống gọi trùng; nên kích hoạt sớm (khi còn cách cuối vài dòng, ví dụ row >= count - 5) để người dùng không phải chờ, hoặc dùng UITableViewDataSourcePrefetching (prefetchRowsAt), cơ chế hệ thống báo trước các dòng sắp hiện. Khi nhận trang mới: nối vào danh sách và loại item trùng theo id, vì phân trang bằng offset có thể lệch khi server thêm hoặc xoá dữ liệu giữa hai lần gọi (cursor ổn định hơn); hasMore lấy từ cursor kế tiếp hoặc từ việc trang trả về đủ pageSize. Footer thể hiện ba trạng thái: spinner khi đang tải, nút 'Thử lại' khi lỗi (không tự lặp vô hạn), ẩn khi hết dữ liệu. Pull-to-refresh thì reset về trang đầu và bỏ qua response của lần gọi cũ về muộn, nếu không dữ liệu cũ sẽ đè dữ liệu mới."}}]}</script>
 </head>
 <body>
 <header class="topbar">

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn React Native Senior: Một bản OTA vừa đẩy lên production làm app crash ngay khi mở ở khoảng…</title>
+<title>Một bản OTA vừa đẩy lên production làm app crash ngay khi mở ở khoảng 20%… | Phỏng vấn React Native</title>
 <meta name="description" content="Ưu tiên cầm máu: dừng mọi rollout đang chạy và rollback ngay — publish lại bản update ổn định trước đó hoặc quay về bundle nhúng trong binary — trên đúng cha…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/rn-sen-q23.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"React Native","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/"},{"@type":"ListItem","position":4,"name":"Senior","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/senior/"},{"@type":"ListItem","position":5,"name":"Một bản OTA vừa đẩy lên production làm app cras…","item":"https://trongmobile.github.io/flutter-prep/s/rn-sen-q23.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Một bản OTA vừa đẩy lên production làm app crash ngay khi mở ở khoảng 20% user. Bạn xử lý sự cố này thế nào, cả lúc đang cháy lẫn sau đó?","acceptedAnswer":{"@type":"Answer","text":"Ưu tiên cầm máu: dừng mọi rollout đang chạy và rollback ngay — publish lại bản update ổn định trước đó hoặc quay về bundle nhúng trong binary — trên đúng channel và runtime version. Cần nhớ máy đã tải update lỗi chỉ nhận bản sửa ở lần khởi động sau, và nếu app crash ngay lúc khởi động thì phải trông vào cơ chế error recovery của thư viện update — cần hiểu rõ cơ chế này trước khi dùng OTA. Song song, chỉ định một người điều phối, một kênh liên lạc, cập nhật cho support và PM theo mốc thời gian, dùng Sentry (đã có source map) để khoanh vùng — nguyên nhân hay gặp là update gọi native module mà binary cũ chưa có do sai runtime version. Sau sự cố là postmortem không đổ lỗi: timeline, root cause, vì sao quy trình không chặn được, rồi action item có người chịu trách nhiệm như bắt buộc thử update trên build production qua channel preview, rollout theo phần trăm kèm theo dõi crash-free, chuyển runtime version sang fingerprint."}}]}</script>
 </head>
 <body>
 <header class="topbar">

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Fresher: Vì sao không viết được name[0] để lấy ký tự đầu của String trong Swift? count…</title>
+<title>Vì sao không viết được name[0] để lấy ký tự đầu của String trong Swift? co… | Phỏng vấn iOS</title>
 <meta name="description" content="String trong Swift lưu theo Unicode và mỗi Character là một ký tự hiển thị (extended grapheme cluster) có thể gồm nhiều Unicode scalar: é có thể là một scala…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-fre-q41.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/fresher/"},{"@type":"ListItem","position":5,"name":"Vì sao không viết được name[0] để lấy ký tự đầu…","item":"https://trongmobile.github.io/flutter-prep/s/ios-fre-q41.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Vì sao không viết được name[0] để lấy ký tự đầu của String trong Swift? count và utf8.count khác nhau thế nào?","acceptedAnswer":{"@type":"Answer","text":"String trong Swift lưu theo Unicode và mỗi Character là một ký tự hiển thị (extended grapheme cluster) có thể gồm nhiều Unicode scalar: é có thể là một scalar hoặc e cộng dấu kết hợp, emoji gia đình 👨‍👩‍👧 gồm nhiều scalar nối nhau nhưng vẫn là một Character. Vì độ dài của mỗi ký tự khác nhau, muốn lấy ký tự thứ n phải duyệt từ đầu, nên Swift không cho index bằng Int mà dùng String.Index: name[name.startIndex], name.index(name.startIndex, offsetBy: 2); thường tiện hơn là first, prefix(3), dropFirst(). count đếm số Character (và tốn O(n)), utf8.count là số byte UTF-8 (chữ tiếng Việt có dấu thường 2–3 byte), unicodeScalars.count là số scalar. Giới hạn độ dài hiển thị thì dùng count; kiểm tra dung lượng gửi server thì dùng utf8.count. Khi làm việc với API kiểu Objective-C dùng NSRange (UTF-16), phải đổi bằng Range(nsRange, in: string). Các hàm hay dùng: hasPrefix, contains, split(separator:), lowercased(), trimmingCharacters(in:), và nội suy chuỗi \"\\(x)\"."}}]}</script>
 </head>
 <body>
 <header class="topbar">

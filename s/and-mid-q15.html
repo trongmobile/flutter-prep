@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Middle: Khi nào bạn chọn foreground service thay vì WorkManager? Các bản Android gầ…</title>
+<title>Khi nào bạn chọn foreground service thay vì WorkManager? Các bản Android g… | Phỏng vấn Android</title>
 <meta name="description" content="Foreground service dành cho việc người dùng đang chủ động theo dõi và cần chạy liên tục ngay lúc này như phát nhạc, dẫn đường, ghi âm, cuộc gọi; nó bắt buộc…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-mid-q15.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Middle","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/middle/"},{"@type":"ListItem","position":5,"name":"Khi nào bạn chọn foreground service thay vì Wor…","item":"https://trongmobile.github.io/flutter-prep/s/and-mid-q15.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Khi nào bạn chọn foreground service thay vì WorkManager? Các bản Android gần đây đặt ra những ràng buộc gì khi dùng foreground service?","acceptedAnswer":{"@type":"Answer","text":"Foreground service dành cho việc người dùng đang chủ động theo dõi và cần chạy liên tục ngay lúc này như phát nhạc, dẫn đường, ghi âm, cuộc gọi; nó bắt buộc hiển thị notification. WorkManager hợp với việc có thể trì hoãn nhưng cần đảm bảo hoàn thành như sync, upload; với việc dài nó cũng có thể tự chạy dạng foreground qua setForeground(). Ràng buộc chính: từ Android 12 (API 31), app target 31 trở lên không được khởi động foreground service khi đang ở background, trừ một số ngoại lệ; từ Android 14 (API 34), app target 34 trở lên phải khai báo android:foregroundServiceType và xin permission tương ứng như FOREGROUND_SERVICE_LOCATION, thiếu sẽ bị exception. Sau startForegroundService(), service phải gọi startForeground() trong vài giây, nếu không app bị ANR hoặc crash."}}]}</script>
 </head>
 <body>
 <header class="topbar">

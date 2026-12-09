@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn React Native Junior: Interceptor Axios nhận 401 thì cần đưa người dùng về màn Login, nhưng…</title>
+<title>Interceptor Axios nhận 401 thì cần đưa người dùng về màn Login, nhưng nó n… | Phỏng vấn React Native</title>
 <meta name="description" content="Dùng createNavigationContainerRef của React Navigation: tạo ref ở một module riêng, truyền vào &lt;NavigationContainer ref={navigationRef}&gt;, rồi gọi ở bất kỳ đâ…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/rn-jun-q44.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"React Native","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/junior/"},{"@type":"ListItem","position":5,"name":"Interceptor Axios nhận 401 thì cần đưa người dù…","item":"https://trongmobile.github.io/flutter-prep/s/rn-jun-q44.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Interceptor Axios nhận 401 thì cần đưa người dùng về màn Login, nhưng nó nằm ngoài cây component nên không gọi được useNavigation(). Bạn điều hướng từ ngoài component thế nào, và vì sao đôi khi lệnh điều hướng bị bỏ qua hoặc báo lỗi?","acceptedAnswer":{"@type":"Answer","text":"Dùng createNavigationContainerRef của React Navigation: tạo ref ở một module riêng, truyền vào \u003cNavigationContainer ref={navigationRef}>, rồi gọi ở bất kỳ đâu như navigationRef.navigate(...) hay navigationRef.dispatch(...). Bẫy lớn nhất là ref chỉ dùng được sau khi NavigationContainer đã mount và navigator đã render: gọi quá sớm (request chạy lúc khởi động, hoặc 401 về khi app đang load) thì lệnh không có tác dụng và console báo lỗi hasn't been initialized yet. Hãy kiểm tra navigationRef.isReady() trước khi gọi. Khi hết phiên nên reset cả stack bằng CommonActions.reset thay vì navigate('Login') để nút back không đưa người dùng về màn cũ chứa dữ liệu của họ. Nhiều request 401 về cùng lúc chỉ nên kích hoạt đăng xuất một lần (dùng cờ). Cách sạch hơn nữa: interceptor chỉ xoá token và cập nhật state đăng nhập, còn cây navigation render có điều kiện (isSignedIn ? \u003cAppStack /> : \u003cAuthStack />), nên app tự về Login mà không cần ai gọi navigate."}}]}</script>
 </head>
 <body>
 <header class="topbar">

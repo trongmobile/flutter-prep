@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn React Native Middle: Chạy Jest cho component dùng thư viện có native module (AsyncStorage,…</title>
+<title>Chạy Jest cho component dùng thư viện có native module (AsyncStorage, came… | Phỏng vấn React Native</title>
 <meta name="description" content="Jest chạy component trong Node với preset react-native, không có runtime native nào phía sau, nên mọi NativeModules.X hay Turbo Module đều không tồn tại. Nhi…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/rn-mid-q23.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"React Native","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/"},{"@type":"ListItem","position":4,"name":"Middle","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/middle/"},{"@type":"ListItem","position":5,"name":"Chạy Jest cho component dùng thư viện có native…","item":"https://trongmobile.github.io/flutter-prep/s/rn-mid-q23.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Chạy Jest cho component dùng thư viện có native module (AsyncStorage, camera…) bị lỗi native module là null. Vì sao, và nên mock thế nào cho hợp lý?","acceptedAnswer":{"@type":"Answer","text":"Jest chạy component trong Node với preset react-native, không có runtime native nào phía sau, nên mọi NativeModules.X hay Turbo Module đều không tồn tại. Nhiều thư viện cung cấp sẵn mock (ví dụ @react-native-async-storage/async-storage/jest/async-storage-mock), chỉ cần jest.mock trong file setupFiles. Với module tự viết thì mock chính file spec/wrapper JS để trả giá trị cố định, dùng jest.fn() để kiểm tra lời gọi. Nên bọc native module sau một hook hoặc service của mình để test logic với mock, còn hành vi native thật thì để E2E (Detox, Maestro) kiểm tra."}}]}</script>
 </head>
 <body>
 <header class="topbar">

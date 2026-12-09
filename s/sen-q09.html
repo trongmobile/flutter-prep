@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Flutter Senior: Pub workspaces (Dart 3.6+) giải quyết vấn đề gì trong một monorepo Flutter,…</title>
+<title>Pub workspaces (Dart 3.6+) giải quyết vấn đề gì trong một monorepo Flutter… | Phỏng vấn Flutter</title>
 <meta name="description" content="Trước đây mỗi package trong monorepo có pubspec.lock riêng, nên cùng một dependency có thể resolve ra version khác nhau giữa các package, pub get phải chạy c…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/sen-q09.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Flutter","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/"},{"@type":"ListItem","position":4,"name":"Senior","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/senior/"},{"@type":"ListItem","position":5,"name":"Pub workspaces (Dart 3.6+) giải quyết vấn đề gì…","item":"https://trongmobile.github.io/flutter-prep/s/sen-q09.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Pub workspaces (Dart 3.6+) giải quyết vấn đề gì trong một monorepo Flutter, và nó kết hợp với Melos ra sao?","acceptedAnswer":{"@type":"Answer","text":"Trước đây mỗi package trong monorepo có pubspec.lock riêng, nên cùng một dependency có thể resolve ra version khác nhau giữa các package, pub get phải chạy cho từng package và analyzer phải giữ nhiều context. Với pub workspaces, pubspec.yaml gốc khai báo danh sách workspace: và mỗi package con khai báo resolution: workspace: cả repo dùng chung một lần resolve, một lockfile và một package_config.json, nên mọi package chắc chắn dùng cùng version và IDE nhẹ hơn. Trade-off là không còn cho phép hai package cần hai version không tương thích của cùng một dependency — phải nâng cấp đồng loạt, điều thực ra lành mạnh cho một app monorepo. Workspaces chỉ lo phần resolve dependency; Melos vẫn hữu ích cho script chạy theo từng package, lọc package bị ảnh hưởng bởi thay đổi, versioning và changelog khi publish, và các bản Melos mới đã được xây trên nền pub workspaces."}}]}</script>
 </head>
 <body>
 <header class="topbar">

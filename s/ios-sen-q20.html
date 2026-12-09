@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Senior: Mô tả pipeline phát hành iOS bạn từng dựng: từ lúc merge code tới khi bản mới đ…</title>
+<title>Mô tả pipeline phát hành iOS bạn từng dựng: từ lúc merge code tới khi bản… | Phỏng vấn iOS</title>
 <meta name="description" content="Mỗi PR chạy build, lint, unit test và snapshot test trên CI (GitHub Actions, Bitrise hoặc Xcode Cloud). Khi cắt release, pipeline tự tăng build number, ký bằ…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-sen-q20.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Senior","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/senior/"},{"@type":"ListItem","position":5,"name":"Mô tả pipeline phát hành iOS bạn từng dựng: từ…","item":"https://trongmobile.github.io/flutter-prep/s/ios-sen-q20.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Mô tả pipeline phát hành iOS bạn từng dựng: từ lúc merge code tới khi bản mới đến tay 100% user.","acceptedAnswer":{"@type":"Answer","text":"Mỗi PR chạy build, lint, unit test và snapshot test trên CI (GitHub Actions, Bitrise hoặc Xcode Cloud). Khi cắt release, pipeline tự tăng build number, ký bằng chứng chỉ quản lý tập trung (fastlane match hoặc signing do Xcode Cloud quản lý), archive, upload dSYM lên hệ thống crash report rồi đẩy lên TestFlight: nhóm internal test được ngay, nhóm external cần qua Beta App Review. Sau khi bản chính thức được duyệt, tôi bật phased release để Apple tăng dần tỷ lệ máy nhận auto-update trong 7 ngày, và tạm dừng nếu crash-free rate hay metric chính xấu đi. Cần nhớ phased release chỉ áp dụng cho auto-update, user tự vào App Store vẫn tải được ngay, và store không có rollback binary, nên tính năng rủi ro phải nằm sau feature flag để tắt từ xa."}}]}</script>
 </head>
 <body>
 <header class="topbar">

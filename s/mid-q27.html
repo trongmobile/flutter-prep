@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Flutter Middle: Bạn muốn ảnh sản phẩm &#39;bay&#39; mượt từ danh sách sang màn chi tiết (Hero), đồn…</title>
+<title>Bạn muốn ảnh sản phẩm &#39;bay&#39; mượt từ danh sách sang màn chi tiết (Hero), đồ… | Phỏng vấn Flutter</title>
 <meta name="description" content="Hero bọc widget ở cả hai màn với cùng tag; khi điều hướng bằng một PageRoute (như MaterialPageRoute), Flutter tìm các Hero cùng tag ở route cũ và route mới r…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/mid-q27.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Flutter","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/"},{"@type":"ListItem","position":4,"name":"Middle","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/middle/"},{"@type":"ListItem","position":5,"name":"Bạn muốn ảnh sản phẩm 'bay' mượt từ danh sách s…","item":"https://trongmobile.github.io/flutter-prep/s/mid-q27.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Bạn muốn ảnh sản phẩm 'bay' mượt từ danh sách sang màn chi tiết (Hero), đồng thời đổi hiệu ứng chuyển trang (fade, slide) cho một số màn khi dùng go_router. Làm thế nào, và Hero hay lỗi ở đâu?","acceptedAnswer":{"@type":"Answer","text":"Hero bọc widget ở cả hai màn với cùng tag; khi điều hướng bằng một PageRoute (như MaterialPageRoute), Flutter tìm các Hero cùng tag ở route cũ và route mới rồi animate vị trí và kích thước giữa chúng trong overlay. Lỗi hay gặp: tag trùng nhau trong cùng một màn (dùng cùng tag cho mọi item của danh sách) nên phải gắn id ('product-${p.id}'); chỉ một trong hai route có Hero nên không có hiệu ứng; widget con ở hai bên khác nhau (Text khác style) làm hình 'nhảy' giữa chừng, khắc phục bằng flightShuttleBuilder hoặc bọc Material; và dùng với route không phải PageRoute (như dialog) thì không hoạt động. Đổi hiệu ứng chuyển trang: với Navigator dùng PageRouteBuilder(transitionsBuilder: ...) (kèm FadeTransition, SlideTransition); với go_router dùng pageBuilder trả CustomTransitionPage (có transitionsBuilder và transitionDuration) cho từng route, hoặc đặt mặc định cho cả app bằng PageTransitionsTheme trong ThemeData theo từng nền tảng. Hiệu ứng nên ngắn (khoảng 200–400 ms), không chặn tương tác, và tôn trọng cài đặt giảm chuyển động của hệ thống (MediaQuery.disableAnimationsOf)."}}]}</script>
 </head>
 <body>
 <header class="topbar">

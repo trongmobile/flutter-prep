@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Flutter Fresher: Cách ẩn một widget có điều kiện: dùng if, Visibility, Opacity hay Offstage…</title>
+<title>Cách ẩn một widget có điều kiện: dùng if, Visibility, Opacity hay Offstage… | Phỏng vấn Flutter</title>
 <meta name="description" content="if (cond) Widget() trong danh sách children (collection if) bỏ hẳn widget khỏi cây khi điều kiện sai: không chiếm chỗ, không tốn tài nguyên, nhưng state của…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/fre-q48.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Flutter","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/fresher/"},{"@type":"ListItem","position":5,"name":"Cách ẩn một widget có điều kiện: dùng if, Visib…","item":"https://trongmobile.github.io/flutter-prep/s/fre-q48.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Cách ẩn một widget có điều kiện: dùng if, Visibility, Opacity hay Offstage khác nhau thế nào?","acceptedAnswer":{"@type":"Answer","text":"if (cond) Widget() trong danh sách children (collection if) bỏ hẳn widget khỏi cây khi điều kiện sai: không chiếm chỗ, không tốn tài nguyên, nhưng state của nó bị mất khi ẩn. Visibility(visible: ...) mặc định cũng thay bằng SizedBox.shrink(); muốn giữ chỗ và state thì đặt maintainSize, maintainState, maintainAnimation thành true (phải bật đủ các cờ đi kèm). Opacity(opacity: 0) chỉ làm trong suốt nhưng widget vẫn nằm trong cây, vẫn chiếm chỗ, vẫn được vẽ và vẫn nhận chạm, nên không dùng để 'ẩn' nút; cần hiệu ứng mờ dần thì dùng AnimatedOpacity hoặc FadeTransition. Offstage(offstage: true) giữ state và vẫn build widget nhưng không vẽ, không chiếm chỗ và không nhận chạm, hợp khi cần ẩn tạm mà giữ state (ví dụ trang đã tải). IgnorePointer chặn chạm nhưng vẫn hiển thị. Hãy chọn theo ba câu hỏi: có cần giữ chỗ không, có cần giữ state không, và có cần tiếp tục build không."}}]}</script>
 </head>
 <body>
 <header class="topbar">

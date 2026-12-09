@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn React Native Junior: Làm hiệu ứng mờ dần (fade-in) cho thẻ khi màn hình mở. Bạn viết const…</title>
+<title>Làm hiệu ứng mờ dần (fade-in) cho thẻ khi màn hình mở. Bạn viết const opac… | Phỏng vấn React Native</title>
 <meta name="description" content="Thân component chạy lại sau mỗi lần render, nên new Animated.Value(0) viết thẳng ở đó tạo ra value mới ở 0 mỗi lần, tiến độ animation cũ mất và thẻ nhấp nháy…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/rn-jun-q34.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"React Native","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/junior/"},{"@type":"ListItem","position":5,"name":"Làm hiệu ứng mờ dần (fade-in) cho thẻ khi màn h…","item":"https://trongmobile.github.io/flutter-prep/s/rn-jun-q34.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Làm hiệu ứng mờ dần (fade-in) cho thẻ khi màn hình mở. Bạn viết const opacity = new Animated.Value(0) thẳng trong thân component, nhưng mỗi lần state đổi thì thẻ lại nhấp nháy và chạy lại từ đầu. Vì sao, và viết thế nào cho đúng?","acceptedAnswer":{"@type":"Answer","text":"Thân component chạy lại sau mỗi lần render, nên new Animated.Value(0) viết thẳng ở đó tạo ra value mới ở 0 mỗi lần, tiến độ animation cũ mất và thẻ nhấp nháy. Value phải được giữ ổn định qua các lần render bằng useRef(new Animated.Value(0)).current, còn animation nên khởi chạy trong useEffect thay vì trong lúc render. Value chỉ có tác dụng khi gắn vào Animated.View, Animated.Text, Animated.Image…; View thường không biết cập nhật khi value đổi. Từ một value có thể suy ra nhiều thuộc tính bằng interpolate. Luôn khai báo useNativeDriver: với opacity và transform đặt true để animation chạy phía native, không giật khi JS thread bận. Animation lặp bằng Animated.loop thì gọi .stop() trong cleanup. Hiệu ứng theo cử chỉ hoặc phức tạp hơn thì chuyển sang Reanimated."}}]}</script>
 </head>
 <body>
 <header class="topbar">

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Flutter Senior: Bạn thiết kế observability cho một app Flutter có hàng triệu user như thế n…</title>
+<title>Bạn thiết kế observability cho một app Flutter có hàng triệu user như thế… | Phỏng vấn Flutter</title>
 <meta name="description" content="Tôi chia làm ba lớp. Crash và lỗi: gán FlutterError.onError cho lỗi framework và PlatformDispatcher.instance.onError cho lỗi bất đồng bộ không được xử lý, gử…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/sen-q12.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Flutter","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/"},{"@type":"ListItem","position":4,"name":"Senior","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/senior/"},{"@type":"ListItem","position":5,"name":"Bạn thiết kế observability cho một app Flutter…","item":"https://trongmobile.github.io/flutter-prep/s/sen-q12.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Bạn thiết kế observability cho một app Flutter có hàng triệu user như thế nào?","acceptedAnswer":{"@type":"Answer","text":"Tôi chia làm ba lớp. Crash và lỗi: gán FlutterError.onError cho lỗi framework và PlatformDispatcher.instance.onError cho lỗi bất đồng bộ không được xử lý, gửi về Crashlytics/Sentry kèm app version, build number, flavor, user id ẩn danh, upload symbol cho build obfuscate, và theo dõi crash-free users theo từng release để quyết định tiếp tục hay dừng staged rollout. Performance: đo startup, jank theo màn hình, latency và tỷ lệ lỗi API qua interceptor, gắn correlation id vào header để nối log mobile với trace phía backend. Log và analytics: structured log có level, sampling và lọc PII trước khi rời thiết bị, breadcrumb các bước điều hướng để khi crash biết user đã làm gì. Trên hết là dashboard và alert theo ngưỡng (ví dụ crash-free tụt dưới mục tiêu sau release) để team phát hiện sự cố trước khi user báo."}}]}</script>
 </head>
 <body>
 <header class="topbar">

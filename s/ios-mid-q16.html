@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Middle: Mọi service trong app đều được truy cập qua singleton kiểu APIClient.shared, gi…</title>
+<title>Mọi service trong app đều được truy cập qua singleton kiểu APIClient.share… | Phỏng vấn iOS</title>
 <meta name="description" content="Định nghĩa protocol mô tả đúng những gì ViewModel cần (vd. ProductFetching có fetchProducts()), cho APIClient conform, rồi truyền vào ViewModel qua initializ…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-mid-q16.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Middle","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/middle/"},{"@type":"ListItem","position":5,"name":"Mọi service trong app đều được truy cập qua sin…","item":"https://trongmobile.github.io/flutter-prep/s/ios-mid-q16.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Mọi service trong app đều được truy cập qua singleton kiểu APIClient.shared, giờ viết unit test cho ViewModel thì không mock được. Bạn refactor theo hướng dependency injection thế nào?","acceptedAnswer":{"@type":"Answer","text":"Định nghĩa protocol mô tả đúng những gì ViewModel cần (vd. ProductFetching có fetchProducts()), cho APIClient conform, rồi truyền vào ViewModel qua initializer. Khi test chỉ cần truyền một stub hoặc fake conform protocol, không đụng tới mạng. Để refactor dần mà không phải sửa mọi chỗ gọi cùng lúc, có thể tạm để default value service: any ProductFetching = APIClient.shared trong init. Việc lắp ráp dependency nên dồn về một chỗ (composition root như App, SceneDelegate hoặc coordinator) thay vì mỗi class tự lấy singleton. Service locator hay DI container (như Swinject) tiện cho app lớn nhưng che giấu dependency, lỗi thiếu đăng ký chỉ lộ ra lúc runtime; còn constructor injection thì compiler kiểm tra giúp."}}]}</script>
 </head>
 <body>
 <header class="topbar">

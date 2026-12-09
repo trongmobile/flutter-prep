@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Middle: ViewModel có debounce 300ms cho ô search, logic &quot;mã giảm giá hết hạn cuối ngày&quot;…</title>
+<title>ViewModel có debounce 300ms cho ô search, logic &quot;mã giảm giá hết hạn cuối… | Phỏng vấn iOS</title>
 <meta name="description" content="Gốc rễ là code gọi thẳng các nguồn không điều khiển được: Date(), Task.sleep, Timer, UUID(), Calendar.current/TimeZone.current. Giải pháp là inject chúng ở r…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-mid-q49.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Middle","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/middle/"},{"@type":"ListItem","position":5,"name":"ViewModel có debounce 300ms cho ô search, logic…","item":"https://trongmobile.github.io/flutter-prep/s/ios-mid-q49.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ViewModel có debounce 300ms cho ô search, logic \"mã giảm giá hết hạn cuối ngày\" và retry tối đa 3 lần với delay tăng dần. Test hiện dùng Thread.sleep hoặc expectation chờ vài giây nên chậm và đôi khi fail, còn test hết hạn pass ở máy dev nhưng fail ở CI đặt múi giờ khác. Bạn viết lại test thế nào?","acceptedAnswer":{"@type":"Answer","text":"Gốc rễ là code gọi thẳng các nguồn không điều khiển được: Date(), Task.sleep, Timer, UUID(), Calendar.current/TimeZone.current. Giải pháp là inject chúng ở ranh giới ViewModel hay service. Thời điểm: nhận now: () -> Date rồi test trả một mốc cố định. Chờ đợi: nhận any Clock\u003cDuration> (production dùng ContinuousClock()) và gọi clock.sleep(for:); test dùng clock giả có advance(by:) (thư viện swift-clocks của Point-Free có sẵn TestClock) để debounce 300ms chạy xong trong mili-giây thay vì chờ thật. Retry với delay tăng dần thì nhận một closure sleep và assert danh sách delay đã được yêu cầu, không chờ thật. Lịch: đừng dùng .current; cố định Calendar với timeZone và Locale rõ ràng, nếu không test pass ở máy dev nhưng fail ở CI đặt múi giờ khác. Test các mốc biên như 23:59:59 và 00:00:00, cả ngày chuyển DST nếu app có thị trường dùng DST. UUID() gọi trực tiếp trong code cũng nên thành makeID: () -> UUID. Đừng inject mọi thứ ở mọi tầng, chỉ ở nơi logic thật sự phụ thuộc thời gian; còn Thread.sleep hay expectation chờ vài giây trong test chỉ che lấp vấn đề, làm CI chậm và flaky."}}]}</script>
 </head>
 <body>
 <header class="topbar">

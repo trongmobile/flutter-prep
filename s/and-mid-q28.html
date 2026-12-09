@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Middle: Nút &#39;Lên đầu&#39; chỉ hiện khi LazyColumn đã cuộn qua item thứ 3, nhưng viết va…</title>
+<title>Nút &#39;Lên đầu&#39; chỉ hiện khi LazyColumn đã cuộn qua item thứ 3, nhưng viết v… | Phỏng vấn Android</title>
 <meta name="description" content="firstVisibleItemIndex đổi mỗi khi cuộn qua một item; đọc nó trực tiếp trong composable khiến composable đó recompose mỗi lần giá trị đổi, dù kết quả &gt; 3 khôn…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-mid-q28.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Middle","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/middle/"},{"@type":"ListItem","position":5,"name":"Nút 'Lên đầu' chỉ hiện khi LazyColumn đã cuộn q…","item":"https://trongmobile.github.io/flutter-prep/s/and-mid-q28.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Nút 'Lên đầu' chỉ hiện khi LazyColumn đã cuộn qua item thứ 3, nhưng viết val show = listState.firstVisibleItemIndex > 3 thì composable recompose liên tục khi cuộn. Giải thích derivedStateOf, khi nào dùng snapshotFlow, và rememberUpdatedState giải quyết gì?","acceptedAnswer":{"@type":"Answer","text":"firstVisibleItemIndex đổi mỗi khi cuộn qua một item; đọc nó trực tiếp trong composable khiến composable đó recompose mỗi lần giá trị đổi, dù kết quả > 3 không đổi. derivedStateOf { index > 3 } tạo một state phụ thuộc state khác: nó tính lại khi input đổi nhưng chỉ làm các composable đọc nó recompose khi kết quả thật sự đổi (true sang false hoặc ngược lại). Dùng khi input đổi nhanh hơn output cần thiết, bọc trong remember; nếu chỉ biến đổi 1-1 thì nó không có lợi mà còn tốn thêm. snapshotFlow { state } làm ngược lại: chuyển state của Compose thành Flow để dùng operator (distinctUntilChanged, debounce) và làm việc phụ như gửi analytics khi user cuộn qua một mốc, thường đặt trong LaunchedEffect. rememberUpdatedState(value) giữ tham chiếu tới giá trị mới nhất cho effect chạy lâu mà không phải restart effect khi giá trị đổi: ví dụ LaunchedEffect(Unit) có delay rồi gọi callback onTimeout; thiếu rememberUpdatedState thì effect gọi bản onTimeout cũ đã bị capture (stale)."}}]}</script>
 </head>
 <body>
 <header class="topbar">

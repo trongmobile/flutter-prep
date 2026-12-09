@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn React Native Fresher: Có những cách nào để render có điều kiện trong React? Vì sao {count &amp;…</title>
+<title>Có những cách nào để render có điều kiện trong React? Vì sao {count &amp;&amp; &lt;Te… | Phỏng vấn React Native</title>
 <meta name="description" content="Với nhánh lớn như loading hoặc lỗi, dùng if rồi return sớm; với hai nhánh trong JSX dùng toán tử ba ngôi cond ? &lt;A /&gt; : &lt;B /&gt;; khi chỉ hiện hoặc ẩn thì dùng…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/rn-fre-q12.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"React Native","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/fresher/"},{"@type":"ListItem","position":5,"name":"Có những cách nào để render có điều kiện trong…","item":"https://trongmobile.github.io/flutter-prep/s/rn-fre-q12.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Có những cách nào để render có điều kiện trong React? Vì sao {count && \u003cText>…\u003c/Text>} có thể làm app React Native bị lỗi?","acceptedAnswer":{"@type":"Answer","text":"Với nhánh lớn như loading hoặc lỗi, dùng if rồi return sớm; với hai nhánh trong JSX dùng toán tử ba ngôi cond ? \u003cA /> : \u003cB />; khi chỉ hiện hoặc ẩn thì dùng cond && \u003cA />; muốn không render gì thì trả về null. Bẫy nằm ở chỗ && trả về chính vế trái khi vế trái falsy: nếu count là 0 thì biểu thức cho ra số 0, và React render nó như một đoạn text. Trên web bạn chỉ thấy một số 0 thừa, còn trong React Native đoạn text nằm ngoài \u003cText> gây lỗi \"Text strings must be rendered within a \u003cText> component\". Cách tránh là ép điều kiện về boolean (count > 0 &&) hoặc dùng toán tử ba ngôi."}}]}</script>
 </head>
 <body>
 <header class="topbar">

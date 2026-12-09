@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Senior: Màn hình SwiftUI có danh sách vài nghìn dòng bị khựng mỗi khi một bộ đếm nhỏ ở…</title>
+<title>Màn hình SwiftUI có danh sách vài nghìn dòng bị khựng mỗi khi một bộ đếm n… | Phỏng vấn iOS</title>
 <meta name="description" content="Trước hết xác định body nào chạy lại và vì sao: tạm thêm let _ = Self._printChanges() vào body, hoặc dùng template SwiftUI trong Instruments để đếm số lần vi…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-sen-q04.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Senior","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/senior/"},{"@type":"ListItem","position":5,"name":"Màn hình SwiftUI có danh sách vài nghìn dòng bị…","item":"https://trongmobile.github.io/flutter-prep/s/ios-sen-q04.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Màn hình SwiftUI có danh sách vài nghìn dòng bị khựng mỗi khi một bộ đếm nhỏ ở header thay đổi. Bạn điều tra và tối ưu thế nào?","acceptedAnswer":{"@type":"Answer","text":"Trước hết xác định body nào chạy lại và vì sao: tạm thêm let _ = Self._printChanges() vào body, hoặc dùng template SwiftUI trong Instruments để đếm số lần view cập nhật. Nguyên nhân hay gặp là cả màn hình quan sát một ObservableObject lớn: bất kỳ @Published nào đổi cũng khiến mọi view dùng object đó tính lại body. Cách sửa: chuyển sang @Observable để view chỉ phụ thuộc property nó thực sự đọc, tách phần hay đổi thành view con riêng, dùng List/LazyVStack với id ổn định, và đưa việc nặng như sort, filter, format ra khỏi body. Tránh AnyView tràn lan vì nó che kiểu tĩnh khiến SwiftUI khó diff, và tránh id sinh mới mỗi lần render vì nó phá identity, buộc SwiftUI dựng lại view thay vì cập nhật."}}]}</script>
 </head>
 <body>
 <header class="topbar">

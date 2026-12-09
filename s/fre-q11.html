@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Flutter Fresher: async/await hoạt động thế nào? await có làm đứng (block) UI không?</title>
+<title>async/await hoạt động thế nào? await có làm đứng (block) UI không? | Phỏng vấn Flutter</title>
 <meta name="description" content="Hàm đánh dấu async luôn trả về Future; tại mỗi await, hàm tạm dừng và trả quyền điều khiển cho event loop, khi Future hoàn thành thì chạy tiếp từ chỗ đã dừng…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/fre-q11.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Flutter","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/fresher/"},{"@type":"ListItem","position":5,"name":"async/await hoạt động thế nào? await có làm đứn…","item":"https://trongmobile.github.io/flutter-prep/s/fre-q11.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"async/await hoạt động thế nào? await có làm đứng (block) UI không?","acceptedAnswer":{"@type":"Answer","text":"Hàm đánh dấu async luôn trả về Future; tại mỗi await, hàm tạm dừng và trả quyền điều khiển cho event loop, khi Future hoàn thành thì chạy tiếp từ chỗ đã dừng. Vì vậy chờ gọi API hay đọc file bằng await không làm đứng UI, các frame và sự kiện chạm vẫn được xử lý. Tuy nhiên async không biến code thành chạy song song: một vòng lặp tính toán nặng bên trong hàm async vẫn chạy trên main isolate và vẫn gây giật."}}]}</script>
 </head>
 <body>
 <header class="topbar">

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn React Native Senior: Team vừa nhận 4 dev chuyển từ React web sang. Sau vài sprint, code rev…</title>
+<title>Team vừa nhận 4 dev chuyển từ React web sang. Sau vài sprint, code review… | Phỏng vấn React Native</title>
 <meta name="description" content="Trước hết tôi gom các lỗi lặp lại thành danh sách cụ thể, thường là: nghĩ theo DOM/CSS (kỳ vọng style kế thừa, quên Flexbox mặc định là column), render list…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/rn-sen-q25.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"React Native","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/"},{"@type":"ListItem","position":4,"name":"Senior","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/senior/"},{"@type":"ListItem","position":5,"name":"Team vừa nhận 4 dev chuyển từ React web sang. S…","item":"https://trongmobile.github.io/flutter-prep/s/rn-sen-q25.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Team vừa nhận 4 dev chuyển từ React web sang. Sau vài sprint, code review liên tục gặp lại các lỗi 'kiểu web'. Bạn nâng chất lượng team thế nào mà không biến bản thân thành nút thắt review?","acceptedAnswer":{"@type":"Answer","text":"Trước hết tôi gom các lỗi lặp lại thành danh sách cụ thể, thường là: nghĩ theo DOM/CSS (kỳ vọng style kế thừa, quên Flexbox mặc định là column), render list dài bằng ScrollView + map, bỏ qua khác biệt iOS/Android (bàn phím, safe area, nút back), chạy animation trên JS thread, và chỉ test trên simulator iOS. Với từng loại lỗi, ưu tiên cho máy bắt: rule ESLint (rules of hooks, react-native/no-inline-styles), template feature dựng sẵn, checklist PR có mục kiểm tra trên máy Android thật. Phần không tự động được thì làm buổi chia sẻ ngắn dựa trên chính PR của team, pair programming cho tính năng đầu tiên, và một tài liệu ngắn 'RN cho dev web'. Khi review, tôi giải thích lý do (vì sao FlatList chứ không phải ScrollView) thay vì sửa hộ, và cho dev mới tham gia review code người khác để học nhanh hơn và chia tải review. Hiệu quả đo bằng số comment lặp lại giảm dần qua các sprint."}}]}</script>
 </head>
 <body>
 <header class="topbar">

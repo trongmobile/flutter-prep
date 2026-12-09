@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Middle: ViewModel cần báo cho UI các sự kiện một lần như hiện Snackbar hay điều hướ…</title>
+<title>ViewModel cần báo cho UI các sự kiện một lần như hiện Snackbar hay điều hư… | Phỏng vấn Android</title>
 <meta name="description" content="StateFlow luôn giữ và phát lại giá trị cuối, nên khi UI collect lại (xoay máy) sự kiện bị xử lý lần nữa, Snackbar hiện hai lần. MutableSharedFlow() mặc định…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-mid-q03.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Middle","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/middle/"},{"@type":"ListItem","position":5,"name":"ViewModel cần báo cho UI các sự kiện một lần nh…","item":"https://trongmobile.github.io/flutter-prep/s/and-mid-q03.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ViewModel cần báo cho UI các sự kiện một lần như hiện Snackbar hay điều hướng sau khi lưu thành công. Dùng StateFlow, SharedFlow hay Channel? Mỗi cách có bẫy gì?","acceptedAnswer":{"@type":"Answer","text":"StateFlow luôn giữ và phát lại giá trị cuối, nên khi UI collect lại (xoay máy) sự kiện bị xử lý lần nữa, Snackbar hiện hai lần. MutableSharedFlow() mặc định replay = 0: nếu lúc emit không có collector (UI đang ở background) thì sự kiện mất luôn. Channel(Channel.BUFFERED) kết hợp receiveAsFlow() giữ sự kiện trong buffer tới khi có người nhận và mỗi sự kiện chỉ giao cho một collector, nên hợp với sự kiện một lần hơn; vẫn còn khe hẹp mất sự kiện nếu collector bị huỷ đúng lúc nhận, thường giảm bằng cách collect trên Dispatchers.Main.immediate. Hướng dẫn kiến trúc của Google còn gợi ý cách khác: mô hình hoá sự kiện thành state (vd. userMessage trong UiState) và để UI báo lại đã xử lý xong để xoá đi."}}]}</script>
 </head>
 <body>
 <header class="topbar">

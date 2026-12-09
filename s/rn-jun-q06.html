@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn React Native Junior: Màn hình Profile crash với lỗi Rendered more hooks than during the pre…</title>
+<title>Màn hình Profile crash với lỗi Rendered more hooks than during the previou… | Phỏng vấn React Native</title>
 <meta name="description" content="React không định danh hook theo tên mà theo thứ tự gọi trong mỗi lần render: hook thứ nhất, thứ hai… được lưu thành danh sách gắn với component. Khi chưa đăn…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/rn-jun-q06.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"React Native","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/junior/"},{"@type":"ListItem","position":5,"name":"Màn hình Profile crash với lỗi Rendered more ho…","item":"https://trongmobile.github.io/flutter-prep/s/rn-jun-q06.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Màn hình Profile crash với lỗi Rendered more hooks than during the previous render ngay khi người dùng đăng nhập xong. Nhìn đoạn code, nguyên nhân là gì và vì sao React có quy tắc này?","acceptedAnswer":{"@type":"Answer","text":"React không định danh hook theo tên mà theo thứ tự gọi trong mỗi lần render: hook thứ nhất, thứ hai… được lưu thành danh sách gắn với component. Khi chưa đăng nhập, component return sớm nên chỉ gọi useRef mà không gọi useState; đăng nhập xong thì gọi thêm một hook, số hook giữa hai lần render lệch nhau nên React báo lỗi (trường hợp khác có thể gán nhầm state). Quy tắc là chỉ gọi hook ở cấp cao nhất của function component hoặc custom hook, trước mọi return sớm, không đặt trong if, vòng lặp hay callback. Cách sửa: chuyển useState lên trên if, hoặc tách phần sau đăng nhập thành component con; plugin eslint-plugin-react-hooks bắt lỗi này ngay khi viết."}}]}</script>
 </head>
 <body>
 <header class="topbar">

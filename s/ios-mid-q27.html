@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Middle: Màn SwiftUI gọi API trong .onAppear và bị gọi lại mỗi lần quay về từ màn con; .…</title>
+<title>Màn SwiftUI gọi API trong .onAppear và bị gọi lại mỗi lần quay về từ màn c… | Phỏng vấn iOS</title>
 <meta name="description" content=".onAppear chạy mỗi lần view xuất hiện trong hierarchy (cả khi quay lại từ màn push lên trên hoặc đổi tab) và là đồng bộ, nên muốn gọi API phải tự tạo Task, v…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-mid-q27.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Middle","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/middle/"},{"@type":"ListItem","position":5,"name":"Màn SwiftUI gọi API trong .onAppear và bị gọi l…","item":"https://trongmobile.github.io/flutter-prep/s/ios-mid-q27.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Màn SwiftUI gọi API trong .onAppear và bị gọi lại mỗi lần quay về từ màn con; .onChange(of:) thì bắn hay không bắn lúc mở màn hình, và app muốn dừng polling khi vào background. .onAppear, .task, .task(id:), .onChange và scenePhase khác nhau thế nào?","acceptedAnswer":{"@type":"Answer","text":".onAppear chạy mỗi lần view xuất hiện trong hierarchy (cả khi quay lại từ màn push lên trên hoặc đổi tab) và là đồng bộ, nên muốn gọi API phải tự tạo Task, và task đó không bị huỷ khi view biến mất. .task { } chạy closure async khi view xuất hiện và tự huỷ khi view biến mất; .task(id: value) còn tự huỷ và chạy lại khi value đổi, hợp cho việc tải theo tham số. Cả hai chạy lại mỗi lần view xuất hiện lại, nên muốn 'chỉ tải một lần' phải có cờ hoặc kiểm tra dữ liệu đã có trong model. .onChange(of:) bắn khi giá trị đổi; từ iOS 17 closure nhận (oldValue, newValue) hoặc không tham số, và mặc định không bắn lúc đầu trừ khi truyền initial: true; bản một tham số cũ đã deprecated. Trong closure đừng sửa chính state đang theo dõi để tránh vòng lặp cập nhật. @Environment(\\.scenePhase) cho biết scene đang .active, .inactive hay .background: dùng nó để dừng polling, lưu nháp khi sang .background và làm mới khi về .active. Lưu ý onAppear/onDisappear không phản ánh việc app vào background. Một mẹo gọn: đặt vòng polling trong .task(id: scenePhase) và guard scenePhase == .active, nó tự dừng khi vào nền, chạy lại khi quay về, và tự huỷ khi view biến mất."}}]}</script>
 </head>
 <body>
 <header class="topbar">

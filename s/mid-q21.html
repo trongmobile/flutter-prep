@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Flutter Middle: Hai hàm cùng nhận int là getUser(int userId) và getOrder(int orderId) nên r…</title>
+<title>Hai hàm cùng nhận int là getUser(int userId) và getOrder(int orderId) nên… | Phỏng vấn Flutter</title>
 <meta name="description" content="Extension type tạo một kiểu mới ở thời điểm compile bọc quanh một &#39;representation type&#39; mà không tốn thêm object lúc chạy: với extension type UserId(int valu…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/mid-q21.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Flutter","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/"},{"@type":"ListItem","position":4,"name":"Middle","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/middle/"},{"@type":"ListItem","position":5,"name":"Hai hàm cùng nhận int là getUser(int userId) và…","item":"https://trongmobile.github.io/flutter-prep/s/mid-q21.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Hai hàm cùng nhận int là getUser(int userId) và getOrder(int orderId) nên rất dễ truyền nhầm id. Extension type của Dart 3.3 giải quyết việc này thế nào, và nó khác một class bọc thông thường ở điểm nào?","acceptedAnswer":{"@type":"Answer","text":"Extension type tạo một kiểu mới ở thời điểm compile bọc quanh một 'representation type' mà không tốn thêm object lúc chạy: với extension type UserId(int value) {} và OrderId tương tự, hai kiểu này khác nhau nên truyền nhầm là lỗi compile, nhưng ở runtime chúng chỉ là int (zero-cost, không cấp phát thêm như một class bọc). Nó chỉ lộ ra các thành viên bạn khai báo (hoặc implements int để dùng lại API của int), cho phép thêm method, getter và constructor kiểm tra hợp lệ (OrderId.parse). Đánh đổi: vì không tồn tại lúc chạy nên x is UserId thực chất kiểm tra is int, ép kiểu từ dynamic hay JSON không được kiểm tra thêm, và runtimeType thấy int. Do đó không dùng extension type thay cho class khi cần đa hình (override theo kiểu thật) hoặc lưu thêm thông tin theo từng instance. Chúng hợp cho id, đơn vị (Meters, Seconds), và wrapper quanh JSON (extension type User(Map\u003cString, Object?> json)) khi muốn API gọn mà không tốn chi phí cấp phát."}}]}</script>
 </head>
 <body>
 <header class="topbar">

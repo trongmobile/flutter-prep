@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn React Native Middle: App có AppContext chứa { user, theme, cart, setCart } trong một object…</title>
+<title>App có AppContext chứa { user, theme, cart, setCart } trong một object. Mỗ… | Phỏng vấn React Native</title>
 <meta name="description" content="Mọi component gọi useContext(AppContext) sẽ render lại khi value của Provider đổi theo Object.is. Nếu value={{ user, theme, cart, setCart }} là object tạo mớ…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/rn-mid-q28.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"React Native","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/"},{"@type":"ListItem","position":4,"name":"Middle","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/middle/"},{"@type":"ListItem","position":5,"name":"App có AppContext chứa { user, theme, cart, set…","item":"https://trongmobile.github.io/flutter-prep/s/rn-mid-q28.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"App có AppContext chứa { user, theme, cart, setCart } trong một object. Mỗi lần thêm hàng vào giỏ, mọi màn hình dùng context (kể cả màn chỉ cần theme) đều render lại. Vì sao, và bạn tổ chức Context thế nào để giảm re-render?","acceptedAnswer":{"@type":"Answer","text":"Mọi component gọi useContext(AppContext) sẽ render lại khi value của Provider đổi theo Object.is. Nếu value={{ user, theme, cart, setCart }} là object tạo mới ở mỗi lần Provider render, mọi consumer render lại mỗi khi Provider render; còn khi cart đổi thì cả object đổi nên consumer chỉ cần theme cũng bị render. React.memo không chặn được vì thay đổi context bỏ qua memo. Cách làm: một là bọc value bằng useMemo để nó ổn định khi không có gì đổi; hai là tách context theo chủ đề và tốc độ thay đổi (ThemeContext, AuthContext, CartContext) để component chỉ subscribe thứ nó dùng; ba là tách state khỏi dispatch (CartStateContext và CartDispatchContext) vì dispatch có tham chiếu ổn định, nên component chỉ cần gọi hành động sẽ không render lại khi state đổi; bốn là đặt state gần nơi dùng thay vì đưa mọi thứ lên root. Context không có selector như useSelector của Redux hay Zustand, nên với state đổi thường xuyên và có nhiều consumer (giỏ hàng, bộ lọc) hãy dùng store có selector; Context hợp với giá trị ít đổi như theme, locale, user. Kiểm chứng bằng React DevTools Profiler (mục 'Why did this render?' hiện 'Context changed')."}}]}</script>
 </head>
 <body>
 <header class="topbar">

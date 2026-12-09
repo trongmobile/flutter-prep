@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Fresher: Truyền dữ liệu từ màn danh sách sang màn chi tiết bằng Intent thế nào? Muố…</title>
+<title>Truyền dữ liệu từ màn danh sách sang màn chi tiết bằng Intent thế nào? Muố… | Phỏng vấn Android</title>
 <meta name="description" content="Ở màn gửi dùng putExtra với cặp key–value kiểu cơ bản (Int, String, Boolean…), ở màn nhận đọc lại bằng intent.getIntExtra, getStringExtra…; key nên là hằng s…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-fre-q23.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/fresher/"},{"@type":"ListItem","position":5,"name":"Truyền dữ liệu từ màn danh sách sang màn chi ti…","item":"https://trongmobile.github.io/flutter-prep/s/and-fre-q23.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Truyền dữ liệu từ màn danh sách sang màn chi tiết bằng Intent thế nào? Muốn truyền cả một object thì làm sao?","acceptedAnswer":{"@type":"Answer","text":"Ở màn gửi dùng putExtra với cặp key–value kiểu cơ bản (Int, String, Boolean…), ở màn nhận đọc lại bằng intent.getIntExtra, getStringExtra…; key nên là hằng số dùng chung để tránh gõ sai. Với object, cho class implement Parcelable (trong Kotlin dùng plugin kotlin-parcelize với @Parcelize cho gọn) rồi đọc bằng IntentCompat.getParcelableExtra, vì bản getParcelableExtra(key) cũ đã deprecated từ Android 13. Serializable cũng dùng được nhưng chậm hơn do dựa vào reflection. Chỉ nên truyền dữ liệu nhỏ như id: Intent đi qua Binder có giới hạn kích thước, nhét list lớn hay bitmap dễ gặp TransactionTooLargeException; màn chi tiết nên nhận id rồi tự tải dữ liệu."}}]}</script>
 </head>
 <body>
 <header class="topbar">

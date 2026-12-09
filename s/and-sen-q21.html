@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Senior: Thiết kế phía client Android cho một app chat 1-1 và nhóm: nhận tin realtim…</title>
+<title>Thiết kế phía client Android cho một app chat 1-1 và nhóm: nhận tin realti… | Phỏng vấn Android</title>
 <meta name="description" content="Room là single source of truth: UI chỉ observe Flow từ DB, còn mọi nguồn dữ liệu (WebSocket, push, API sync) đều ghi vào DB. Realtime dùng WebSocket (OkHttp)…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-sen-q21.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Senior","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/senior/"},{"@type":"ListItem","position":5,"name":"Thiết kế phía client Android cho một app chat 1…","item":"https://trongmobile.github.io/flutter-prep/s/and-sen-q21.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Thiết kế phía client Android cho một app chat 1-1 và nhóm: nhận tin realtime, gửi được khi mạng chập chờn, xem lại lịch sử khi offline.","acceptedAnswer":{"@type":"Answer","text":"Room là single source of truth: UI chỉ observe Flow từ DB, còn mọi nguồn dữ liệu (WebSocket, push, API sync) đều ghi vào DB. Realtime dùng WebSocket (OkHttp) khi app ở foreground; khi ở background thì dựa vào FCM high-priority để báo tin mới, không cố giữ socket vì Doze và giới hạn chạy nền. Gửi tin: tạo bản ghi với clientId (UUID) trạng thái PENDING, hiển thị ngay, rồi WorkManager với constraint mạng gửi lên; server idempotent theo clientId và trả về serverSeq để chuyển sang SENT, lỗi vĩnh viễn thì chuyển FAILED cho user gửi lại. Thứ tự hiển thị dựa trên sequence server cấp cho từng hội thoại, không dựa vào giờ máy client. Khi reconnect, gọi API lấy delta từ serverSeq lớn nhất đã có để lấp khoảng trống; lịch sử cũ tải bằng Paging 3 với RemoteMediator. Typing indicator và trạng thái online đi qua socket, không cần lưu bền."}}]}</script>
 </head>
 <body>
 <header class="topbar">

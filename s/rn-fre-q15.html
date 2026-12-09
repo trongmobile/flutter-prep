@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn React Native Fresher: ScrollView và FlatList khác nhau thế nào? Khi nào dùng cái nào?</title>
+<title>ScrollView và FlatList khác nhau thế nào? Khi nào dùng cái nào? | Phỏng vấn React Native</title>
 <meta name="description" content="ScrollView render toàn bộ con ngay một lần, hợp với nội dung ngắn và số lượng biết trước như form hay trang chi tiết. FlatList là list ảo hoá (virtualized):…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/rn-fre-q15.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"React Native","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/fresher/"},{"@type":"ListItem","position":5,"name":"ScrollView và FlatList khác nhau thế nào? Khi n…","item":"https://trongmobile.github.io/flutter-prep/s/rn-fre-q15.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ScrollView và FlatList khác nhau thế nào? Khi nào dùng cái nào?","acceptedAnswer":{"@type":"Answer","text":"ScrollView render toàn bộ con ngay một lần, hợp với nội dung ngắn và số lượng biết trước như form hay trang chi tiết. FlatList là list ảo hoá (virtualized): chỉ render các item trong và gần vùng nhìn thấy, item ở xa bị gỡ ra, nên bộ nhớ và thời gian render ổn định khi list dài hoặc dữ liệu lấy từ API. FlatList nhận data và renderItem thay vì children, có sẵn ListHeaderComponent, ListEmptyComponent, ItemSeparatorComponent và kéo để làm mới qua refreshing/onRefresh. Bẫy: đặt FlatList trong ScrollView cùng chiều cuộn làm mất ảo hoá và RN sẽ cảnh báo; phần nội dung phía trên list nên đưa vào ListHeaderComponent."}}]}</script>
 </head>
 <body>
 <header class="topbar">

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Senior: Bạn được giao đưa một codebase UIKit lớn lên Swift 6 language mode. Lập kế hoạc…</title>
+<title>Bạn được giao đưa một codebase UIKit lớn lên Swift 6 language mode. Lập kế… | Phỏng vấn iOS</title>
 <meta name="description" content="Tôi migrate theo từng module chứ không bật một lần cho cả app. Bước một: giữ Swift 5 mode nhưng bật strict concurrency checking mức complete để có danh sách…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-sen-q07.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Senior","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/senior/"},{"@type":"ListItem","position":5,"name":"Bạn được giao đưa một codebase UIKit lớn lên Sw…","item":"https://trongmobile.github.io/flutter-prep/s/ios-sen-q07.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Bạn được giao đưa một codebase UIKit lớn lên Swift 6 language mode. Lập kế hoạch thế nào để không 'đóng băng' cả team hàng tháng?","acceptedAnswer":{"@type":"Answer","text":"Tôi migrate theo từng module chứ không bật một lần cho cả app. Bước một: giữ Swift 5 mode nhưng bật strict concurrency checking mức complete để có danh sách cảnh báo, bắt đầu từ các module lá ít phụ thuộc như model, networking, rồi mới tới feature và app target. Bước hai: làm rõ isolation, như view controller và ViewModel là @MainActor, value type đi qua ranh giới concurrency thì Sendable, state dùng chung chuyển vào actor; thư viện bên thứ ba chưa cập nhật thì @preconcurrency import để tạm hạ cảnh báo. @unchecked Sendable và nonisolated(unsafe) chỉ dùng khi thật sự có lock bảo vệ, kèm comment giải thích. Module nào sạch cảnh báo thì bật Swift 6 mode cho riêng module đó và để CI chặn cảnh báo mới. Các bản Swift gần đây còn cho đặt default isolation là MainActor cho cả module, rất hợp với module UI vì giảm hẳn số annotation phải viết."}}]}</script>
 </head>
 <body>
 <header class="topbar">

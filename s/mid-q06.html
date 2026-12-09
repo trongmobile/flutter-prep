@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Flutter Middle: Implicit animation và explicit animation khác nhau thế nào? Khi nào chọn lo…</title>
+<title>Implicit animation và explicit animation khác nhau thế nào? Khi nào chọn l… | Phỏng vấn Flutter</title>
 <meta name="description" content="Implicit animation (AnimatedContainer, AnimatedOpacity, TweenAnimationBuilder…) tự tạo và quản lý controller bên trong: bạn chỉ đổi giá trị đích rồi setState…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/mid-q06.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Flutter","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/"},{"@type":"ListItem","position":4,"name":"Middle","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/middle/"},{"@type":"ListItem","position":5,"name":"Implicit animation và explicit animation khác n…","item":"https://trongmobile.github.io/flutter-prep/s/mid-q06.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Implicit animation và explicit animation khác nhau thế nào? Khi nào chọn loại nào?","acceptedAnswer":{"@type":"Answer","text":"Implicit animation (AnimatedContainer, AnimatedOpacity, TweenAnimationBuilder…) tự tạo và quản lý controller bên trong: bạn chỉ đổi giá trị đích rồi setState, widget tự tween từ giá trị cũ sang mới. Explicit animation dùng AnimationController do bạn tự tạo (cần TickerProvider, tự dispose) kết hợp các widget *Transition hoặc AnimatedBuilder, cho phép forward/reverse/repeat, dừng giữa chừng, phối hợp nhiều animation hoặc gắn với gesture. Quy tắc thực tế: chuyển 'A → B khi state đổi' thì dùng implicit cho gọn; cần lặp, staggered hay chạy theo tay kéo thì dùng explicit."}}]}</script>
 </head>
 <body>
 <header class="topbar">

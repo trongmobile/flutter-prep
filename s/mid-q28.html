@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Flutter Middle: App có TabBarView mà mỗi tab là một danh sách cuộn; chuyển tab qua lại thì…</title>
+<title>App có TabBarView mà mỗi tab là một danh sách cuộn; chuyển tab qua lại thì… | Phỏng vấn Flutter</title>
 <meta name="description" content="Widget con của TabBarView, PageView hay ListView bị dispose khi ra khỏi vùng nhìn (cả State của nó), nên vị trí cuộn và dữ liệu cục bộ mất. Có ba hướng. Một…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/mid-q28.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Flutter","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/"},{"@type":"ListItem","position":4,"name":"Middle","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/middle/"},{"@type":"ListItem","position":5,"name":"App có TabBarView mà mỗi tab là một danh sách c…","item":"https://trongmobile.github.io/flutter-prep/s/mid-q28.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"App có TabBarView mà mỗi tab là một danh sách cuộn; chuyển tab qua lại thì mất vị trí cuộn và phải tải lại dữ liệu. AutomaticKeepAliveClientMixin, PageStorageKey và IndexedStack giải quyết thế nào, và đánh đổi ra sao?","acceptedAnswer":{"@type":"Answer","text":"Widget con của TabBarView, PageView hay ListView bị dispose khi ra khỏi vùng nhìn (cả State của nó), nên vị trí cuộn và dữ liệu cục bộ mất. Có ba hướng. Một là AutomaticKeepAliveClientMixin: State của mỗi tab mixin vào, override wantKeepAlive => true và gọi super.build(context) trong build; tab đó được giữ sống (kể cả vị trí cuộn của ScrollController bên trong) khi ra khỏi vùng nhìn, đổi lại mọi tab đã mở đều chiếm bộ nhớ nên chỉ hợp khi số tab ít. Hai là PageStorageKey đặt trên ListView hay ScrollView để lưu và khôi phục vị trí cuộn vào PageStorage của route khi widget bị tạo lại; nó chỉ lưu giá trị cuộn chứ không giữ State hay dữ liệu. Ba là IndexedStack, giữ tất cả tab sống và build ngay từ đầu (tốn thêm lúc khởi động). Cách bền nhất là không giữ dữ liệu trong State của widget mà để ở tầng state management (Riverpod, Bloc) hoặc cache của repository: widget bị tạo lại vẫn đọc lại dữ liệu có sẵn, nên không cần giữ widget sống. Quyết định dựa trên chi phí: tab nặng (bản đồ, video) thì không nên giữ sống."}}]}</script>
 </head>
 <body>
 <header class="topbar">

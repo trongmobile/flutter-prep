@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Flutter Junior: Với go_router, context.go() và context.push() khác nhau thế nào?</title>
+<title>Với go_router, context.go() và context.push() khác nhau thế nào? | Phỏng vấn Flutter</title>
 <meta name="description" content="context.go(location) chuyển tới location đó và dựng lại stack theo cấu trúc route lồng nhau: với cấu hình bên dưới, go(&#39;/product/42&#39;) cho stack Home → Produc…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/jun-q23.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Flutter","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/junior/"},{"@type":"ListItem","position":5,"name":"Với go_router, context.go() và context.push() k…","item":"https://trongmobile.github.io/flutter-prep/s/jun-q23.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Với go_router, context.go() và context.push() khác nhau thế nào?","acceptedAnswer":{"@type":"Answer","text":"context.go(location) chuyển tới location đó và dựng lại stack theo cấu trúc route lồng nhau: với cấu hình bên dưới, go('/product/42') cho stack Home → Product bất kể trước đó đang ở đâu. context.push(location) thêm trang lên trên stack hiện tại và trả về Future để nhận kết quả khi trang đó pop. Thường dùng go khi đổi \"vị trí\" của người dùng (sau login, chuyển tab, deep link), dùng push cho luồng chi tiết cần quay lại hoặc cần kết quả trả về."}}]}</script>
 </head>
 <body>
 <header class="topbar">

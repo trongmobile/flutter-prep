@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Fresher: findViewById có nhược điểm gì? ViewBinding giải quyết thế nào, và khác Kot…</title>
+<title>findViewById có nhược điểm gì? ViewBinding giải quyết thế nào, và khác Kot… | Phỏng vấn Android</title>
 <meta name="description" content="findViewById trả về View rồi phải ép kiểu, nên sai id hoặc sai kiểu chỉ lộ ra lúc chạy (null, ClassCastException), và phải gọi lại ở nhiều nơi. ViewBinding s…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-fre-q32.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/fresher/"},{"@type":"ListItem","position":5,"name":"findViewById có nhược điểm gì? ViewBinding giải…","item":"https://trongmobile.github.io/flutter-prep/s/and-fre-q32.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"findViewById có nhược điểm gì? ViewBinding giải quyết thế nào, và khác Kotlin synthetics ra sao?","acceptedAnswer":{"@type":"Answer","text":"findViewById trả về View rồi phải ép kiểu, nên sai id hoặc sai kiểu chỉ lộ ra lúc chạy (null, ClassCastException), và phải gọi lại ở nhiều nơi. ViewBinding sinh sẵn một class cho mỗi file layout (activity_main.xml thành ActivityMainBinding) với property cho từng view có id, đúng kiểu sẵn, nên gõ sai id là lỗi compile. Property là non-null nếu view có ở mọi cấu hình layout, và nullable nếu chỉ có ở một số biến thể như layout-land. Bật bằng buildFeatures { viewBinding = true } trong Gradle. Kotlin synthetics (kotlinx.android.synthetic) đã bị deprecated và không còn được khuyên dùng, ViewBinding thay thế nó mà không cần plugin. Khác DataBinding ở chỗ ViewBinding không có biểu thức @{} trong XML nên nhẹ và build nhanh hơn. Trong Fragment cần gán _binding = null ở onDestroyView vì Fragment sống lâu hơn view của nó, nếu không sẽ leak view."}}]}</script>
 </head>
 <body>
 <header class="topbar">

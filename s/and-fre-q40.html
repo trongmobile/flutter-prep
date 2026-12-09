@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Fresher: Xoay màn hình thì Activity bị làm sao? Biến thường, nội dung EditText và V…</title>
+<title>Xoay màn hình thì Activity bị làm sao? Biến thường, nội dung EditText và V… | Phỏng vấn Android</title>
 <meta name="description" content="Xoay màn hình là một configuration change: mặc định hệ thống huỷ Activity hiện tại (onPause, onStop, onDestroy) rồi tạo một instance mới (onCreate, onStart,…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-fre-q40.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/fresher/"},{"@type":"ListItem","position":5,"name":"Xoay màn hình thì Activity bị làm sao? Biến thư…","item":"https://trongmobile.github.io/flutter-prep/s/and-fre-q40.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Xoay màn hình thì Activity bị làm sao? Biến thường, nội dung EditText và ViewModel bị ảnh hưởng thế nào, và có nên khai báo configChanges để tránh chuyện đó không?","acceptedAnswer":{"@type":"Answer","text":"Xoay màn hình là một configuration change: mặc định hệ thống huỷ Activity hiện tại (onPause, onStop, onDestroy) rồi tạo một instance mới (onCreate, onStart, onResume). Vì là object mới nên field thường trong Activity (biến đếm, list) mất hết. View có android:id thì được hệ thống tự lưu và khôi phục qua onSaveInstanceState (nên EditText giữ được chữ, còn View không có id thì không); trong Compose, remember mất còn rememberSaveable giữ. ViewModel được giữ nguyên qua lần tạo lại, nên đặt dữ liệu màn hình ở đó. Dữ liệu nhỏ cần sống cả khi process bị kill thì thêm onSaveInstanceState hoặc SavedStateHandle. Khai báo android:configChanges=\"orientation|screenSize\" khiến Activity không bị tạo lại (chỉ gọi onConfigurationChanged), nhưng chỉ là chữa cháy: đổi ngôn ngữ, dark mode, cỡ chữ hay chế độ nhiều cửa sổ vẫn có thể tạo lại Activity, và bạn phải tự xử lý layout theo hướng. Bẫy thường gặp: gọi API trong onCreate nên mỗi lần xoay máy lại tải lại từ đầu."}}]}</script>
 </head>
 <body>
 <header class="topbar">

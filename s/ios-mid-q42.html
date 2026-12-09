@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Middle: Bạn review PR đầu tiên của một bạn junior: ViewController dài 600 dòng gọi API…</title>
+<title>Bạn review PR đầu tiên của một bạn junior: ViewController dài 600 dòng gọi… | Phỏng vấn iOS</title>
 <meta name="description" content="Bắt đầu từ mô tả PR và chạy thử, chưa đọc diff ngay; PR quá lớn thì đề nghị tách. Checklist của mình: đúng yêu cầu và các trạng thái loading/empty/error, mất…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-mid-q42.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Middle","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/middle/"},{"@type":"ListItem","position":5,"name":"Bạn review PR đầu tiên của một bạn junior: View…","item":"https://trongmobile.github.io/flutter-prep/s/ios-mid-q42.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Bạn review PR đầu tiên của một bạn junior: ViewController dài 600 dòng gọi API trực tiếp, force unwrap khắp nơi và [weak self] rải bừa. Bạn review thế nào để PR tốt lên mà bạn ấy vẫn học được và không nản?","acceptedAnswer":{"@type":"Answer","text":"Bắt đầu từ mô tả PR và chạy thử, chưa đọc diff ngay; PR quá lớn thì đề nghị tách. Checklist của mình: đúng yêu cầu và các trạng thái loading/empty/error, mất mạng, xoay máy; nguy cơ crash (force unwrap, index ngoài mảng); retain cycle và thread (UI phải ở main); kiến trúc (logic nằm đâu, có test được không); test đi kèm; tên gọi và khả năng đọc; hiệu năng ở chỗ nóng như cell hay body. Phân loại comment: blocking (bug, crash, sai kiến trúc) và gợi ý nhỏ gắn tiền tố nit:; style thì để SwiftLint/SwiftFormat tự bắt, đừng bắt người review làm việc của máy. Với PR sai kiến trúc, đừng viết lại hộ và đừng để 30 comment qua lại: nêu vấn đề ở mức nguyên tắc (\"ViewController biết cả networking nên khó test\") kèm một ví dụ nhỏ, và nếu lớn thì gọi pair 15–20 phút. Khi sát deadline, chấp nhận merge bản đủ tốt kèm ticket refactor ghi rõ phạm vi, tách phần bắt buộc sửa khỏi phần để học dần. Giọng điệu nên hỏi thay vì ra lệnh (\"nếu API lỗi thì màn này hiện gì?\") và khen điểm làm tốt một cách cụ thể. Phản hồi trong ngày để PR không bị treo. Nếu một lỗi lặp lại ở nhiều PR, ghi nó vào checklist hay tài liệu của team; thước đo mentoring tốt là số vòng review giảm dần theo thời gian."}}]}</script>
 </head>
 <body>
 <header class="topbar">

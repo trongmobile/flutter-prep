@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Junior: Dự án đang chuyển từ LiveData sang StateFlow. Hai cái khác nhau ở những điể…</title>
+<title>Dự án đang chuyển từ LiveData sang StateFlow. Hai cái khác nhau ở những đi… | Phỏng vấn Android</title>
 <meta name="description" content="Cả hai đều giữ giá trị hiện tại và phát cho observer mới, nhưng StateFlow bắt buộc có giá trị khởi tạo, bỏ qua giá trị mới nếu equals giá trị cũ, và là API K…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-jun-q17.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/junior/"},{"@type":"ListItem","position":5,"name":"Dự án đang chuyển từ LiveData sang StateFlow. H…","item":"https://trongmobile.github.io/flutter-prep/s/and-jun-q17.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Dự án đang chuyển từ LiveData sang StateFlow. Hai cái khác nhau ở những điểm nào cần lưu ý?","acceptedAnswer":{"@type":"Answer","text":"Cả hai đều giữ giá trị hiện tại và phát cho observer mới, nhưng StateFlow bắt buộc có giá trị khởi tạo, bỏ qua giá trị mới nếu equals giá trị cũ, và là API Kotlin thuần nên dùng được ở tầng domain/data và test không cần Android. LiveData tự nhận biết lifecycle: chỉ gửi giá trị khi observer ở trạng thái STARTED/RESUMED và tự gỡ khi DESTROYED. StateFlow không có cơ chế đó, nên collect thẳng trong lifecycleScope.launch sẽ tiếp tục chạy khi app ở background; cần bọc trong repeatOnLifecycle(Lifecycle.State.STARTED) (View) hoặc dùng collectAsStateWithLifecycle() (Compose). Ngoài ra LiveData.setValue phải gọi trên main thread, còn MutableStateFlow.value gán được từ thread bất kỳ."}}]}</script>
 </head>
 <body>
 <header class="topbar">

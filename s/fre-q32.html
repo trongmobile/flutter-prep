@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Flutter Fresher: setState làm gì? Nếu đổi giá trị biến mà không gọi setState thì chuyện gì…</title>
+<title>setState làm gì? Nếu đổi giá trị biến mà không gọi setState thì chuyện gì… | Phỏng vấn Flutter</title>
 <meta name="description" content="setState chạy callback để cập nhật dữ liệu rồi đánh dấu State cần rebuild, framework sẽ gọi lại build ở frame kế tiếp để vẽ UI mới. Nếu đổi biến mà không gọi…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/fre-q32.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Flutter","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/fresher/"},{"@type":"ListItem","position":5,"name":"setState làm gì? Nếu đổi giá trị biến mà không…","item":"https://trongmobile.github.io/flutter-prep/s/fre-q32.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"setState làm gì? Nếu đổi giá trị biến mà không gọi setState thì chuyện gì xảy ra?","acceptedAnswer":{"@type":"Answer","text":"setState chạy callback để cập nhật dữ liệu rồi đánh dấu State cần rebuild, framework sẽ gọi lại build ở frame kế tiếp để vẽ UI mới. Nếu đổi biến mà không gọi setState, dữ liệu trong bộ nhớ đã đổi nhưng UI vẫn hiển thị giá trị cũ cho tới khi có lý do khác khiến widget rebuild. Callback của setState phải đồng bộ: hãy await lấy dữ liệu xong rồi mới gọi setState để gán kết quả, không truyền hàm async vào setState."}}]}</script>
 </head>
 <body>
 <header class="topbar">

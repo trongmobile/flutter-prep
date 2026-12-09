@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Middle: QA báo màn thanh toán thỉnh thoảng tạo hai đơn trùng: user bấm &quot;Đặt hàng&quot; hai l…</title>
+<title>QA báo màn thanh toán thỉnh thoảng tạo hai đơn trùng: user bấm &quot;Đặt hàng&quot;… | Phỏng vấn iOS</title>
 <meta name="description" content="Cần hai lớp bảo vệ. Ở UI: chuyển state sang submitting ngay trên main actor trước khi await và chặn gọi lại ngay trong ViewModel (guard), không chỉ disable n…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-mid-q40.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Middle","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/middle/"},{"@type":"ListItem","position":5,"name":"QA báo màn thanh toán thỉnh thoảng tạo hai đơn…","item":"https://trongmobile.github.io/flutter-prep/s/ios-mid-q40.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"QA báo màn thanh toán thỉnh thoảng tạo hai đơn trùng: user bấm \"Đặt hàng\" hai lần liền, hoặc mạng rớt giữa chừng nên app tưởng thất bại, user bấm lại trong khi server thật ra đã nhận đơn đầu. Bạn thiết kế phía client và API thế nào để không tạo đơn trùng?","acceptedAnswer":{"@type":"Answer","text":"Cần hai lớp bảo vệ. Ở UI: chuyển state sang submitting ngay trên main actor trước khi await và chặn gọi lại ngay trong ViewModel (guard), không chỉ disable nút, vì lời gọi có thể đến từ nhiều nguồn như callback của Apple Pay hay bấm đúp nhanh trước khi UI kịp vẽ lại. Nhưng chặn UI chưa đủ: khi timeout hay mất mạng giữa chừng, client không biết server đã tạo đơn chưa, tức có kết quả thứ ba là \"chưa rõ\" chứ không chỉ thành công hay thất bại (lỗi 5xx cũng nên coi là chưa chắc). Lời giải là idempotency key: client sinh một UUID cho mỗi ý định đặt hàng và gửi trong header (vd. Idempotency-Key); server lưu key cùng kết quả, gặp lại cùng key thì trả đúng đơn cũ thay vì tạo mới. Retry (tự động hay user bấm lại) luôn dùng lại key đó; chỉ sinh key mới khi giỏ hàng hoặc thông tin thanh toán thay đổi. Trạng thái \"chưa rõ\" nên hiện \"đang xác nhận đơn\" và cho thử lại hoặc tra cứu trạng thái đơn, đừng báo thất bại. Lưu key cùng payload đang chờ cục bộ để app bị kill vẫn đối soát được khi mở lại. Đừng tự retry POST không có idempotency, và nhớ cổng thanh toán phía sau cũng cần nhận cùng khoá để không trừ tiền hai lần."}}]}</script>
 </head>
 <body>
 <header class="topbar">

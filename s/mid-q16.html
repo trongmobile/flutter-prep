@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Flutter Middle: Lỗi từ Dio (timeout, 401, 500) nên được xử lý ở layer nào và trả lên trên d…</title>
+<title>Lỗi từ Dio (timeout, 401, 500) nên được xử lý ở layer nào và trả lên trên… | Phỏng vấn Flutter</title>
 <meta name="description" content="Bắt và chuyển đổi ở data layer (repository implementation hoặc data source), vì DioException là chi tiết hạ tầng mà domain và UI không nên biết. Repository m…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/mid-q16.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Flutter","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/"},{"@type":"ListItem","position":4,"name":"Middle","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/middle/"},{"@type":"ListItem","position":5,"name":"Lỗi từ Dio (timeout, 401, 500) nên được xử lý ở…","item":"https://trongmobile.github.io/flutter-prep/s/mid-q16.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Lỗi từ Dio (timeout, 401, 500) nên được xử lý ở layer nào và trả lên trên dưới dạng gì?","acceptedAnswer":{"@type":"Answer","text":"Bắt và chuyển đổi ở data layer (repository implementation hoặc data source), vì DioException là chi tiết hạ tầng mà domain và UI không nên biết. Repository map lỗi sang Failure của domain (NetworkFailure, UnauthorizedFailure, ServerFailure…) rồi trả về kiểu Result dạng sealed (hoặc Either của fpdart), buộc caller xử lý cả hai nhánh bằng switch exhaustive. Presentation chỉ việc map Failure sang thông điệp thân thiện. Nhờ vậy có thể thay Dio bằng client khác hay thêm cache mà không chạm UI, và test dễ hơn vì mock trả Err(...) thay vì phải dựng DioException."}}]}</script>
 </head>
 <body>
 <header class="topbar">

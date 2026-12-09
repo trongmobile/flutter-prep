@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Flutter Junior: factory constructor khác constructor thường (generative) ở điểm nào? Cho ví…</title>
+<title>factory constructor khác constructor thường (generative) ở điểm nào? Cho v… | Phỏng vấn Flutter</title>
 <meta name="description" content="Generative constructor luôn tạo một instance mới của chính class đó; factory thì không bắt buộc: nó có thể trả về instance đã cache (singleton), instance của…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/jun-q05.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Flutter","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/junior/"},{"@type":"ListItem","position":5,"name":"factory constructor khác constructor thường (ge…","item":"https://trongmobile.github.io/flutter-prep/s/jun-q05.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"factory constructor khác constructor thường (generative) ở điểm nào? Cho ví dụ dùng thực tế.","acceptedAnswer":{"@type":"Answer","text":"Generative constructor luôn tạo một instance mới của chính class đó; factory thì không bắt buộc: nó có thể trả về instance đã cache (singleton), instance của một subclass, hoặc chạy logic trước rồi gọi constructor khác. Vì chưa có object nào được tạo sẵn nên trong factory không dùng được this và initializer list. Ví dụ thực tế hay gặp nhất là factory User.fromJson(...); còn named constructor như User.guest() chỉ là cách đặt tên nhiều constructor vì Dart không có overloading."}}]}</script>
 </head>
 <body>
 <header class="topbar">

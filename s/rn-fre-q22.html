@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn React Native Fresher: Gọi API bằng fetch thế nào? Vì sao server trả 404 hoặc 500 mà code kh…</title>
+<title>Gọi API bằng fetch thế nào? Vì sao server trả 404 hoặc 500 mà code không n… | Phỏng vấn React Native</title>
 <meta name="description" content="fetch(url, options) trả về Promise của Response; với POST cần method, header Content-Type: application/json và body: JSON.stringify(data), còn body trả về đọ…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/rn-fre-q22.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"React Native","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/fresher/"},{"@type":"ListItem","position":5,"name":"Gọi API bằng fetch thế nào? Vì sao server trả 4…","item":"https://trongmobile.github.io/flutter-prep/s/rn-fre-q22.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Gọi API bằng fetch thế nào? Vì sao server trả 404 hoặc 500 mà code không nhảy vào catch?","acceptedAnswer":{"@type":"Answer","text":"fetch(url, options) trả về Promise của Response; với POST cần method, header Content-Type: application/json và body: JSON.stringify(data), còn body trả về đọc bằng await res.json() (cũng là Promise). Promise của fetch chỉ reject khi có lỗi mạng như mất kết nối hay không phân giải được tên miền; HTTP 404 hay 500 vẫn là một response hợp lệ nên Promise vẫn resolve. Vì vậy phải tự kiểm tra res.ok (status 200–299) hoặc res.status rồi ném lỗi để tầng trên xử lý. Lưu ý thêm: bản release trên Android và iOS mặc định chặn request http:// không mã hoá, nên API thật cần dùng HTTPS."}}]}</script>
 </head>
 <body>
 <header class="topbar">

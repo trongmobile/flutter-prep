@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Senior: Mô tả quy trình release bạn muốn có cho một app Android vài triệu người dùn…</title>
+<title>Mô tả quy trình release bạn muốn có cho một app Android vài triệu người dù… | Phỏng vấn Android</title>
 <meta name="description" content="Tôi dùng release train cố định, ví dụ hai tuần: cắt branch release, sau đó chỉ nhận bug fix. CI build AAB, ký bằng upload key (Play App Signing giữ app signi…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-sen-q20.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Senior","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/senior/"},{"@type":"ListItem","position":5,"name":"Mô tả quy trình release bạn muốn có cho một app…","item":"https://trongmobile.github.io/flutter-prep/s/and-sen-q20.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Mô tả quy trình release bạn muốn có cho một app Android vài triệu người dùng, từ lúc merge code tới khi 100% user nhận bản mới.","acceptedAnswer":{"@type":"Answer","text":"Tôi dùng release train cố định, ví dụ hai tuần: cắt branch release, sau đó chỉ nhận bug fix. CI build AAB, ký bằng upload key (Play App Signing giữ app signing key), tự tăng versionCode, upload mapping file và native symbols để crash được deobfuscate. Bản build đi qua internal testing, rồi closed testing cho QA và dogfood nội bộ, sau đó lên production với staged rollout tăng dần (1% → 5% → 20% → 50% → 100%). Mỗi bước có tiêu chí qua cửa rõ ràng: crash-free users trên Crashlytics, crash rate và ANR rate trên Android vitals, cùng các metric nghiệp vụ chính. Vượt ngưỡng thì halt rollout ngay; user đã cài không thể bị hạ phiên bản, nên phải sửa bằng hotfix có versionCode cao hơn hoặc tắt tính năng bằng feature flag. Việc upload và tăng rollout được tự động hoá qua Play Developer API (Gradle Play Publisher hoặc fastlane), nhưng quyết định tăng % vẫn dựa trên số liệu."}}]}</script>
 </head>
 <body>
 <header class="topbar">

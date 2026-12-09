@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Fresher: Sandbox của app Android là gì? Internal storage và external storage khác n…</title>
+<title>Sandbox của app Android là gì? Internal storage và external storage khác n… | Phỏng vấn Android</title>
 <meta name="description" content="Mỗi app chạy trong process riêng với Linux user id riêng (sandbox), nên app khác không đọc được dữ liệu của bạn trừ khi bạn chủ động chia sẻ qua ContentProvi…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-fre-q45.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/fresher/"},{"@type":"ListItem","position":5,"name":"Sandbox của app Android là gì? Internal storage…","item":"https://trongmobile.github.io/flutter-prep/s/and-fre-q45.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Sandbox của app Android là gì? Internal storage và external storage khác nhau thế nào, permission \"normal\" khác \"dangerous\" ra sao, và xin quyền lúc chạy cần lưu ý gì?","acceptedAnswer":{"@type":"Answer","text":"Mỗi app chạy trong process riêng với Linux user id riêng (sandbox), nên app khác không đọc được dữ liệu của bạn trừ khi bạn chủ động chia sẻ qua ContentProvider hay Intent. Internal storage (filesDir, cacheDir, database, DataStore) là riêng tư và bị xoá khi gỡ app. External storage thì người dùng hoặc app khác có thể truy cập: thư mục riêng của app trên external (getExternalFilesDir) không cần xin quyền, còn vùng chung như ảnh hay Downloads chịu scoped storage từ Android 10, nên dùng Photo Picker, MediaStore hoặc Storage Access Framework thay vì xin quyền đọc toàn bộ. Permission normal (INTERNET, VIBRATE...) tự được cấp khi cài, chỉ cần khai báo trong manifest. Permission dangerous (CAMERA, ACCESS_FINE_LOCATION, READ_CONTACTS, POST_NOTIFICATIONS từ API 33) phải khai báo và xin lúc chạy; người dùng có thể từ chối hoặc thu hồi bất cứ lúc nào, nên kiểm tra quyền trước mỗi lần dùng và xử lý trường hợp bị từ chối mà không crash. Chỉ xin quyền khi tính năng cần, kèm giải thích. Không lưu mật khẩu hay token dạng plain text và không log dữ liệu nhạy cảm."}}]}</script>
 </head>
 <body>
 <header class="topbar">

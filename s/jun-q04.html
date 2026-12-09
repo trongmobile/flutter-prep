@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Flutter Junior: Khi khai báo mixin, từ khoá on dùng để làm gì? Cho ví dụ trong Flutter.</title>
+<title>Khi khai báo mixin, từ khoá on dùng để làm gì? Cho ví dụ trong Flutter. | Phỏng vấn Flutter</title>
 <meta name="description" content="on giới hạn mixin chỉ được dùng cho class là subtype của một kiểu nhất định; đổi lại, bên trong mixin được gọi các member của kiểu đó như setState, mounted,…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/jun-q04.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Flutter","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/junior/"},{"@type":"ListItem","position":5,"name":"Khi khai báo mixin, từ khoá on dùng để làm gì?…","item":"https://trongmobile.github.io/flutter-prep/s/jun-q04.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Khi khai báo mixin, từ khoá on dùng để làm gì? Cho ví dụ trong Flutter.","acceptedAnswer":{"@type":"Answer","text":"on giới hạn mixin chỉ được dùng cho class là subtype của một kiểu nhất định; đổi lại, bên trong mixin được gọi các member của kiểu đó như setState, mounted, super.dispose(). Ví dụ quen thuộc là SingleTickerProviderStateMixin được khai báo on State\u003cT> nên chỉ dùng được trong State. Bạn có thể tự viết mixin như LoadingMixin bên dưới rồi dùng class _LoginPageState extends State\u003cLoginPage> with LoadingMixin để tái sử dụng logic loading cho nhiều màn hình. Từ Dart 3, chỉ những gì khai báo bằng mixin (hoặc mixin class) mới dùng được sau with."}}]}</script>
 </head>
 <body>
 <header class="topbar">

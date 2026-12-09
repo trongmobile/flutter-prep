@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Middle: Màn theo dõi đơn giao hàng cần hiện trạng thái và vị trí shipper gần như realti…</title>
+<title>Màn theo dõi đơn giao hàng cần hiện trạng thái và vị trí shipper gần như r… | Phỏng vấn iOS</title>
 <meta name="description" content="Chọn theo tần suất cập nhật và ngữ cảnh. Polling đơn giản, hợp khi dữ liệu đổi chậm (hàng chục giây), nhưng tốn pin và mạng nếu interval ngắn; chỉ poll khi m…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-mid-q41.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Middle","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/middle/"},{"@type":"ListItem","position":5,"name":"Màn theo dõi đơn giao hàng cần hiện trạng thái…","item":"https://trongmobile.github.io/flutter-prep/s/ios-mid-q41.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Màn theo dõi đơn giao hàng cần hiện trạng thái và vị trí shipper gần như realtime. Bạn chọn polling, WebSocket hay push? Vòng đời foreground/background, mất mạng và tiết kiệm pin xử lý thế nào?","acceptedAnswer":{"@type":"Answer","text":"Chọn theo tần suất cập nhật và ngữ cảnh. Polling đơn giản, hợp khi dữ liệu đổi chậm (hàng chục giây), nhưng tốn pin và mạng nếu interval ngắn; chỉ poll khi màn đang mở, có backoff khi dữ liệu không đổi. WebSocket (URLSessionWebSocketTask) hợp cho luồng cập nhật liên tục khi màn đang mở: một kết nối, độ trễ thấp. Bạn phải tự lo heartbeat (sendPing), reconnect với exponential backoff kèm jitter, và sau mỗi lần nối lại phải lấy lại trạng thái hiện tại bằng REST vì có thể đã lỡ message. Push (APNs) hợp cho mốc quan trọng khi app không chạy (\"shipper đã tới\"); silent push không đảm bảo tới và bị giới hạn tần suất nên không dùng làm kênh realtime. Live Activity (ActivityKit) hợp cho trải nghiệm theo dõi đơn ngay trên màn hình khoá, cập nhật qua push. Vòng đời: mở socket khi màn xuất hiện, đóng khi màn biến mất hoặc app vào background (hệ thống sẽ treo app và socket chết lặng lẽ), mở lại khi quay về foreground rồi đồng bộ lại. Dùng NWPathMonitor để biết khi nào có mạng trở lại thay vì retry mù, và giới hạn tần suất vẽ lại marker trên bản đồ (1–2 giây) để đỡ tốn CPU."}}]}</script>
 </head>
 <body>
 <header class="topbar">

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Junior: Dependency Injection khác gì việc tự tạo UserRepository() bên trong ViewMod…</title>
+<title>Dependency Injection khác gì việc tự tạo UserRepository() bên trong ViewMo… | Phỏng vấn Android</title>
 <meta name="description" content="DI nghĩa là class nhận thứ nó cần (dependency) từ bên ngoài, thường qua constructor, thay vì tự khởi tạo bên trong. Nhờ vậy ViewModel chỉ biết interface nên…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-jun-q31.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/junior/"},{"@type":"ListItem","position":5,"name":"Dependency Injection khác gì việc tự tạo UserRe…","item":"https://trongmobile.github.io/flutter-prep/s/and-jun-q31.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Dependency Injection khác gì việc tự tạo UserRepository() bên trong ViewModel? Với Hilt, cần những annotation tối thiểu nào để ViewModel nhận được repository, và thiếu annotation nào thì app crash?","acceptedAnswer":{"@type":"Answer","text":"DI nghĩa là class nhận thứ nó cần (dependency) từ bên ngoài, thường qua constructor, thay vì tự khởi tạo bên trong. Nhờ vậy ViewModel chỉ biết interface nên test truyền fake vào được, và việc dựng cả chuỗi phụ thuộc (OkHttp, Retrofit, API, Repository) nằm tập trung một chỗ. Hilt sinh code lúc compile nên thiếu binding là lỗi build chứ không phải crash lúc chạy. Cấu hình tối thiểu: @HiltAndroidApp trên Application (khai báo trong Manifest), @AndroidEntryPoint trên Activity/Fragment, @HiltViewModel cùng @Inject constructor trên ViewModel rồi lấy bằng by viewModels(). Bẫy hay gặp: quên @HiltViewModel thì by viewModels() không dựng được ViewModel có tham số và crash Cannot create an instance of class; Fragment có @AndroidEntryPoint mà Activity chứa nó thiếu annotation cũng crash; @Inject một interface mà thiếu @Binds/@Provides thì build báo thiếu binding."}}]}</script>
 </head>
 <body>
 <header class="topbar">

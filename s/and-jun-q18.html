@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Junior: Dùng Retrofit với hàm suspend, khi server trả 401 hoặc 500 thì chuyện gì xả…</title>
+<title>Dùng Retrofit với hàm suspend, khi server trả 401 hoặc 500 thì chuyện gì x… | Phỏng vấn Android</title>
 <meta name="description" content="Nếu hàm khai báo trả thẳng body (suspend fun getUser(): User), mọi status ngoài 2xx sẽ ném HttpException (đọc được code() và error body), còn lỗi kết nối như…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-jun-q18.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/junior/"},{"@type":"ListItem","position":5,"name":"Dùng Retrofit với hàm suspend, khi server trả 4…","item":"https://trongmobile.github.io/flutter-prep/s/and-jun-q18.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Dùng Retrofit với hàm suspend, khi server trả 401 hoặc 500 thì chuyện gì xảy ra? Bạn tổ chức xử lý lỗi mạng thế nào?","acceptedAnswer":{"@type":"Answer","text":"Nếu hàm khai báo trả thẳng body (suspend fun getUser(): User), mọi status ngoài 2xx sẽ ném HttpException (đọc được code() và error body), còn lỗi kết nối như mất mạng, timeout thì ném IOException. Nếu khai báo Response\u003cUser> thì lỗi HTTP không bị ném, bạn tự kiểm tra isSuccessful và đọc errorBody(). Cách gọn là bắt lỗi ở repository rồi map IOException/HttpException thành kiểu lỗi của app (sealed class hoặc Result) để ViewModel không phụ thuộc Retrofit. Cấu hình chung như timeout, header, log đặt ở OkHttpClient qua interceptor (HttpLoggingInterceptor chỉ bật ở bản debug), và dùng chung một instance OkHttpClient/Retrofit để tái sử dụng connection pool."}}]}</script>
 </head>
 <body>
 <header class="topbar">

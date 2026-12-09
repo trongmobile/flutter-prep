@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Middle: Codebase đang dùng Combine cho màn search (debounce, removeDuplicates, flatMap)…</title>
+<title>Codebase đang dùng Combine cho màn search (debounce, removeDuplicates, fla… | Phỏng vấn iOS</title>
 <meta name="description" content="Combine là push-based: publisher đẩy giá trị cho subscriber, có sẵn nhiều operator theo thời gian như debounce, throttle, combineLatest, subscription sống th…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-mid-q07.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Middle","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/middle/"},{"@type":"ListItem","position":5,"name":"Codebase đang dùng Combine cho màn search (debo…","item":"https://trongmobile.github.io/flutter-prep/s/ios-mid-q07.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Codebase đang dùng Combine cho màn search (debounce, removeDuplicates, flatMap). Team muốn chuyển sang async/await. Combine và AsyncSequence khác nhau ở điểm nào, phần nào nên giữ Combine?","acceptedAnswer":{"@type":"Answer","text":"Combine là push-based: publisher đẩy giá trị cho subscriber, có sẵn nhiều operator theo thời gian như debounce, throttle, combineLatest, subscription sống theo AnyCancellable. AsyncSequence là pull-based: consumer dùng for await lấy từng giá trị, tự gắn với cancellation của task và với actor, code đọc tuần tự dễ hiểu; nhưng thư viện chuẩn chưa có operator theo thời gian, cần thêm package swift-async-algorithms. Có thể chuyển dần vì publisher nào cũng có .values để dùng như AsyncSequence. Pipeline phản ứng nhiều nguồn đang chạy ổn thì cứ giữ Combine, còn gọi API một lần thì async/await gọn hơn. Riêng màn search, flatMap không huỷ request của từ khoá cũ nên kết quả cũ có thể về sau và đè kết quả mới; dùng map + switchToLatest để chỉ giữ request mới nhất."}}]}</script>
 </head>
 <body>
 <header class="topbar">

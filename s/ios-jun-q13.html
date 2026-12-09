@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Junior: Server trả HTTP 401 hoặc 500 nhưng trong completion của dataTask thì error vẫn…</title>
+<title>Server trả HTTP 401 hoặc 500 nhưng trong completion của dataTask thì error… | Phỏng vấn iOS</title>
 <meta name="description" content="error của URLSession chỉ khác nil khi lỗi ở tầng transport: mất mạng, timeout, không phân giải được host, lỗi SSL, request bị cancel. Server trả 4xx hay 5xx…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-jun-q13.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/junior/"},{"@type":"ListItem","position":5,"name":"Server trả HTTP 401 hoặc 500 nhưng trong comple…","item":"https://trongmobile.github.io/flutter-prep/s/ios-jun-q13.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Server trả HTTP 401 hoặc 500 nhưng trong completion của dataTask thì error vẫn là nil, app đem body lỗi đi decode rồi báo lỗi parse khó hiểu. Vì sao, và xử lý thế nào cho đúng?","acceptedAnswer":{"@type":"Answer","text":"error của URLSession chỉ khác nil khi lỗi ở tầng transport: mất mạng, timeout, không phân giải được host, lỗi SSL, request bị cancel. Server trả 4xx hay 5xx vẫn là một response HTTP hợp lệ, nên error là nil và data chứa body lỗi. Vì vậy phải ép response sang HTTPURLResponse và kiểm tra statusCode trước khi decode: 2xx mới decode model, 401 map thành lỗi hết phiên để đưa người dùng về đăng nhập, các mã khác thành lỗi server có thông báo phù hợp. Nên gom logic này vào một API client dùng chung trả về Result\u003cT, APIError> để mọi màn hình xử lý giống nhau."}}]}</script>
 </head>
 <body>
 <header class="topbar">

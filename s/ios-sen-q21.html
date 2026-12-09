@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Senior: Crash report của bản production chỉ toàn địa chỉ hex, không có tên hàm. Quy trì…</title>
+<title>Crash report của bản production chỉ toàn địa chỉ hex, không có tên hàm. Qu… | Phỏng vấn iOS</title>
 <meta name="description" content="Binary release đã bị strip symbol, nên cần file dSYM sinh ra từ đúng lần build đó; crash report và dSYM được khớp với nhau qua UUID của binary chứ không qua…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-sen-q21.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Senior","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/senior/"},{"@type":"ListItem","position":5,"name":"Crash report của bản production chỉ toàn địa ch…","item":"https://trongmobile.github.io/flutter-prep/s/ios-sen-q21.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Crash report của bản production chỉ toàn địa chỉ hex, không có tên hàm. Quy trình symbolicate đúng là gì, và vì sao hay bị thiếu dSYM?","acceptedAnswer":{"@type":"Answer","text":"Binary release đã bị strip symbol, nên cần file dSYM sinh ra từ đúng lần build đó; crash report và dSYM được khớp với nhau qua UUID của binary chứ không qua version hay build number. Build release phải đặt DEBUG_INFORMATION_FORMAT = dwarf-with-dsym, giữ lại archive, và upload dSYM của app cùng các framework lên Crashlytics/Sentry ngay trong pipeline. Thiếu dSYM thường do build lại cùng version trên máy khác nên UUID khác, framework bên thứ ba không kèm dSYM, hoặc bản build trên CI quên bước upload. Kiểm tra UUID bằng dwarfdump --uuid, symbolicate tay bằng atos hoặc để Xcode Organizer làm. Bitcode đã bị deprecated từ Xcode 14, nên dSYM giờ do bạn tạo ra lúc archive, không còn phải tải về từ App Store Connect như trước."}}]}</script>
 </head>
 <body>
 <header class="topbar">

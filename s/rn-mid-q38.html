@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn React Native Middle: Màn thanh toán: người dùng bấm &quot;Đặt hàng&quot; hai lần liên tiếp, hoặc bấm…</title>
+<title>Màn thanh toán: người dùng bấm &quot;Đặt hàng&quot; hai lần liên tiếp, hoặc bấm một… | Phỏng vấn React Native</title>
 <meta name="description" content="Cần hai lớp. Lớp UI chỉ giảm bớt: đổi sang trạng thái submitting và disable nút ngay khi bấm; nhưng setState chưa kịp render thì lần bấm thứ hai vẫn lọt vào,…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/rn-mid-q38.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"React Native","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/"},{"@type":"ListItem","position":4,"name":"Middle","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/middle/"},{"@type":"ListItem","position":5,"name":"Màn thanh toán: người dùng bấm \"Đặt hàng\" hai l…","item":"https://trongmobile.github.io/flutter-prep/s/rn-mid-q38.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Màn thanh toán: người dùng bấm \"Đặt hàng\" hai lần liên tiếp, hoặc bấm một lần nhưng mạng đứt đúng lúc request đã tới server rồi họ bấm lại. Kết quả là hai đơn trùng và bị trừ tiền hai lần. Bạn thiết kế phía app thế nào để không tạo đơn trùng?","acceptedAnswer":{"@type":"Answer","text":"Cần hai lớp. Lớp UI chỉ giảm bớt: đổi sang trạng thái submitting và disable nút ngay khi bấm; nhưng setState chưa kịp render thì lần bấm thứ hai vẫn lọt vào, nên thêm một useRef làm khoá đồng bộ (if (inFlight.current) return). Lớp quyết định là idempotency key: app sinh một UUID cho mỗi \"ý định đặt hàng\" (một giỏ hàng ở màn thanh toán) và gửi trong header Idempotency-Key; server lưu key cùng kết quả, nên cùng key gửi lại thì trả đơn cũ chứ không tạo mới. Key phải giữ nguyên qua mọi lần retry và chỉ đổi khi người dùng sửa giỏ hàng; sinh key mới mỗi lần bấm là sai vì server không nhận ra đó là cùng một đơn. Khi timeout hoặc mất mạng, kết quả là \"chưa rõ\" chứ không phải \"thất bại\": hiện trạng thái \"Đang xác nhận đơn hàng…\", cho thử lại với cùng key hoặc hỏi server trạng thái đơn theo key, và chưa cho tạo đơn mới. Nếu app bị kill giữa chừng thì lưu key và trạng thái pending vào storage để lần mở sau kiểm tra lại. Chỉ retry lỗi mạng và 5xx, kèm backoff, không retry 4xx. Tính idempotent do server bảo đảm; app có nhiệm vụ gửi đúng key."}}]}</script>
 </head>
 <body>
 <header class="topbar">

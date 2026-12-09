@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Fresher: FileManager dùng để làm gì? Documents, Caches và tmp khác nhau thế nào, bạn lư…</title>
+<title>FileManager dùng để làm gì? Documents, Caches và tmp khác nhau thế nào, bạ… | Phỏng vấn iOS</title>
 <meta name="description" content="FileManager đọc, ghi, xoá và liệt kê file, thư mục trong sandbox của app. Ba nơi hay dùng: Documents cho dữ liệu của người dùng không tái tạo được (ảnh đã ch…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-fre-q46.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/fresher/"},{"@type":"ListItem","position":5,"name":"FileManager dùng để làm gì? Documents, Caches v…","item":"https://trongmobile.github.io/flutter-prep/s/ios-fre-q46.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"FileManager dùng để làm gì? Documents, Caches và tmp khác nhau thế nào, bạn lưu file ở đâu, và khi nào nên dùng file thay vì UserDefaults?","acceptedAnswer":{"@type":"Answer","text":"FileManager đọc, ghi, xoá và liệt kê file, thư mục trong sandbox của app. Ba nơi hay dùng: Documents cho dữ liệu của người dùng không tái tạo được (ảnh đã chụp, tài liệu), được sao lưu cùng thiết bị; Library/Caches cho dữ liệu tải lại được (ảnh cache, response), không được sao lưu và hệ thống có thể xoá khi thiếu dung lượng; tmp (FileManager.default.temporaryDirectory) cho file tạm, nên tự dọn và hệ thống cũng có thể xoá khi app không chạy. Dữ liệu lớn mà tái tạo được thì đừng để ở Documents vì làm phình bản backup; nếu buộc để ở nơi được backup thì đánh dấu isExcludedFromBackup. UserDefaults chỉ hợp cho vài thiết lập nhỏ (cờ onboarding, theme) vì được nạp vào bộ nhớ khi app khởi động; ảnh hay danh sách vài nghìn phần tử thì ghi ra file (ví dụ Codable thành JSON) hoặc dùng database như Core Data, SwiftData. Bẫy: đừng lưu đường dẫn tuyệt đối vì đường dẫn của container có thể đổi sau khi cập nhật hoặc cài lại app, hãy chỉ lưu tên file rồi ghép với thư mục lúc dùng; và xử lý lỗi vì ghi file có thể thất bại (hết dung lượng)."}}]}</script>
 </head>
 <body>
 <header class="topbar">

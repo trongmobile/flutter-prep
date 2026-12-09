@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Fresher: MVC trong iOS là gì? Vì sao hay gặp &quot;Massive View Controller&quot; và cách giảm nhẹ…</title>
+<title>MVC trong iOS là gì? Vì sao hay gặp &quot;Massive View Controller&quot; và cách giảm… | Phỏng vấn iOS</title>
 <meta name="description" content="MVC chia app thành Model (dữ liệu và luật nghiệp vụ), View (giao diện như UIView, cell) và Controller (UIViewController, nối hai bên: nhận thao tác người dùn…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-fre-q37.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/fresher/"},{"@type":"ListItem","position":5,"name":"MVC trong iOS là gì? Vì sao hay gặp \"Massive Vi…","item":"https://trongmobile.github.io/flutter-prep/s/ios-fre-q37.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"MVC trong iOS là gì? Vì sao hay gặp \"Massive View Controller\" và cách giảm nhẹ ban đầu?","acceptedAnswer":{"@type":"Answer","text":"MVC chia app thành Model (dữ liệu và luật nghiệp vụ), View (giao diện như UIView, cell) và Controller (UIViewController, nối hai bên: nhận thao tác người dùng, cập nhật model, đẩy dữ liệu lên view). Đây là mẫu Apple dùng sẵn trong UIKit nên là mặc định của hầu hết project. Thực tế UIViewController thường ôm quá nhiều việc: quản lý vòng đời view, làm data source và delegate, gọi mạng, parse JSON, format dữ liệu, điều hướng. Kết quả là file hàng nghìn dòng, khó đọc và khó viết test (Massive View Controller). Cách giảm nhẹ: tách việc gọi mạng sang service hoặc repository, đưa logic format và kiểm tra dữ liệu về model hoặc struct riêng, tách data source/delegate ra object riêng, chia màn hình lớn thành view tuỳ biến hoặc child view controller. Bước tiếp theo là MVVM (ViewModel giữ state và logic trình bày, ViewController chỉ gắn lên UI) kết hợp Coordinator cho điều hướng; SwiftUI hợp tự nhiên với MVVM. Điểm cần nhấn mạnh khi phỏng vấn: vấn đề không nằm ở bản thân MVC mà ở việc phân chia trách nhiệm."}}]}</script>
 </head>
 <body>
 <header class="topbar">

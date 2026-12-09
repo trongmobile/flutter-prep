@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Middle: Màn Home cần gọi 3 API độc lập (profile, banner, khuyến mãi), còn màn danh sách…</title>
+<title>Màn Home cần gọi 3 API độc lập (profile, banner, khuyến mãi), còn màn danh… | Phỏng vấn iOS</title>
 <meta name="description" content="async let hợp với số task cố định, biết trước lúc viết code, mỗi task có thể trả về kiểu khác nhau; withThrowingTaskGroup dành cho số task động như N thumbna…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-mid-q01.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Middle","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/middle/"},{"@type":"ListItem","position":5,"name":"Màn Home cần gọi 3 API độc lập (profile, banner…","item":"https://trongmobile.github.io/flutter-prep/s/ios-mid-q01.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Màn Home cần gọi 3 API độc lập (profile, banner, khuyến mãi), còn màn danh sách phải tải thumbnail cho N sản phẩm. Bạn dùng async let hay TaskGroup cho từng trường hợp? Nếu một request throw thì các request còn lại ra sao?","acceptedAnswer":{"@type":"Answer","text":"async let hợp với số task cố định, biết trước lúc viết code, mỗi task có thể trả về kiểu khác nhau; withThrowingTaskGroup dành cho số task động như N thumbnail, kết quả cùng kiểu và được nhận về theo thứ tự hoàn thành. Cả hai đều là structured concurrency: child task không sống lâu hơn scope tạo ra nó, task cha bị cancel thì child cũng bị cancel. Khi lỗi thoát khỏi scope, các child còn đang chạy bị cancel và được chờ kết thúc rồi hàm mới throw ra ngoài. Bẫy hay gặp: với async let, lỗi chỉ lộ ra khi await tới đúng biến đó nên thứ tự await quyết định phát hiện lỗi sớm hay muộn; còn viết let a = try await f() liên tiếp thì các request chạy tuần tự chứ không song song."}}]}</script>
 </head>
 <body>
 <header class="topbar">

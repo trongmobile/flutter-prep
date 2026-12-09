@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Middle: ViewModel gán @Published từ completion handler của URLSession và Xcode báo tím…</title>
+<title>ViewModel gán @Published từ completion handler của URLSession và Xcode báo… | Phỏng vấn iOS</title>
 <meta name="description" content="Đánh dấu cả ViewModel là @MainActor: mọi property và method của nó được cô lập trên main actor, compiler buộc code từ ngữ cảnh khác phải await khi truy cập,…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-mid-q03.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Middle","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/middle/"},{"@type":"ListItem","position":5,"name":"ViewModel gán @Published từ completion handler…","item":"https://trongmobile.github.io/flutter-prep/s/ios-mid-q03.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ViewModel gán @Published từ completion handler của URLSession và Xcode báo tím \"Publishing changes from background threads is not allowed\". Với Swift Concurrency, bạn sửa thế nào cho triệt để thay vì rải DispatchQueue.main.async khắp nơi?","acceptedAnswer":{"@type":"Answer","text":"Đánh dấu cả ViewModel là @MainActor: mọi property và method của nó được cô lập trên main actor, compiler buộc code từ ngữ cảnh khác phải await khi truy cập, nên không còn chuyện quên chuyển về main thread. Đồng thời đổi sang API async như URLSession.data(for:): khi await, hàm chỉ suspend chứ không block main thread, request được xử lý ở nơi khác và khi xong thì quay lại main actor để gán state. Còn DispatchQueue.main.async phải nhớ đặt ở từng chỗ và compiler không kiểm tra giúp. Bẫy cần biết: @MainActor không làm việc nặng nhẹ đi, nếu parse JSON lớn hay xử lý ảnh đồng bộ ngay trong method của ViewModel thì main thread vẫn bị chiếm, phần đó nên tách sang type hoặc actor khác."}}]}</script>
 </head>
 <body>
 <header class="topbar">

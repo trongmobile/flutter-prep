@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn React Native Junior: Kéo code mới về và chạy yarn install xong thì iOS không build được (Th…</title>
+<title>Kéo code mới về và chạy yarn install xong thì iOS không build được (The sa… | Phỏng vấn React Native</title>
 <meta name="description" content="Lỗi sandbox nghĩa là thư mục Pods không khớp Podfile.lock: package.json vừa đổi (thêm hoặc nâng thư viện có code native) mà chưa cài lại pod. Vào thư mục ios…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/rn-jun-q36.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"React Native","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/junior/"},{"@type":"ListItem","position":5,"name":"Kéo code mới về và chạy yarn install xong thì i…","item":"https://trongmobile.github.io/flutter-prep/s/rn-jun-q36.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Kéo code mới về và chạy yarn install xong thì iOS không build được (The sandbox is not in sync with the Podfile.lock), còn Android báo lỗi liên quan tới phiên bản Java/Gradle. Bạn xử lý theo thứ tự nào?","acceptedAnswer":{"@type":"Answer","text":"Lỗi sandbox nghĩa là thư mục Pods không khớp Podfile.lock: package.json vừa đổi (thêm hoặc nâng thư viện có code native) mà chưa cài lại pod. Vào thư mục ios chạy bundle exec pod install (Bundler dùng đúng CocoaPods của Gemfile), thêm --repo-update nếu báo không tìm thấy phiên bản pod, rồi mở .xcworkspace chứ không mở .xcodeproj. Android: kiểm tra JDK đúng phiên bản React Native của bạn yêu cầu (hiện là JDK 17), sdk.dir trong android/local.properties hoặc ANDROID_HOME, rồi chạy ./gradlew clean trong android. Lỗi JS lạ sau khi đổi dependency thì khởi động Metro với --reset-cache. Trước khi xoá cache hàng loạt, đọc dòng lỗi gốc (mục What went wrong của Gradle hoặc lỗi đầu tiên trong Xcode), và dùng npx react-native doctor để kiểm tra môi trường; với Expo, npx expo install --check báo thư viện lệch phiên bản SDK."}}]}</script>
 </head>
 <body>
 <header class="topbar">

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Junior: weak và unowned khác nhau thế nào? Có phải closure nào dùng self cũng phải viết…</title>
+<title>weak và unowned khác nhau thế nào? Có phải closure nào dùng self cũng phải… | Phỏng vấn iOS</title>
 <meta name="description" content="Cả hai đều không làm tăng strong reference count. weak luôn là optional và tự thành nil khi object bị giải phóng nên an toàn; unowned giả định object vẫn còn…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-jun-q06.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/junior/"},{"@type":"ListItem","position":5,"name":"weak và unowned khác nhau thế nào? Có phải clos…","item":"https://trongmobile.github.io/flutter-prep/s/ios-jun-q06.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"weak và unowned khác nhau thế nào? Có phải closure nào dùng self cũng phải viết [weak self] không?","acceptedAnswer":{"@type":"Answer","text":"Cả hai đều không làm tăng strong reference count. weak luôn là optional và tự thành nil khi object bị giải phóng nên an toàn; unowned giả định object vẫn còn sống, truy cập sau khi object đã bị huỷ sẽ crash, nên chỉ dùng khi chắc chắn object được tham chiếu sống ít nhất lâu bằng bên giữ nó. Không phải closure nào cũng cần [weak self]: closure non-escaping như của map, hay closure chạy một lần rồi được giải phóng như UIView.animate, DispatchQueue.main.async chỉ giữ self tạm thời, không tạo chu trình. Cần weak khi self trực tiếp hoặc gián tiếp đang giữ closure đó, hoặc khi không muốn kéo dài vòng đời màn hình chỉ để chờ một request mạng chậm."}}]}</script>
 </head>
 <body>
 <header class="topbar">

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Middle: Array, Dictionary của Swift là value type nhưng gán qua lại rất rẻ nhờ copy-on-…</title>
+<title>Array, Dictionary của Swift là value type nhưng gán qua lại rất rẻ nhờ cop… | Phỏng vấn iOS</title>
 <meta name="description" content="Copy-on-write nghĩa là khi gán sang biến khác, hai bản chỉ chia sẻ chung một buffer; việc copy thật chỉ xảy ra khi một bản muốn ghi trong lúc buffer đang đượ…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-mid-q13.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Middle","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/middle/"},{"@type":"ListItem","position":5,"name":"Array, Dictionary của Swift là value type nhưng…","item":"https://trongmobile.github.io/flutter-prep/s/ios-mid-q13.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Array, Dictionary của Swift là value type nhưng gán qua lại rất rẻ nhờ copy-on-write. Nếu bạn tự viết một struct bọc storage là class (vd. một buffer lớn), làm sao để nó cũng có copy-on-write?","acceptedAnswer":{"@type":"Answer","text":"Copy-on-write nghĩa là khi gán sang biến khác, hai bản chỉ chia sẻ chung một buffer; việc copy thật chỉ xảy ra khi một bản muốn ghi trong lúc buffer đang được chia sẻ. Struct tự viết chứa class thì mặc định không có COW: copy struct chỉ copy tham chiếu, sửa qua bản này thì bản kia cũng đổi theo, phá vỡ value semantics. Cách làm: trước mọi thao tác ghi, gọi isKnownUniquelyReferenced(&storage); nếu storage đang được chia sẻ thì clone ra bản mới rồi mới ghi. Lưu ý COW không tự có cho mọi struct, chỉ có ở các collection chuẩn và những kiểu tự cài đặt như trên; struct thường nhiều field thì về nguyên tắc vẫn được copy toàn bộ khi gán."}}]}</script>
 </head>
 <body>
 <header class="topbar">

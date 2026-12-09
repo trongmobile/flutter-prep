@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn React Native Middle: Màn hình dùng Zustand bị re-render mỗi khi bất kỳ field nào trong stor…</title>
+<title>Màn hình dùng Zustand bị re-render mỗi khi bất kỳ field nào trong store đổ… | Phỏng vấn React Native</title>
 <meta name="description" content="Gọi useStore() không có selector nghĩa là subscribe toàn bộ state, nên mọi lần set đều làm component render lại. Hãy chọn đúng phần cần dùng: useStore((s) =&gt;…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/rn-mid-q03.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"React Native","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/"},{"@type":"ListItem","position":4,"name":"Middle","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/middle/"},{"@type":"ListItem","position":5,"name":"Màn hình dùng Zustand bị re-render mỗi khi bất…","item":"https://trongmobile.github.io/flutter-prep/s/rn-mid-q03.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Màn hình dùng Zustand bị re-render mỗi khi bất kỳ field nào trong store đổi, dù nó chỉ cần user.name. Vì sao và sửa thế nào?","acceptedAnswer":{"@type":"Answer","text":"Gọi useStore() không có selector nghĩa là subscribe toàn bộ state, nên mọi lần set đều làm component render lại. Hãy chọn đúng phần cần dùng: useStore((s) => s.user.name); Zustand so sánh kết quả selector bằng Object.is và chỉ re-render khi nó đổi. Bẫy tiếp theo là selector trả về object/array mới mỗi lần như (s) => ({ a: s.a, b: s.b }): kết quả luôn 'khác' nên vẫn re-render, ở Zustand v5 còn có thể gây lỗi vòng lặp render. Khi cần nhiều field, bọc selector bằng useShallow hoặc gọi nhiều hook riêng; action trong store có reference ổn định nên lấy riêng chúng không gây re-render."}}]}</script>
 </head>
 <body>
 <header class="topbar">

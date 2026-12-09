@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Flutter Junior: API trả về một mảng JSON. Parse thành List&lt;User&gt; thế nào cho đúng kiểu, và…</title>
+<title>API trả về một mảng JSON. Parse thành List&lt;User&gt; thế nào cho đúng kiểu, và… | Phỏng vấn Flutter</title>
 <meta name="description" content="jsonDecode trả về dynamic, thực chất là List&lt;dynamic&gt; chứa các Map&lt;String, dynamic&gt;; cần cast về List, map từng phần tử qua User.fromJson rồi gọi toList(). L…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/jun-q27.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Flutter","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/junior/"},{"@type":"ListItem","position":5,"name":"API trả về một mảng JSON. Parse thành List\u003cUser…","item":"https://trongmobile.github.io/flutter-prep/s/jun-q27.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"API trả về một mảng JSON. Parse thành List\u003cUser> thế nào cho đúng kiểu, và lỗi kiểu nào hay gặp?","acceptedAnswer":{"@type":"Answer","text":"jsonDecode trả về dynamic, thực chất là List\u003cdynamic> chứa các Map\u003cString, dynamic>; cần cast về List, map từng phần tử qua User.fromJson rồi gọi toList(). Lỗi hay gặp là gán thẳng List\u003cUser> users = jsonDecode(body) hay List\u003cString> tags = json['tags'], gây lỗi runtime type 'List\u003cdynamic>' is not a subtype of type ...; với list kiểu cơ bản dùng List\u003cString>.from(...) hoặc .cast\u003cString>(). Quên toList() thì nhận về Iterable lazy, mỗi lần duyệt lại sẽ parse lại từ đầu."}}]}</script>
 </head>
 <body>
 <header class="topbar">

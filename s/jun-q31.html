@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Flutter Junior: Khi nào dùng shared_preferences trong Flutter? Cách đọc, ghi thế nào, và nh…</title>
+<title>Khi nào dùng shared_preferences trong Flutter? Cách đọc, ghi thế nào, và n… | Phỏng vấn Flutter</title>
 <meta name="description" content="shared_preferences lưu các cặp key–value nhỏ và bền sau khi tắt app (UserDefaults trên iOS, SharedPreferences trên Android), hợp với cài đặt đơn giản như the…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/jun-q31.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Flutter","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/junior/"},{"@type":"ListItem","position":5,"name":"Khi nào dùng shared_preferences trong Flutter?…","item":"https://trongmobile.github.io/flutter-prep/s/jun-q31.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Khi nào dùng shared_preferences trong Flutter? Cách đọc, ghi thế nào, và những giới hạn cần nhớ (bất đồng bộ, kiểu dữ liệu, không dùng cho dữ liệu nhạy cảm hay dữ liệu lớn)?","acceptedAnswer":{"@type":"Answer","text":"shared_preferences lưu các cặp key–value nhỏ và bền sau khi tắt app (UserDefaults trên iOS, SharedPreferences trên Android), hợp với cài đặt đơn giản như theme, ngôn ngữ, cờ đã xem onboarding. Lấy instance bằng await SharedPreferences.getInstance() (bất đồng bộ, nên khởi tạo một lần ở main() hoặc qua DI rồi tái sử dụng), sau đó dùng getBool, getString, getInt, getDouble, getStringList (trả null nếu chưa có nên kèm ?? giáTrịMặcĐịnh) và các hàm setX (trả Future\u003cbool>, cần await nếu muốn chắc đã ghi xong). Chỉ hỗ trợ kiểu nguyên thuỷ và List\u003cString>; object phức tạp phải tự jsonEncode, và bạn chịu trách nhiệm migrate khi đổi cấu trúc. Giới hạn: không mã hoá nên không lưu token hay mật khẩu (dùng flutter_secure_storage), không dành cho dữ liệu lớn hay cần truy vấn (dùng SQLite, Drift hoặc Isar), và ghi từ nhiều isolate cần cẩn thận vì mỗi isolate có bản cache riêng (dùng reload(), hoặc API SharedPreferencesAsync mới hơn của package). Khi test, dùng SharedPreferences.setMockInitialValues({...}) để đặt dữ liệu giả."}}]}</script>
 </head>
 <body>
 <header class="topbar">

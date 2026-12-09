@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Fresher: Điều hướng cơ bản trong SwiftUI: NavigationStack với NavigationLink, .sheet và…</title>
+<title>Điều hướng cơ bản trong SwiftUI: NavigationStack với NavigationLink, .shee… | Phỏng vấn iOS</title>
 <meta name="description" content="NavigationStack (iOS 16+) là container điều hướng kiểu push: bọc màn gốc trong NavigationStack, dùng NavigationLink(&quot;Chi tiết&quot;, value: product) kèm .navigati…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-fre-q45.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/fresher/"},{"@type":"ListItem","position":5,"name":"Điều hướng cơ bản trong SwiftUI: NavigationStac…","item":"https://trongmobile.github.io/flutter-prep/s/ios-fre-q45.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Điều hướng cơ bản trong SwiftUI: NavigationStack với NavigationLink, .sheet và .fullScreenCover khác nhau thế nào, và đóng màn hình bằng code ra sao?","acceptedAnswer":{"@type":"Answer","text":"NavigationStack (iOS 16+) là container điều hướng kiểu push: bọc màn gốc trong NavigationStack, dùng NavigationLink(\"Chi tiết\", value: product) kèm .navigationDestination(for: Product.self) { ... }; màn mới trượt vào từ phải, có nút Back và vuốt cạnh trái để quay lại. Khác UIKit ở chỗ không có pushViewController: back stack là dữ liệu, gắn path vào thì điều khiển được bằng code. .sheet và .fullScreenCover là trình bày modal, bật bằng isPresented: $show hoặc item: $selected: .sheet hiện dạng thẻ và vuốt xuống để đóng được, còn .fullScreenCover phủ toàn màn hình, không vuốt đóng được nên phải có nút đóng, nếu không người dùng bị kẹt. Chọn push cho màn nằm trong luồng phân cấp (danh sách → chi tiết), modal cho tác vụ độc lập (tạo mới, đăng nhập, chọn bộ lọc). View con tự đóng bằng @Environment(\\.dismiss) private var dismiss rồi gọi dismiss(), dùng được cho cả view được push lẫn sheet, không cần truyền binding xuống. Bẫy: đặt thêm một NavigationStack trong màn đã được push là lỗi hay gặp, vì mỗi stack tự quản lý thanh điều hướng và back stack riêng."}}]}</script>
 </head>
 <body>
 <header class="topbar">

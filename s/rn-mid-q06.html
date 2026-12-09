@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn React Native Middle: Màn EditProfile nhận prop userId và khởi tạo form bằng useState(user.n…</title>
+<title>Màn EditProfile nhận prop userId và khởi tạo form bằng useState(user.name)… | Phỏng vấn React Native</title>
 <meta name="description" content="React giữ state theo vị trí và type của component trong cây: EditProfile vẫn nằm đúng chỗ cũ với cùng type nên được giữ nguyên instance, chỉ nhận props mới,…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/rn-mid-q06.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"React Native","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/"},{"@type":"ListItem","position":4,"name":"Middle","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/middle/"},{"@type":"ListItem","position":5,"name":"Màn EditProfile nhận prop userId và khởi tạo fo…","item":"https://trongmobile.github.io/flutter-prep/s/rn-mid-q06.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Màn EditProfile nhận prop userId và khởi tạo form bằng useState(user.name). Khi chuyển sang xem user khác ngay trên màn đó, form vẫn hiện dữ liệu của user cũ. Vì sao, và sửa thế nào cho gọn?","acceptedAnswer":{"@type":"Answer","text":"React giữ state theo vị trí và type của component trong cây: EditProfile vẫn nằm đúng chỗ cũ với cùng type nên được giữ nguyên instance, chỉ nhận props mới, còn giá trị truyền vào useState chỉ dùng ở lần mount đầu. Cách hay gặp nhưng không tốt là dùng useEffect theo dõi userId rồi setName: component render một lần với dữ liệu cũ, rồi mới render lại, và dễ quên reset field nào đó. Cách gọn là cho component một key gắn với danh tính dữ liệu, như \u003cEditProfile key={userId} userId={userId} />: key đổi thì React coi đây là component khác, unmount cái cũ và mount cái mới với state ban đầu. Đánh đổi là toàn bộ cây con mount lại (effect chạy lại, mất vị trí cuộn), nên chỉ đặt key ở mức component thực sự cần reset."}}]}</script>
 </head>
 <body>
 <header class="topbar">

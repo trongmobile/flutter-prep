@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Junior: QA viết UI test đăng nhập bằng XCUITest với app.buttons[&quot;Đăng nhập&quot;].tap(): chạ…</title>
+<title>QA viết UI test đăng nhập bằng XCUITest với app.buttons[&quot;Đăng nhập&quot;].tap()… | Phỏng vấn iOS</title>
 <meta name="description" content="XCUITest chạy app thành một process riêng và tìm phần tử qua accessibility. Truy vấn theo chữ hiển thị (đã localize) rất dễ vỡ khi đổi ngôn ngữ hay sửa copy;…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-jun-q48.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/junior/"},{"@type":"ListItem","position":5,"name":"QA viết UI test đăng nhập bằng XCUITest với app…","item":"https://trongmobile.github.io/flutter-prep/s/ios-jun-q48.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"QA viết UI test đăng nhập bằng XCUITest với app.buttons[\"Đăng nhập\"].tap(): chạy trên máy dev thì pass, trên CI thì fail ngẫu nhiên, và đổi app sang tiếng Anh thì vỡ hết. Bạn viết UI test ổn định thế nào, và khi nào nên chọn UI test thay vì unit test?","acceptedAnswer":{"@type":"Answer","text":"XCUITest chạy app thành một process riêng và tìm phần tử qua accessibility. Truy vấn theo chữ hiển thị (đã localize) rất dễ vỡ khi đổi ngôn ngữ hay sửa copy; hãy đặt accessibilityIdentifier (UIKit: button.accessibilityIdentifier = \"login_button\", SwiftUI: .accessibilityIdentifier(\"login_button\")) rồi query app.buttons[\"login_button\"]; identifier không được đọc ra cho người dùng, khác với accessibilityLabel. Nguyên nhân chập chờn chủ yếu là không chờ UI: bước tiếp theo chạy khi màn hình chưa kịp xuất hiện, nhất là trên CI chậm. Dùng element.waitForExistence(timeout:) hay expectation thay vì sleep. Các thực hành khác: continueAfterFailure = false để dừng ngay khi có lỗi đầu tiên; dùng launch arguments hay environment để app chạy với API giả và xoá phiên cũ, tránh phụ thuộc server thật; mỗi test độc lập, không dựa vào thứ tự chạy; tách locator ra Page Object. Chọn loại test: logic, ViewModel, parse JSON, tính toán thì unit test (nhanh, ổn định, viết nhiều); UI test chỉ dành cho vài luồng quan trọng chạy từ đầu đến cuối như đăng nhập, thanh toán, vì chậm, tốn CI và dễ flaky hơn."}}]}</script>
 </head>
 <body>
 <header class="topbar">

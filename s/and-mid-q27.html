@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Middle: Ô tìm kiếm gọi API mỗi lần gõ, kết quả của từ khoá cũ đôi khi về sau và đè…</title>
+<title>Ô tìm kiếm gọi API mỗi lần gõ, kết quả của từ khoá cũ đôi khi về sau và đè… | Phỏng vấn Android</title>
 <meta name="description" content="Giữ query trong một MutableStateFlow rồi biến đổi: debounce(300) chờ user ngừng gõ rồi mới phát, map { it.trim() }, distinctUntilChanged() bỏ lần phát trùng,…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-mid-q27.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Middle","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/middle/"},{"@type":"ListItem","position":5,"name":"Ô tìm kiếm gọi API mỗi lần gõ, kết quả của từ k…","item":"https://trongmobile.github.io/flutter-prep/s/and-mid-q27.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Ô tìm kiếm gọi API mỗi lần gõ, kết quả của từ khoá cũ đôi khi về sau và đè lên kết quả mới, đồng thời app gửi quá nhiều request. Bạn dựng pipeline Flow thế nào với debounce, distinctUntilChanged, flatMapLatest, và nó khác flatMapConcat/flatMapMerge ra sao?","acceptedAnswer":{"@type":"Answer","text":"Giữ query trong một MutableStateFlow rồi biến đổi: debounce(300) chờ user ngừng gõ rồi mới phát, map { it.trim() }, distinctUntilChanged() bỏ lần phát trùng, sau đó flatMapLatest { q -> repo.search(q) }. Mỗi query mới sẽ huỷ flow bên trong của query trước, nên kết quả cũ không bao giờ đè lên kết quả mới. Hai biến thể còn lại không có tính chất này: flatMapMerge chạy các flow song song và phát theo thứ tự hoàn thành, flatMapConcat chạy lần lượt nên phải chờ hết từ khoá cũ mới tới từ khoá mới. Query rỗng nên xử lý riêng (trả trạng thái nhàn rỗi hoặc gợi ý) thay vì gọi API. Bắt lỗi bên trong flatMapLatest (catch ngay trên flow con) để một lần lỗi không làm hỏng cả pipeline, vì lỗi thoát ra ngoài sẽ kết thúc flow và ô tìm kiếm ngừng hoạt động. Kết thúc bằng stateIn(viewModelScope, WhileSubscribed(5_000), initial) để UI collect. Khi test debounce, dùng thời gian ảo của runTest (advanceTimeBy) chứ không delay thật."}}]}</script>
 </head>
 <body>
 <header class="topbar">

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Junior: Log của app có nhiều dòng NSURLErrorDomain Code=-999 &quot;cancelled&quot; mỗi khi người…</title>
+<title>Log của app có nhiều dòng NSURLErrorDomain Code=-999 &quot;cancelled&quot; mỗi khi n… | Phỏng vấn iOS</title>
 <meta name="description" content="Code -999 là URLError.cancelled: request bị huỷ chủ động, thường vì bạn gọi task.cancel() khi rời màn hình, hoặc huỷ request cũ để thay bằng request mới khi…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-jun-q31.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/junior/"},{"@type":"ListItem","position":5,"name":"Log của app có nhiều dòng NSURLErrorDomain Code…","item":"https://trongmobile.github.io/flutter-prep/s/ios-jun-q31.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Log của app có nhiều dòng NSURLErrorDomain Code=-999 \"cancelled\" mỗi khi người dùng rời màn hình hoặc gõ tìm kiếm nhanh, và có chỗ còn hiện cả alert lỗi. Đây là lỗi gì, và bạn map các URLError thường gặp ra thông báo cho người dùng thế nào?","acceptedAnswer":{"@type":"Answer","text":"Code -999 là URLError.cancelled: request bị huỷ chủ động, thường vì bạn gọi task.cancel() khi rời màn hình, hoặc huỷ request cũ để thay bằng request mới khi người dùng gõ tiếp. Đây không phải lỗi mạng, nên không hiện alert và không retry, chỉ cần bắt riêng rồi bỏ qua. Với các lỗi còn lại, ép error as? URLError rồi switch theo code: .notConnectedToInternet báo mất kết nối kèm nút thử lại, .timedOut báo mạng chậm và cho thử lại, .cannotFindHost hay .cannotConnectToHost thường do sai URL hoặc server đang gặp sự cố, còn lại hiện một lỗi chung. Đừng đưa thẳng error.localizedDescription lên UI vì câu chữ do hệ thống quyết định, không gợi ý được người dùng nên làm gì. Nên gom việc map này vào API client dùng chung để mọi màn hình xử lý giống nhau."}}]}</script>
 </head>
 <body>
 <header class="topbar">

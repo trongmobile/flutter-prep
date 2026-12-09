@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Flutter Senior: Làm sao phát hiện sớm việc backend đổi API làm vỡ app mobile, khi các phiên…</title>
+<title>Làm sao phát hiện sớm việc backend đổi API làm vỡ app mobile, khi các phiê… | Phỏng vấn Flutter</title>
 <meta name="description" content="Unit/widget test dùng JSON mock do chính team viết chỉ kiểm tra app khớp với giả định của mình, nên không bắt được việc backend đổi tên field hay kiểu dữ liệ…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/sen-q14.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Flutter","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/"},{"@type":"ListItem","position":4,"name":"Senior","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/senior/"},{"@type":"ListItem","position":5,"name":"Làm sao phát hiện sớm việc backend đổi API làm…","item":"https://trongmobile.github.io/flutter-prep/s/sen-q14.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Làm sao phát hiện sớm việc backend đổi API làm vỡ app mobile, khi các phiên bản app cũ vẫn chạy trên máy user hàng tháng trời?","acceptedAnswer":{"@type":"Answer","text":"Unit/widget test dùng JSON mock do chính team viết chỉ kiểm tra app khớp với giả định của mình, nên không bắt được việc backend đổi tên field hay kiểu dữ liệu. Tôi dùng contract test theo hướng consumer-driven (ví dụ Pact): app ghi lại những request/response mình thật sự dựa vào thành contract, và pipeline của backend phải verify contract của mọi version app còn hỗ trợ trước khi deploy. Nếu chưa làm được, tối thiểu là sinh model/fixture từ OpenAPI schema dùng chung và chạy smoke test với môi trường staging thật trên CI. Song song là kỷ luật thiết kế API: chỉ thay đổi theo hướng additive, version hoá endpoint khi breaking, client parse theo kiểu tolerant reader (bỏ qua field lạ, có default cho field thiếu), và có cơ chế force update dựa trên minimum supported version."}}]}</script>
 </head>
 <body>
 <header class="topbar">

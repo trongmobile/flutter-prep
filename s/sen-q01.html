@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Flutter Senior: Khi nào bạn viết một RenderBox tùy biến thay vì dùng CustomPaint hay Custom…</title>
+<title>Khi nào bạn viết một RenderBox tùy biến thay vì dùng CustomPaint hay Custo… | Phỏng vấn Flutter</title>
 <meta name="description" content="Tôi chỉ xuống tầng RenderBox khi widget có sẵn không diễn đạt được layout cần thiết: size của cha phụ thuộc vào con theo cách đặc biệt (ví dụ bong bóng chat…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/sen-q01.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Flutter","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/"},{"@type":"ListItem","position":4,"name":"Senior","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/senior/"},{"@type":"ListItem","position":5,"name":"Khi nào bạn viết một RenderBox tùy biến thay vì…","item":"https://trongmobile.github.io/flutter-prep/s/sen-q01.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Khi nào bạn viết một RenderBox tùy biến thay vì dùng CustomPaint hay CustomMultiChildLayout? Mô tả các bước chính khi implement.","acceptedAnswer":{"@type":"Answer","text":"Tôi chỉ xuống tầng RenderBox khi widget có sẵn không diễn đạt được layout cần thiết: size của cha phụ thuộc vào con theo cách đặc biệt (ví dụ bong bóng chat co theo dòng cuối của text để nhét giờ gửi), hit-test tùy biến, hoặc muốn xử lý thay đổi ngay ở tầng render để tránh rebuild. CustomPaint chỉ vẽ, còn CustomMultiChildLayout không cho size của chính nó phụ thuộc vào size của con, nên khi cần cả hai thì mới đáng viết RenderBox. Các bước: tạo LeafRenderObjectWidget/SingleChildRenderObjectWidget với createRenderObject và updateRenderObject; trong RenderBox override performLayout (layout con với constraints phù hợp, truyền parentUsesSize: true nếu đọc size con, set size qua constraints.constrain), paint, hitTestChildren/hitTestSelf, cùng computeDryLayout và các hàm intrinsic nếu widget có thể nằm trong IntrinsicHeight hoặc bị cha gọi getDryLayout. Chỗ hay bug nhất là setter: phải so sánh giá trị cũ rồi gọi đúng markNeedsLayout hoặc markNeedsPaint, và updateRenderObject phải truyền đủ mọi property."}}]}</script>
 </head>
 <body>
 <header class="topbar">

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Flutter Middle: Một bộ đếm hay một cờ bật/tắt đơn giản có cần dùng Provider hay Bloc không?…</title>
+<title>Một bộ đếm hay một cờ bật/tắt đơn giản có cần dùng Provider hay Bloc không… | Phỏng vấn Flutter</title>
 <meta name="description" content="Không cần: Flutter có sẵn Listenable. ValueNotifier&lt;T&gt; giữ một giá trị và gọi các listener mỗi khi value được gán một giá trị khác (so bằng ==); ValueListena…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/mid-q35.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Flutter","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/"},{"@type":"ListItem","position":4,"name":"Middle","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/middle/"},{"@type":"ListItem","position":5,"name":"Một bộ đếm hay một cờ bật/tắt đơn giản có cần d…","item":"https://trongmobile.github.io/flutter-prep/s/mid-q35.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Một bộ đếm hay một cờ bật/tắt đơn giản có cần dùng Provider hay Bloc không? ValueNotifier, ValueListenableBuilder và ListenableBuilder hoạt động thế nào, và những bẫy nào hay gặp (đổi nội dung list bên trong, quên dispose)?","acceptedAnswer":{"@type":"Answer","text":"Không cần: Flutter có sẵn Listenable. ValueNotifier\u003cT> giữ một giá trị và gọi các listener mỗi khi value được gán một giá trị khác (so bằng ==); ValueListenableBuilder lắng nghe nó và chỉ rebuild phần builder, nên hợp với state cục bộ nhỏ (tiến độ upload, ẩn hiện mật khẩu) mà không phải setState làm rebuild cả màn hình. ChangeNotifier dùng cho nhiều trường và tự gọi notifyListeners(); ListenableBuilder (Flutter 3.10 trở lên) rebuild theo bất kỳ Listenable nào, kể cả Listenable.merge([a, b]) để lắng nghe nhiều nguồn và AnimationController. Các bẫy: gán cùng giá trị thì không thông báo; với ValueNotifier\u003cList\u003cint>>, value.add(1) sửa tại chỗ không thông báo vì tham chiếu không đổi, phải gán list mới (value = [...value, 1]); notifier tạo trong build sẽ bị tạo lại mỗi lần rebuild, nên tạo trong initState (hoặc là field của State) và dispose() khi xong; truyền child cho builder với những phần không đổi để khỏi rebuild. Khi state cần dùng chung nhiều màn, cần test logic hay có phụ thuộc phức tạp thì dùng giải pháp state management (Riverpod, Bloc); ValueNotifier là lựa chọn nhẹ cho phạm vi nhỏ."}}]}</script>
 </head>
 <body>
 <header class="topbar">

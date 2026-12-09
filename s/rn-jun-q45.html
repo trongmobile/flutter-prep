@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn React Native Junior: Người dùng vào vùng sóng yếu, màn hình quay spinner mãi vì fetch không…</title>
+<title>Người dùng vào vùng sóng yếu, màn hình quay spinner mãi vì fetch không bao… | Phỏng vấn React Native</title>
 <meta name="description" content="fetch không có tuỳ chọn timeout; nếu mạng treo, Promise có thể chờ rất lâu. Cách chuẩn là AbortController: tạo controller, truyền signal cho fetch, đặt setTi…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/rn-jun-q45.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"React Native","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/junior/"},{"@type":"ListItem","position":5,"name":"Người dùng vào vùng sóng yếu, màn hình quay spi…","item":"https://trongmobile.github.io/flutter-prep/s/rn-jun-q45.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Người dùng vào vùng sóng yếu, màn hình quay spinner mãi vì fetch không bao giờ trả về; thoát màn hình giữa chừng thì request vẫn chạy và setState vẫn bị gọi. Bạn thêm timeout và huỷ request thế nào với fetch và Axios, và phân biệt lỗi do huỷ, do timeout với lỗi mạng ra sao?","acceptedAnswer":{"@type":"Answer","text":"fetch không có tuỳ chọn timeout; nếu mạng treo, Promise có thể chờ rất lâu. Cách chuẩn là AbortController: tạo controller, truyền signal cho fetch, đặt setTimeout(() => controller.abort(), ms) (nhớ clearTimeout khi xong) và gọi controller.abort() trong cleanup của useEffect để huỷ khi rời màn hình. Axios có sẵn timeout (mili giây) và nhận signal tương tự; CancelToken là cách cũ đã bị loại bỏ dần. Phân biệt lỗi: fetch bị huỷ ném lỗi có name === 'AbortError' (do timeout hay do rời màn hình trông giống nhau, nên dùng một cờ timedOut để tách), Axios dùng axios.isCancel(error) cho huỷ chủ động và error.code === 'ECONNABORTED' cho timeout, còn mất mạng với fetch là TypeError: Network request failed. Xử lý khác nhau: huỷ chủ động thì im lặng, không hiện lỗi và không setState; timeout hiện \"Mạng chậm\" kèm nút thử lại; mất mạng hiện thông báo offline. Lưu ý timeout không có nghĩa server chưa xử lý: đừng tự retry mù quáng với thao tác ghi như tạo đơn, cần idempotency key."}}]}</script>
 </head>
 <body>
 <header class="topbar">

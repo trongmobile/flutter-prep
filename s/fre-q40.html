@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Flutter Fresher: map, where, fold và any/every trên List dùng để làm gì? Vì sao kết quả của…</title>
+<title>map, where, fold và any/every trên List dùng để làm gì? Vì sao kết quả của… | Phỏng vấn Flutter</title>
 <meta name="description" content="map biến mỗi phần tử thành một giá trị khác (ví dụ danh sách model thành danh sách widget), where giữ lại các phần tử thoả điều kiện, fold gộp cả danh sách t…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/fre-q40.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Flutter","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/fresher/"},{"@type":"ListItem","position":5,"name":"map, where, fold và any/every trên List dùng để…","item":"https://trongmobile.github.io/flutter-prep/s/fre-q40.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"map, where, fold và any/every trên List dùng để làm gì? Vì sao kết quả của list.map(...) thường cần thêm .toList()?","acceptedAnswer":{"@type":"Answer","text":"map biến mỗi phần tử thành một giá trị khác (ví dụ danh sách model thành danh sách widget), where giữ lại các phần tử thoả điều kiện, fold gộp cả danh sách thành một giá trị với giá trị khởi đầu (tổng tiền giỏ hàng), any kiểm tra có ít nhất một phần tử thoả, every kiểm tra tất cả đều thoả. map và where trả về Iterable lười (lazy): phép biến đổi chỉ chạy khi bạn duyệt, và chạy lại ở mỗi lần duyệt; muốn có List thật (để dùng index, length nhanh, hoặc truyền vào children:) thì gọi .toList(). Cẩn thận list.where(...).first ném lỗi nếu không có phần tử nào, nên dùng firstWhere(..., orElse: ...) hoặc firstOrNull."}}]}</script>
 </head>
 <body>
 <header class="topbar">

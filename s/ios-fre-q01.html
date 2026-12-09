@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Fresher: Optional trong Swift là gì? Có những cách nào để lấy giá trị ra khỏi một Optio…</title>
+<title>Optional trong Swift là gì? Có những cách nào để lấy giá trị ra khỏi một O… | Phỏng vấn iOS</title>
 <meta name="description" content="Optional (T?) nghĩa là biến có thể chứa giá trị kiểu T hoặc nil; bản chất nó là enum với hai case .some và .none. Biến non-optional không bao giờ nhận nil, n…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-fre-q01.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/fresher/"},{"@type":"ListItem","position":5,"name":"Optional trong Swift là gì? Có những cách nào đ…","item":"https://trongmobile.github.io/flutter-prep/s/ios-fre-q01.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Optional trong Swift là gì? Có những cách nào để lấy giá trị ra khỏi một Optional, và vì sao nên hạn chế force unwrap !?","acceptedAnswer":{"@type":"Answer","text":"Optional (T?) nghĩa là biến có thể chứa giá trị kiểu T hoặc nil; bản chất nó là enum với hai case .some và .none. Biến non-optional không bao giờ nhận nil, nên compiler buộc bạn xử lý trường hợp thiếu dữ liệu ngay khi viết code. Cách lấy giá trị an toàn: if let/guard let, toán tử ?? để có giá trị mặc định, optional chaining user?.address?.city (gặp nil thì cả biểu thức thành nil). Force unwrap ! crash ngay lập tức nếu giá trị là nil, nên chỉ dùng khi chắc chắn tuyệt đối."}}]}</script>
 </head>
 <body>
 <header class="topbar">

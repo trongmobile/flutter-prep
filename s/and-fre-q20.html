@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Fresher: RecyclerView gồm những thành phần nào? Vì sao nó hiệu quả hơn việc tạo sẵn…</title>
+<title>RecyclerView gồm những thành phần nào? Vì sao nó hiệu quả hơn việc tạo sẵn… | Phỏng vấn Android</title>
 <meta name="description" content="RecyclerView cần LayoutManager (xếp item dạng list dọc/ngang hay lưới), Adapter (biết có bao nhiêu item và bind dữ liệu vào view) và ViewHolder (giữ sẵn tham…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-fre-q20.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/fresher/"},{"@type":"ListItem","position":5,"name":"RecyclerView gồm những thành phần nào? Vì sao n…","item":"https://trongmobile.github.io/flutter-prep/s/and-fre-q20.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"RecyclerView gồm những thành phần nào? Vì sao nó hiệu quả hơn việc tạo sẵn view cho từng item trong một ScrollView?","acceptedAnswer":{"@type":"Answer","text":"RecyclerView cần LayoutManager (xếp item dạng list dọc/ngang hay lưới), Adapter (biết có bao nhiêu item và bind dữ liệu vào view) và ViewHolder (giữ sẵn tham chiếu tới các view con của một item). Thay vì tạo view cho mọi item, nó chỉ tạo đủ view để lấp màn hình cộng vài view dự phòng; khi cuộn, view ra khỏi màn hình được tái sử dụng cho item mới và chỉ cần gọi lại onBindViewHolder để đổ dữ liệu. Nhờ vậy list hàng nghìn phần tử vẫn mượt và tốn ít bộ nhớ. Bẫy hay gặp: vì view bị tái sử dụng, trong onBindViewHolder phải set lại mọi trạng thái ở cả nhánh if lẫn else, nếu không item mới sẽ mang trạng thái của item cũ."}}]}</script>
 </head>
 <body>
 <header class="topbar">

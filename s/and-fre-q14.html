@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Fresher: Kể các callback chính trong vòng đời Activity. Từ màn A mở màn B (B che kí…</title>
+<title>Kể các callback chính trong vòng đời Activity. Từ màn A mở màn B (B che kí… | Phỏng vấn Android</title>
 <meta name="description" content="Các callback chính: onCreate (khởi tạo, gọi setContentView), onStart (bắt đầu hiển thị), onResume (ở foreground, nhận tương tác), onPause (mất focus), onStop…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-fre-q14.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/fresher/"},{"@type":"ListItem","position":5,"name":"Kể các callback chính trong vòng đời Activity.…","item":"https://trongmobile.github.io/flutter-prep/s/and-fre-q14.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Kể các callback chính trong vòng đời Activity. Từ màn A mở màn B (B che kín A) rồi bấm Back thì thứ tự gọi thế nào?","acceptedAnswer":{"@type":"Answer","text":"Các callback chính: onCreate (khởi tạo, gọi setContentView), onStart (bắt đầu hiển thị), onResume (ở foreground, nhận tương tác), onPause (mất focus), onStop (không còn hiển thị), onDestroy (bị huỷ); ngoài ra onRestart chạy trước onStart khi quay lại từ trạng thái stopped. Mở B: A.onPause → B.onCreate → B.onStart → B.onResume → A.onStop. A chỉ stop sau khi B đã hiện lên, vì vậy onPause phải thật nhanh, không làm việc nặng. Bấm Back: B.onPause → A.onRestart → A.onStart → A.onResume → B.onStop → B.onDestroy. Nếu B trong suốt hoặc dạng dialog, không che kín A, thì A chỉ dừng ở onPause."}}]}</script>
 </head>
 <body>
 <header class="topbar">

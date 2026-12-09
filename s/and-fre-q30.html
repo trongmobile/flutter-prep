@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Fresher: static và final trong Java nghĩa là gì? Vì sao giữ Activity hoặc View tron…</title>
+<title>static và final trong Java nghĩa là gì? Vì sao giữ Activity hoặc View tron… | Phỏng vấn Android</title>
 <meta name="description" content="static gắn member vào class chứ không vào từng instance: chỉ có một bản dùng chung, truy cập không cần tạo object, và sống suốt thời gian class còn được nạp,…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-fre-q30.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/fresher/"},{"@type":"ListItem","position":5,"name":"static và final trong Java nghĩa là gì? Vì sao…","item":"https://trongmobile.github.io/flutter-prep/s/and-fre-q30.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"static và final trong Java nghĩa là gì? Vì sao giữ Activity hoặc View trong một field static lại gây memory leak?","acceptedAnswer":{"@type":"Answer","text":"static gắn member vào class chứ không vào từng instance: chỉ có một bản dùng chung, truy cập không cần tạo object, và sống suốt thời gian class còn được nạp, thường là cả vòng đời process. final nghĩa là không đổi sau khi gán: biến final chỉ gán một lần (tham chiếu không đổi nhưng object bên trong vẫn có thể bị sửa), method final không được override, class final không được kế thừa (như String); static final tạo thành hằng số. Vì field static sống lâu hơn mọi Activity, nếu lưu Activity, Context hay một View (view luôn giữ tham chiếu tới Activity chứa nó) vào đó thì Garbage Collector không thu hồi được Activity đã bị huỷ, chẳng hạn sau khi xoay màn hình, kéo theo cả cây view và bitmap của nó: memory leak. Cần context sống lâu thì dùng applicationContext; nếu bắt buộc giữ thì dùng WeakReference hoặc gỡ tham chiếu ở onDestroy. companion object và object của Kotlin có rủi ro tương tự."}}]}</script>
 </head>
 <body>
 <header class="topbar">

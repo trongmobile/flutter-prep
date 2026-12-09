@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn React Native Fresher: Các prop cơ bản của FlatList là gì? Làm sao hiện thông báo khi danh s…</title>
+<title>Các prop cơ bản của FlatList là gì? Làm sao hiện thông báo khi danh sách r… | Phỏng vấn React Native</title>
 <meta name="description" content="Ba prop thường dùng nhất là data (mảng dữ liệu), renderItem (hàm nhận { item, index } và trả về element) và keyExtractor (trả về key chuỗi duy nhất cho mỗi i…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/rn-fre-q32.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"React Native","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/fresher/"},{"@type":"ListItem","position":5,"name":"Các prop cơ bản của FlatList là gì? Làm sao hiệ…","item":"https://trongmobile.github.io/flutter-prep/s/rn-fre-q32.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Các prop cơ bản của FlatList là gì? Làm sao hiện thông báo khi danh sách rỗng và thêm kéo để làm mới?","acceptedAnswer":{"@type":"Answer","text":"Ba prop thường dùng nhất là data (mảng dữ liệu), renderItem (hàm nhận { item, index } và trả về element) và keyExtractor (trả về key chuỗi duy nhất cho mỗi item; nếu không truyền, FlatList thử đọc item.key, rồi item.id, nếu không có thì dùng index). Những prop hay dùng thêm: ListEmptyComponent hiện khi data rỗng, ListHeaderComponent/ListFooterComponent cho tiêu đề hoặc spinner tải thêm, ItemSeparatorComponent cho đường kẻ giữa các hàng, refreshing kèm onRefresh cho kéo để làm mới, onEndReached để tải trang tiếp theo. FlatList chỉ render các item gần vùng đang nhìn thấy nên hợp với danh sách dài. Nó là PureComponent nên chỉ cập nhật khi các prop như data đổi tham chiếu: sửa trực tiếp mảng cũ (push) sẽ không làm danh sách vẽ lại, hãy tạo mảng mới; nếu item phụ thuộc state khác ngoài data thì truyền thêm extraData. Đừng lồng FlatList trong ScrollView cùng chiều cuộn vì mất tối ưu và sẽ có cảnh báo VirtualizedLists should never be nested."}}]}</script>
 </head>
 <body>
 <header class="topbar">

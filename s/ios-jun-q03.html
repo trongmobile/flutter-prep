@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Junior: Dự án có hàng chục loại cell, chỗ nào cũng viết dequeueReusableCell(withIdentif…</title>
+<title>Dự án có hàng chục loại cell, chỗ nào cũng viết dequeueReusableCell(withId… | Phỏng vấn iOS</title>
 <meta name="description" content="Khai báo protocol Reusable có static var reuseIdentifier, rồi dùng protocol extension cung cấp sẵn giá trị mặc định là tên class; cell chỉ cần conform là có…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-jun-q03.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/junior/"},{"@type":"ListItem","position":5,"name":"Dự án có hàng chục loại cell, chỗ nào cũng viết…","item":"https://trongmobile.github.io/flutter-prep/s/ios-jun-q03.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Dự án có hàng chục loại cell, chỗ nào cũng viết dequeueReusableCell(withIdentifier: \"ProductCell\", for: indexPath) as! ProductCell và thỉnh thoảng crash vì gõ sai identifier. Bạn dùng protocol extension và generics để gọn lại thế nào?","acceptedAnswer":{"@type":"Answer","text":"Khai báo protocol Reusable có static var reuseIdentifier, rồi dùng protocol extension cung cấp sẵn giá trị mặc định là tên class; cell chỉ cần conform là có identifier, không phải gõ chuỗi tay ở cả chỗ register lẫn chỗ dequeue. Tiếp theo viết một hàm generic trong extension của UITableView với ràng buộc T: UITableViewCell & Reusable: kiểu T được suy ra từ chỗ gọi, nên phép ép kiểu chỉ nằm ở một nơi và báo lỗi rõ ràng nếu identifier bị register với class khác. Đây là ví dụ điển hình của protocol extension (default implementation) kết hợp generic constraint để bỏ code lặp mà vẫn giữ type-safe."}}]}</script>
 </head>
 <body>
 <header class="topbar">

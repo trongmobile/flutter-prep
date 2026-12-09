@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Senior: Code cũ dùng DispatchSemaphore trên main thread để chờ kết quả từ một queue .ut…</title>
+<title>Code cũ dùng DispatchSemaphore trên main thread để chờ kết quả từ một queu… | Phỏng vấn iOS</title>
 <meta name="description" content="Priority inversion xảy ra khi thread ưu tiên cao (main, QoS user-interactive) phải chờ một việc đang chạy ở QoS thấp; việc đó lại bị các tác vụ ưu tiên hơn c…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-sen-q06.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Senior","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/senior/"},{"@type":"ListItem","position":5,"name":"Code cũ dùng DispatchSemaphore trên main thread…","item":"https://trongmobile.github.io/flutter-prep/s/ios-sen-q06.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Code cũ dùng DispatchSemaphore trên main thread để chờ kết quả từ một queue .utility, và Xcode báo cảnh báo priority inversion. Vấn đề là gì và sửa thế nào?","acceptedAnswer":{"@type":"Answer","text":"Priority inversion xảy ra khi thread ưu tiên cao (main, QoS user-interactive) phải chờ một việc đang chạy ở QoS thấp; việc đó lại bị các tác vụ ưu tiên hơn chen ngang, nên main bị treo lâu hơn cần thiết. Với lock có owner như os_unfair_lock hay khi gọi DispatchQueue.sync, hệ thống biết ai đang giữ để tạm nâng priority cho bên đó; còn DispatchSemaphore và DispatchGroup.wait() không biết ai sẽ signal nên không làm được. Cách sửa tốt nhất là không block main: chuyển sang callback hoặc async/await, vì khi await một Task thì priority của task được escalate theo bên đang chờ. Nếu bắt buộc phải đồng bộ, dùng lock có owner và giữ critical section thật ngắn."}}]}</script>
 </head>
 <body>
 <header class="topbar">

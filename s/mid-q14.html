@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Flutter Middle: Màn hình dùng BlocBuilder rebuild quá nhiều dù chỉ hiển thị một field của s…</title>
+<title>Màn hình dùng BlocBuilder rebuild quá nhiều dù chỉ hiển thị một field của… | Phỏng vấn Flutter</title>
 <meta name="description" content="Trước hết đảm bảo state so sánh theo giá trị (Equatable hoặc freezed): Bloc bỏ qua emit khi state mới == state hiện tại, nên nếu state không override == thì…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/mid-q14.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Flutter","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/"},{"@type":"ListItem","position":4,"name":"Middle","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/middle/"},{"@type":"ListItem","position":5,"name":"Màn hình dùng BlocBuilder rebuild quá nhiều dù…","item":"https://trongmobile.github.io/flutter-prep/s/mid-q14.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Màn hình dùng BlocBuilder rebuild quá nhiều dù chỉ hiển thị một field của state. Bạn tối ưu thế nào?","acceptedAnswer":{"@type":"Answer","text":"Trước hết đảm bảo state so sánh theo giá trị (Equatable hoặc freezed): Bloc bỏ qua emit khi state mới == state hiện tại, nên nếu state không override == thì mỗi lần emit đều rebuild. Sau đó thu hẹp phạm vi: buildWhen so sánh đúng field cần dùng, hoặc gọn hơn là BlocSelector/context.select để chỉ rebuild khi giá trị được chọn thay đổi. Đặt BlocBuilder sát widget cần dữ liệu thay vì bọc cả Scaffold, và tách side effect (SnackBar, điều hướng) sang BlocListener với listenWhen."}}]}</script>
 </head>
 <body>
 <header class="topbar">

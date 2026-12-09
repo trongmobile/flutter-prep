@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Junior: Bạn viết @Query có ORDER BY, LIKE và một @Transaction xoá rồi chèn lại, như…</title>
+<title>Bạn viết @Query có ORDER BY, LIKE và một @Transaction xoá rồi chèn lại, nh… | Phỏng vấn Android</title>
 <meta name="description" content="Mock DAO chỉ chứng minh bạn có gọi hàm; thứ dễ sai lại nằm ở câu SQL, ánh xạ cột-entity và transaction, những thứ chỉ kiểm được trên SQLite thật. Vì vậy test…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-jun-q46.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/junior/"},{"@type":"ListItem","position":5,"name":"Bạn viết @Query có ORDER BY, LIKE và một @Trans…","item":"https://trongmobile.github.io/flutter-prep/s/and-jun-q46.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Bạn viết @Query có ORDER BY, LIKE và một @Transaction xoá rồi chèn lại, nhưng chỉ phát hiện sai khi chạy app. Bạn test DAO của Room thế nào để chắc query và transaction đúng, và vì sao nên dùng in-memory database thay vì mock DAO?","acceptedAnswer":{"@type":"Answer","text":"Mock DAO chỉ chứng minh bạn có gọi hàm; thứ dễ sai lại nằm ở câu SQL, ánh xạ cột-entity và transaction, những thứ chỉ kiểm được trên SQLite thật. Vì vậy test DAO là instrumented test (src/androidTest, AndroidJUnit4) hoặc Robolectric trong src/test, tạo database bằng Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java): database nằm trong RAM, mỗi test dựng cái mới nên không dính dữ liệu của test khác và biến mất sau db.close(); allowMainThreadQueries() chỉ nên dùng trong test cho gọn. Cách kiểm: insert dữ liệu mẫu rồi gọi query, so thứ tự ORDER BY, mẫu LIKE và trường hợp rỗng (SQLite chỉ coi LIKE là không phân biệt hoa thường với ký tự ASCII, nên chữ có dấu như Á và á bị coi là khác nhau, chạy test mới lộ ra). Hàm suspend dùng runTest; Flow dùng first() hoặc Turbine (awaitItem()), insert thêm rồi kiểm Flow phát lại; với @Transaction thì cố tình ném lỗi giữa chừng và kiểm dữ liệu cũ còn nguyên (rollback). Đừng dùng Thread.sleep để chờ Flow."}}]}</script>
 </head>
 <body>
 <header class="topbar">

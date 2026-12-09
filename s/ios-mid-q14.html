@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Middle: Bạn muốn các property như volume, progress luôn bị giới hạn trong một khoảng gi…</title>
+<title>Bạn muốn các property như volume, progress luôn bị giới hạn trong một khoả… | Phỏng vấn iOS</title>
 <meta name="description" content="Property wrapper là type đánh dấu @propertyWrapper có wrappedValue; khi viết @Clamped(0...1) var volume = 0.5, compiler sinh ra backing storage _volume kiểu…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-mid-q14.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Middle","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/middle/"},{"@type":"ListItem","position":5,"name":"Bạn muốn các property như volume, progress luôn…","item":"https://trongmobile.github.io/flutter-prep/s/ios-mid-q14.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Bạn muốn các property như volume, progress luôn bị giới hạn trong một khoảng giá trị mà không phải lặp code ở từng setter. Viết property wrapper thế nào, và projectedValue (truy cập qua $) dùng để làm gì?","acceptedAnswer":{"@type":"Answer","text":"Property wrapper là type đánh dấu @propertyWrapper có wrappedValue; khi viết @Clamped(0...1) var volume = 0.5, compiler sinh ra backing storage _volume kiểu Clamped\u003cDouble> và chuyển mọi lần đọc/ghi volume sang _volume.wrappedValue, nên logic giới hạn nằm ở một chỗ. projectedValue là giá trị phụ truy cập qua $volume, dùng để lộ thêm thông tin hoặc API, giống @State có $ trả về Binding, @Published có $ trả về publisher. Hạn chế cần biết: không khai báo được property wrapper trong protocol requirement, và vì logic chạy trong getter/setter ở mỗi lần truy cập nên đừng đặt việc nặng vào đó."}}]}</script>
 </head>
 <body>
 <header class="topbar">

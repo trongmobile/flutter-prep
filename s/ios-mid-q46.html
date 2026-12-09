@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Middle: ViewModel có isLoading, items, error là ba property riêng nên UI thỉnh thoảng h…</title>
+<title>ViewModel có isLoading, items, error là ba property riêng nên UI thỉnh tho… | Phỏng vấn iOS</title>
 <meta name="description" content="Gốc vấn đề là ba property độc lập cho phép tổ hợp vô nghĩa như isLoading == true cùng error != nil, và mọi chỗ trong code phải nhớ tự reset hai biến còn lại.…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-mid-q46.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Middle","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/middle/"},{"@type":"ListItem","position":5,"name":"ViewModel có isLoading, items, error là ba prop…","item":"https://trongmobile.github.io/flutter-prep/s/ios-mid-q46.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ViewModel có isLoading, items, error là ba property riêng nên UI thỉnh thoảng hiện cả spinner lẫn thông báo lỗi, hoặc danh sách cũ cùng màn lỗi. Bạn tái cấu trúc thế nào, và xử lý sự kiện một lần như alert hay điều hướng ra sao?","acceptedAnswer":{"@type":"Answer","text":"Gốc vấn đề là ba property độc lập cho phép tổ hợp vô nghĩa như isLoading == true cùng error != nil, và mọi chỗ trong code phải nhớ tự reset hai biến còn lại. Hãy mô hình hoá các trạng thái hợp lệ bằng một enum, ví dụ idle, loading, loaded(items), failed(message): compiler loại tổ hợp sai, view chỉ cần switch một lần, và mọi chuyển trạng thái nằm ở một chỗ trong ViewModel (view gửi action, ViewModel đổi state). Nếu cần giữ danh sách cũ khi đang refresh hay khi lỗi thì đừng nhét vào loading làm mất dữ liệu: dùng struct { items, phase } hoặc loaded(items, isRefreshing:). Sự kiện một lần như alert, toast, điều hướng không nên là state sống lâu vì xoay máy hay quay lại màn sẽ hiện lại. Có hai cách: biến chúng thành state có vòng đời rõ ràng (vd. alert: AlertInfo? gắn với .alert(item:), view gán nil khi user đóng; điều hướng thì ghi vào path/route), hoặc dùng AsyncStream cho sự kiện kiểu bắn-rồi-quên, chấp nhận mất sự kiện nếu lúc đó không ai lắng nghe. Đánh đổi: enum lồng nhiều tầng khó đọc nên giữ phẳng, và cho state conform Equatable để test dễ (#expect(states == [.loading, .loaded(items)]))."}}]}</script>
 </head>
 <body>
 <header class="topbar">

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Fresher: Class trong Kotlin khác Java ở những điểm nào? Vì sao muốn kế thừa phải th…</title>
+<title>Class trong Kotlin khác Java ở những điểm nào? Vì sao muốn kế thừa phải th… | Phỏng vấn Android</title>
 <meta name="description" content="Class và method trong Kotlin mặc định là final: muốn cho kế thừa phải khai báo open class, muốn cho override phải đánh dấu open fun, và lớp con viết override…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-fre-q26.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/fresher/"},{"@type":"ListItem","position":5,"name":"Class trong Kotlin khác Java ở những điểm nào?…","item":"https://trongmobile.github.io/flutter-prep/s/and-fre-q26.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Class trong Kotlin khác Java ở những điểm nào? Vì sao muốn kế thừa phải thêm open, và primary constructor cùng khối init hoạt động ra sao?","acceptedAnswer":{"@type":"Answer","text":"Class và method trong Kotlin mặc định là final: muốn cho kế thừa phải khai báo open class, muốn cho override phải đánh dấu open fun, và lớp con viết override. Primary constructor nằm ngay sau tên class; tham số có val/var tự thành property, không có thì chỉ là tham số dùng được trong init và khi khởi tạo property. Khối init chạy lúc tạo object, theo đúng thứ tự khai báo và xen kẽ với các property initializer. Giá trị mặc định cho tham số thay được phần lớn constructor overload kiểu Java; constructor phụ (constructor(...)) bắt buộc gọi về primary bằng this(...). Chỉ khi kế thừa class Android có nhiều constructor như View thì mới cần constructor phụ hoặc @JvmOverloads constructor. Kotlin cũng không có từ khoá new: gọi thẳng Dog(\"Mực\")."}}]}</script>
 </head>
 <body>
 <header class="topbar">

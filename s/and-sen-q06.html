@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Senior: Đoạn double-checked locking sau có lỗi gì theo Java Memory Model? Sửa thế n…</title>
+<title>Đoạn double-checked locking sau có lỗi gì theo Java Memory Model? Sửa thế… | Phỏng vấn Android</title>
 <meta name="description" content="Lần đọc instance đầu tiên nằm ngoài synchronized, nên giữa thread khởi tạo và thread đọc không có quan hệ happens-before. Compiler và CPU được phép sắp xếp l…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-sen-q06.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Senior","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/senior/"},{"@type":"ListItem","position":5,"name":"Đoạn double-checked locking sau có lỗi gì theo…","item":"https://trongmobile.github.io/flutter-prep/s/and-sen-q06.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Đoạn double-checked locking sau có lỗi gì theo Java Memory Model? Sửa thế nào, và trong Kotlin bạn viết ra sao?","acceptedAnswer":{"@type":"Answer","text":"Lần đọc instance đầu tiên nằm ngoài synchronized, nên giữa thread khởi tạo và thread đọc không có quan hệ happens-before. Compiler và CPU được phép sắp xếp lại lệnh: việc gán reference vào instance có thể được thread khác nhìn thấy trước các lệnh ghi field trong constructor, nên thread đó thấy instance != null nhưng đọc phải object khởi tạo dở (với các field không final). Sửa bằng cách khai báo private static volatile Config instance;: lần ghi volatile happens-before mọi lần đọc volatile sau đó, nên mọi ghi trong constructor đều được nhìn thấy đầy đủ. Cách khác là holder idiom, dựa vào việc khởi tạo class của JVM vốn đã thread-safe. Trong Kotlin không cần tự viết: object hoặc by lazy (mặc định LazyThreadSafetyMode.SYNCHRONIZED) đã xử lý đúng."}}]}</script>
 </head>
 <body>
 <header class="topbar">

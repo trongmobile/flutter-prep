@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Senior: Thiết kế feature flag cho app iOS thế nào để vừa tắt được tính năng lỗi trong v…</title>
+<title>Thiết kế feature flag cho app iOS thế nào để vừa tắt được tính năng lỗi tr… | Phỏng vấn iOS</title>
 <meta name="description" content="Mỗi flag có giá trị mặc định an toàn compile sẵn trong app; giá trị remote được fetch, cache lại và chốt tại một điểm ổn định như đầu session để UI không đổi…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-sen-q12.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Senior","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/senior/"},{"@type":"ListItem","position":5,"name":"Thiết kế feature flag cho app iOS thế nào để vừ…","item":"https://trongmobile.github.io/flutter-prep/s/ios-sen-q12.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Thiết kế feature flag cho app iOS thế nào để vừa tắt được tính năng lỗi trong vài phút, vừa không biến thành nợ kỹ thuật?","acceptedAnswer":{"@type":"Answer","text":"Mỗi flag có giá trị mặc định an toàn compile sẵn trong app; giá trị remote được fetch, cache lại và chốt tại một điểm ổn định như đầu session để UI không đổi giữa chừng. Code đọc flag qua một protocol được inject chứ không gọi thẳng SDK remote config, để unit test và preview đặt được giá trị cụ thể. Tôi tách kill switch (sống lâu, dùng để tắt nhanh khi có sự cố) khỏi release flag (phải xoá ngay sau khi rollout 100%); mỗi flag có owner và hạn xoá, CI cảnh báo flag quá hạn. Cũng cần nhớ App Review không chấp nhận tính năng ẩn chưa qua duyệt, nên flag dùng để rollout dần chứ không để lén bật tính năng mới sau khi app đã được duyệt."}}]}</script>
 </head>
 <body>
 <header class="topbar">

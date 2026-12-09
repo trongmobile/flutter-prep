@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Fresher: dp, sp và px khác nhau thế nào? Vì sao cỡ chữ nên dùng sp?</title>
+<title>dp, sp và px khác nhau thế nào? Vì sao cỡ chữ nên dùng sp? | Phỏng vấn Android</title>
 <meta name="description" content="px là pixel vật lý, nên cùng một giá trị trông to nhỏ khác nhau trên các máy có mật độ điểm ảnh khác nhau. dp (density-independent pixel) được quy đổi theo m…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-fre-q18.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/fresher/"},{"@type":"ListItem","position":5,"name":"dp, sp và px khác nhau thế nào? Vì sao cỡ chữ n…","item":"https://trongmobile.github.io/flutter-prep/s/and-fre-q18.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"dp, sp và px khác nhau thế nào? Vì sao cỡ chữ nên dùng sp?","acceptedAnswer":{"@type":"Answer","text":"px là pixel vật lý, nên cùng một giá trị trông to nhỏ khác nhau trên các máy có mật độ điểm ảnh khác nhau. dp (density-independent pixel) được quy đổi theo mật độ màn hình: 1dp bằng 1px ở mdpi (160dpi) và bằng 3px ở xxhdpi (480dpi), nên kích thước hiển thị gần như nhau trên mọi máy; dùng cho kích thước, margin, padding. sp giống dp nhưng còn co giãn theo cỡ chữ người dùng chọn trong cài đặt, nên dùng cho text để tôn trọng accessibility. Bẫy hay gặp: đặt chiều cao cố định bằng dp cho View chứa text, người dùng tăng cỡ chữ thì text bị cắt; nên để wrap_content hoặc dùng minHeight."}}]}</script>
 </head>
 <body>
 <header class="topbar">

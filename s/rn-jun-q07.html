@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn React Native Junior: Thông tin user đăng nhập đang được truyền qua props qua 4–5 tầng compo…</title>
+<title>Thông tin user đăng nhập đang được truyền qua props qua 4–5 tầng component… | Phỏng vấn React Native</title>
 <meta name="description" content="Với state chỉ vài component gần nhau cần, cứ lifting state lên cha chung gần nhất và truyền props: đơn giản, luồng dữ liệu rõ ràng. Khi dữ liệu phải đi xuyên…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/rn-jun-q07.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"React Native","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/junior/"},{"@type":"ListItem","position":5,"name":"Thông tin user đăng nhập đang được truyền qua p…","item":"https://trongmobile.github.io/flutter-prep/s/rn-jun-q07.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Thông tin user đăng nhập đang được truyền qua props qua 4–5 tầng component chỉ để tới một nút ở sâu bên dưới. Khi nào lifting state và truyền props là đủ, khi nào nên chuyển sang Context, và Context có bẫy gì cần biết?","acceptedAnswer":{"@type":"Answer","text":"Với state chỉ vài component gần nhau cần, cứ lifting state lên cha chung gần nhất và truyền props: đơn giản, luồng dữ liệu rõ ràng. Khi dữ liệu phải đi xuyên nhiều tầng mà các tầng giữa không dùng tới (prop drilling), Context cho phép component ở sâu đọc thẳng bằng useContext; nó hợp cho dữ liệu ít đổi mà nhiều nơi cần như user, theme, ngôn ngữ. Bẫy cần biết: khi value của Provider đổi tham chiếu, mọi component dùng Context đó đều re-render, và viết value={{ user, logout }} inline tạo object mới mỗi lần Provider render; nên bọc value bằng useMemo và tách Context theo mức độ thay đổi. Component dùng Context mà không có Provider phía trên sẽ nhận giá trị mặc định truyền cho createContext, nên thường viết hook useAuth kiểm tra và báo lỗi rõ ràng."}}]}</script>
 </head>
 <body>
 <header class="topbar">

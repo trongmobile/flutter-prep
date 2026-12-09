@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn React Native Junior: Đoạn code upload ảnh dưới đây báo &quot;Xong&quot; ngay lập tức dù ảnh chưa uplo…</title>
+<title>Đoạn code upload ảnh dưới đây báo &quot;Xong&quot; ngay lập tức dù ảnh chưa upload,… | Phỏng vấn React Native</title>
 <meta name="description" content="forEach không biết gì về Promise: nó gọi callback async cho từng phần tử, bỏ qua Promise trả về và kết thúc ngay, nên showToast(&#39;Xong&#39;) chạy khi các upload m…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/rn-jun-q10.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"React Native","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/junior/"},{"@type":"ListItem","position":5,"name":"Đoạn code upload ảnh dưới đây báo \"Xong\" ngay l…","item":"https://trongmobile.github.io/flutter-prep/s/rn-jun-q10.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Đoạn code upload ảnh dưới đây báo \"Xong\" ngay lập tức dù ảnh chưa upload, và lỗi upload không bị catch bắt. Vì sao?","acceptedAnswer":{"@type":"Answer","text":"forEach không biết gì về Promise: nó gọi callback async cho từng phần tử, bỏ qua Promise trả về và kết thúc ngay, nên showToast('Xong') chạy khi các upload mới bắt đầu. Lỗi trong callback trở thành Promise bị reject mà không ai await, nên try/catch bên ngoài không bắt được, chỉ thấy cảnh báo unhandled promise rejection. Muốn chạy lần lượt thì dùng for (const p of photos) { await uploadPhoto(p); }; muốn song song thì await Promise.all(photos.map(uploadPhoto)). Quy tắc chung: try/catch chỉ bắt được lỗi async của Promise được await bên trong khối try."}}]}</script>
 </head>
 <body>
 <header class="topbar">

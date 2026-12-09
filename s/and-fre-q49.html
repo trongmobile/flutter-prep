@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Fresher: Hàm trong Kotlin có gì khác Java: tham số mặc định (default argument), tha…</title>
+<title>Hàm trong Kotlin có gì khác Java: tham số mặc định (default argument), tha… | Phỏng vấn Android</title>
 <meta name="description" content="Default argument cho phép khai báo giá trị mặc định ngay ở tham số (age: Int = 18), người gọi bỏ qua thì dùng giá trị đó; nhờ vậy Kotlin gần như không cần vi…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-fre-q49.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/fresher/"},{"@type":"ListItem","position":5,"name":"Hàm trong Kotlin có gì khác Java: tham số mặc đ…","item":"https://trongmobile.github.io/flutter-prep/s/and-fre-q49.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Hàm trong Kotlin có gì khác Java: tham số mặc định (default argument), tham số đặt tên (named argument) và hàm một biểu thức (single-expression function)? Gọi hàm có tham số mặc định từ Java thì sao?","acceptedAnswer":{"@type":"Answer","text":"Default argument cho phép khai báo giá trị mặc định ngay ở tham số (age: Int = 18), người gọi bỏ qua thì dùng giá trị đó; nhờ vậy Kotlin gần như không cần viết nhiều overload như Java (kiểu constructor 3-4 phiên bản). Named argument cho gọi theo tên (createUser(\"Bình\", isAdmin = true)): code tự giải thích, đổi được thứ tự và bỏ qua tham số ở giữa nếu nó có giá trị mặc định, rất hữu ích khi có nhiều tham số cùng kiểu như vài Boolean liền nhau. Single-expression function viết thân hàm là một biểu thức sau dấu = (fun double(x: Int) = x * 2), kiểu trả về được suy luận; với hàm public nên ghi rõ kiểu trả về để API không đổi ngầm khi sửa biểu thức. Lưu ý khi làm việc với Java: Java không có default argument, nên gọi từ Java phải truyền đủ mọi tham số, trừ khi hàm hoặc constructor Kotlin có @JvmOverloads để compiler sinh sẵn các overload ngắn hơn. Khi override một hàm có tham số mặc định, bản override không được khai báo lại giá trị mặc định mà dùng giá trị của hàm gốc."}}]}</script>
 </head>
 <body>
 <header class="topbar">

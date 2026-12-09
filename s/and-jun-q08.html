@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Junior: Generics trong Java bị type erasure nghĩa là gì? Nó gây ra lỗi gì khi parse…</title>
+<title>Generics trong Java bị type erasure nghĩa là gì? Nó gây ra lỗi gì khi pars… | Phỏng vấn Android</title>
 <meta name="description" content="Thông tin kiểu generic chỉ được compiler dùng để kiểm tra lúc compile rồi bị xoá khỏi bytecode: lúc runtime List&lt;User&gt; và List&lt;String&gt; đều chỉ là List. Vì th…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-jun-q08.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/junior/"},{"@type":"ListItem","position":5,"name":"Generics trong Java bị type erasure nghĩa là gì…","item":"https://trongmobile.github.io/flutter-prep/s/and-jun-q08.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Generics trong Java bị type erasure nghĩa là gì? Nó gây ra lỗi gì khi parse JSON thành List\u003cUser> bằng Gson?","acceptedAnswer":{"@type":"Answer","text":"Thông tin kiểu generic chỉ được compiler dùng để kiểm tra lúc compile rồi bị xoá khỏi bytecode: lúc runtime List\u003cUser> và List\u003cString> đều chỉ là List. Vì thế không thể viết new T(), obj instanceof List\u003cString> hay lấy T.class. Với Gson, gọi gson.fromJson(json, List.class) thì Gson không biết phần tử là User nên tạo list chứa LinkedTreeMap; code vẫn compile (chỉ có warning unchecked) và chỉ crash ClassCastException khi lấy phần tử ra dùng như User. Cách đúng là truyền new TypeToken\u003cList\u003cUser>>() {}.getType(), vì kiểu generic của lớp con ẩn danh được giữ lại trong metadata của class. Kotlin có inline + reified để giữ kiểu trong hàm inline, nhưng bản chất JVM vẫn là erasure."}}]}</script>
 </head>
 <body>
 <header class="topbar">

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Fresher: Vì sao không nên hardcode API key hoặc secret trong code app iOS? Người ta lấy…</title>
+<title>Vì sao không nên hardcode API key hoặc secret trong code app iOS? Người ta… | Phỏng vấn iOS</title>
 <meta name="description" content="App được phát tới máy người dùng nên mọi thứ nằm trong file .ipa đều có thể bị xem. File tài nguyên như Info.plist, JSON, plist đọc được ngay sau khi đổi đuô…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-fre-q49.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/fresher/"},{"@type":"ListItem","position":5,"name":"Vì sao không nên hardcode API key hoặc secret t…","item":"https://trongmobile.github.io/flutter-prep/s/ios-fre-q49.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Vì sao không nên hardcode API key hoặc secret trong code app iOS? Người ta lấy ra bằng cách nào, và cách xử lý đúng là gì?","acceptedAnswer":{"@type":"Answer","text":"App được phát tới máy người dùng nên mọi thứ nằm trong file .ipa đều có thể bị xem. File tài nguyên như Info.plist, JSON, plist đọc được ngay sau khi đổi đuôi .ipa thành .zip rồi giải nén; chuỗi hằng trong binary thì lấy ra bằng strings hay công cụ như Hopper sau khi dump bản đã giải mã (có sẵn công cụ làm việc này), hoặc đọc thẳng từ bản build của chính họ. Nghe lén request bằng Charles hay Proxyman cũng thấy key nếu app gửi nó đi. Đưa key vào .xcconfig, Base64 hay XOR chỉ làm chậm chứ không ngăn được. Vì vậy secret thật sự (khoá dịch vụ trả phí, khoá ký, mật khẩu database, token quản trị) không bao giờ được nằm trong app: để backend giữ secret và gọi dịch vụ thay cho app, app chỉ gọi backend bằng token của người dùng đã đăng nhập. Nếu SDK buộc có key ở client (bản đồ, analytics) thì dùng loại key dành cho client và hạn chế quyền ở phía nhà cung cấp: giới hạn theo bundle ID, theo API được phép, đặt hạn mức và xoay key khi lộ. Token đăng nhập của người dùng thì lưu ở Keychain, không để trong UserDefaults. Lỡ commit key lên Git thì coi như đã lộ: phải thu hồi và đổi key, chỉ xoá khỏi lịch sử là chưa đủ."}}]}</script>
 </head>
 <body>
 <header class="topbar">

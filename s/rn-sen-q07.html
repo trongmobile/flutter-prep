@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn React Native Senior: Cold start của app RN mất gần 4 giây trên máy Android tầm trung. Bạn đ…</title>
+<title>Cold start của app RN mất gần 4 giây trên máy Android tầm trung. Bạn đo và… | Phỏng vấn React Native</title>
 <meta name="description" content="Tôi đo trên build release, trên đúng máy tầm trung, và tách cold start thành các đoạn: khởi tạo native (Application.onCreate, SDK native), khởi tạo React Nat…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/rn-sen-q07.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"React Native","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/"},{"@type":"ListItem","position":4,"name":"Senior","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/senior/"},{"@type":"ListItem","position":5,"name":"Cold start của app RN mất gần 4 giây trên máy A…","item":"https://trongmobile.github.io/flutter-prep/s/rn-sen-q07.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Cold start của app RN mất gần 4 giây trên máy Android tầm trung. Bạn đo và tối ưu theo những hướng nào?","acceptedAnswer":{"@type":"Answer","text":"Tôi đo trên build release, trên đúng máy tầm trung, và tách cold start thành các đoạn: khởi tạo native (Application.onCreate, SDK native), khởi tạo React Native và load bundle, thực thi module JS lúc import, render màn đầu và chờ dữ liệu; công cụ là Perfetto/Android Studio, Instruments trên iOS, cộng marker thời gian trong JS. Hướng tối ưu: đảm bảo dùng Hermes để bundle được biên dịch sẵn thành bytecode, không phải parse lúc chạy; giữ inline requires bật (template RN đã bật) để module chỉ thực thi khi được dùng lần đầu, và tránh side effect nặng ở top-level module; lazy-load màn hình và thư viện lớn ít dùng; chỉ khởi tạo SDK cần cho màn đầu, phần còn lại dời ra sau first render; hiển thị dữ liệu cache hoặc skeleton thay vì chờ API. Phía native cũng phải xem, vì SDK khởi tạo đồng bộ trong Application.onCreate/AppDelegate có thể tốn đáng kể. Cuối cùng đặt ngân sách startup và theo dõi qua Android vitals, Xcode Organizer để không bị thoái lui âm thầm."}}]}</script>
 </head>
 <body>
 <header class="topbar">

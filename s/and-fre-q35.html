@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Fresher: Main thread (UI thread) là gì? Vì sao gọi mạng ngay trong onCreate thì cra…</title>
+<title>Main thread (UI thread) là gì? Vì sao gọi mạng ngay trong onCreate thì cra… | Phỏng vấn Android</title>
 <meta name="description" content="Mỗi app Android có một main thread chạy onCreate, xử lý thao tác chạm và vẽ UI; với màn hình 60Hz mỗi khung hình chỉ có khoảng 16ms. Việc nặng như gọi mạng,…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-fre-q35.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/fresher/"},{"@type":"ListItem","position":5,"name":"Main thread (UI thread) là gì? Vì sao gọi mạng…","item":"https://trongmobile.github.io/flutter-prep/s/and-fre-q35.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Main thread (UI thread) là gì? Vì sao gọi mạng ngay trong onCreate thì crash, và vì sao cập nhật UI từ thread khác cũng báo lỗi?","acceptedAnswer":{"@type":"Answer","text":"Mỗi app Android có một main thread chạy onCreate, xử lý thao tác chạm và vẽ UI; với màn hình 60Hz mỗi khung hình chỉ có khoảng 16ms. Việc nặng như gọi mạng, đọc file hay truy vấn database trên main thread làm UI đứng hình, và nếu kẹt quá khoảng 5 giây thì app bị ANR. Vì vậy gọi mạng trên main thread bị hệ thống ném NetworkOnMainThreadException, và Room mặc định cũng từ chối truy vấn trên main thread. Chiều ngược lại, view không thread-safe nên chỉ main thread mới được đụng vào: cập nhật UI từ thread khác ném CalledFromWrongThreadException. Cách làm hiện nay là Coroutines: lifecycleScope.launch chạy trên main, chuyển việc nặng sang withContext(Dispatchers.IO) rồi quay lại main để cập nhật UI (hàm suspend của Retrofit đã tự chạy ngoài main thread). Cách cũ là AsyncTask (đã deprecated), Handler/Looper hoặc Thread kèm runOnUiThread."}}]}</script>
 </head>
 <body>
 <header class="topbar">

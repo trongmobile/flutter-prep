@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Middle: Layout Inspector cho thấy ProductCard recompose liên tục dù dữ liệu sản phẩ…</title>
+<title>Layout Inspector cho thấy ProductCard recompose liên tục dù dữ liệu sản ph… | Phỏng vấn Android</title>
 <meta name="description" content="Compose chỉ skip một composable khi tham số được coi là stable và bằng giá trị cũ. Compose compiler coi List/Map là unstable (vì có thể là bản mutable), clas…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-mid-q07.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Middle","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/middle/"},{"@type":"ListItem","position":5,"name":"Layout Inspector cho thấy ProductCard recompose…","item":"https://trongmobile.github.io/flutter-prep/s/and-mid-q07.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Layout Inspector cho thấy ProductCard recompose liên tục dù dữ liệu sản phẩm không đổi. Bạn kiểm tra và xử lý vấn đề stability thế nào?","acceptedAnswer":{"@type":"Answer","text":"Compose chỉ skip một composable khi tham số được coi là stable và bằng giá trị cũ. Compose compiler coi List/Map là unstable (vì có thể là bản mutable), class có var cũng unstable, và class đến từ module không chạy Compose compiler (vd. module domain thuần Kotlin) cũng bị coi là unstable. Bật Compose compiler report để xem class nào unstable, composable nào không skippable. Cách xử lý: dùng ImmutableList của kotlinx.collections.immutable, map domain model sang UI model riêng, đánh dấu @Immutable/@Stable khi thật sự đảm bảo hợp đồng, hoặc khai báo stability configuration file cho class bên ngoài. Kể cả khi đã bật strong skipping mode (tham số unstable được so sánh bằng ===), việc tạo list mới trong mỗi lần recompose, như gọi filter ngay trong body, vẫn khiến composable chạy lại; hãy tính sẵn trong ViewModel hoặc remember."}}]}</script>
 </head>
 <body>
 <header class="topbar">

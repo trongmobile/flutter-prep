@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Flutter Middle: App cần làm mới dữ liệu khi người dùng quay lại từ background và tạm dừng t…</title>
+<title>App cần làm mới dữ liệu khi người dùng quay lại từ background và tạm dừng… | Phỏng vấn Flutter</title>
 <meta name="description" content="Flutter báo trạng thái của app qua AppLifecycleState: resumed (đang hiển thị và nhận input), inactive (đang chuyển tiếp hoặc bị gián đoạn, như có cuộc gọi ha…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/mid-q23.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Flutter","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/"},{"@type":"ListItem","position":4,"name":"Middle","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/middle/"},{"@type":"ListItem","position":5,"name":"App cần làm mới dữ liệu khi người dùng quay lại…","item":"https://trongmobile.github.io/flutter-prep/s/mid-q23.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"App cần làm mới dữ liệu khi người dùng quay lại từ background và tạm dừng timer khi app ra nền. AppLifecycleState và WidgetsBindingObserver hoạt động thế nào, và AppLifecycleListener khác gì?","acceptedAnswer":{"@type":"Answer","text":"Flutter báo trạng thái của app qua AppLifecycleState: resumed (đang hiển thị và nhận input), inactive (đang chuyển tiếp hoặc bị gián đoạn, như có cuộc gọi hay mở trình chuyển app), hidden (từ Flutter 3.13, không còn hiển thị), paused (ở background) và detached (engine còn chạy nhưng không còn view). Để lắng nghe, cho State mixin WidgetsBindingObserver, gọi WidgetsBinding.instance.addObserver(this) trong initState, override didChangeAppLifecycleState và bắt buộc removeObserver trong dispose. Từ Flutter 3.13 có AppLifecycleListener gọn hơn: truyền các callback onResume, onPause, onInactive, onHide, onShow... và gọi dispose() khi xong. Việc nên làm: ở resumed thì làm mới dữ liệu cũ (kiểm tra thời điểm lần cuối để không gọi API mỗi lần), kiểm tra lại quyền; ở paused thì lưu nháp, huỷ stream hoặc timer, dừng animation và camera. Lưu ý trên iOS inactive xảy ra cả khi kéo thanh thông báo nên không coi là rời app; và app có thể bị hệ thống kill khi đang paused mà không báo trước, nên lưu state quan trọng ngay lúc đó chứ đừng đợi detached."}}]}</script>
 </head>
 <body>
 <header class="topbar">

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Flutter Fresher: ListView, ListView.builder và ListView.separated khác nhau thế nào? Khi nà…</title>
+<title>ListView, ListView.builder và ListView.separated khác nhau thế nào? Khi nà… | Phỏng vấn Flutter</title>
 <meta name="description" content="ListView(children: [...]) dựng sẵn toàn bộ widget con ngay lập tức, nên chỉ hợp với danh sách ngắn và cố định như vài mục trong màn cài đặt. ListView.builder…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/fre-q36.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Flutter","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/fresher/"},{"@type":"ListItem","position":5,"name":"ListView, ListView.builder và ListView.separate…","item":"https://trongmobile.github.io/flutter-prep/s/fre-q36.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ListView, ListView.builder và ListView.separated khác nhau thế nào? Khi nào dùng loại nào để hiển thị danh sách?","acceptedAnswer":{"@type":"Answer","text":"ListView(children: [...]) dựng sẵn toàn bộ widget con ngay lập tức, nên chỉ hợp với danh sách ngắn và cố định như vài mục trong màn cài đặt. ListView.builder dựng item theo yêu cầu: chỉ các item đang (hoặc sắp) hiện trên màn hình mới được tạo qua itemBuilder(context, index), nên hợp với danh sách dài hoặc dữ liệu lấy từ API; cần truyền itemCount để biết có bao nhiêu mục. ListView.separated giống builder nhưng có thêm separatorBuilder để chèn đường kẻ giữa các mục mà không phải tự thêm vào từng item. Mỗi item thường dùng ListTile (có sẵn leading, title, subtitle, trailing và onTap). Nếu dữ liệu có thể thêm, xoá hoặc đổi thứ tự thì cho mỗi item một key ổn định như ValueKey(item.id)."}}]}</script>
 </head>
 <body>
 <header class="topbar">

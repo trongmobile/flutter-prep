@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Junior: Bấm thông báo tin nhắn nhiều lần thì mở ra nhiều ChatActivity chồng lên nha…</title>
+<title>Bấm thông báo tin nhắn nhiều lần thì mở ra nhiều ChatActivity chồng lên nh… | Phỏng vấn Android</title>
 <meta name="description" content="Mặc định (standard), mỗi Intent tạo một instance Activity mới. Với singleTop (khai báo trong Manifest hoặc dùng FLAG_ACTIVITY_SINGLE_TOP), nếu Activity đó đa…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-jun-q12.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/junior/"},{"@type":"ListItem","position":5,"name":"Bấm thông báo tin nhắn nhiều lần thì mở ra nhiề…","item":"https://trongmobile.github.io/flutter-prep/s/and-jun-q12.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Bấm thông báo tin nhắn nhiều lần thì mở ra nhiều ChatActivity chồng lên nhau. Bạn xử lý bằng launch mode hoặc Intent flag thế nào?","acceptedAnswer":{"@type":"Answer","text":"Mặc định (standard), mỗi Intent tạo một instance Activity mới. Với singleTop (khai báo trong Manifest hoặc dùng FLAG_ACTIVITY_SINGLE_TOP), nếu Activity đó đang ở đỉnh stack thì hệ thống không tạo mới mà gọi onNewIntent() trên instance hiện có. Nếu ChatActivity có thể nằm sâu trong stack, kết hợp FLAG_ACTIVITY_CLEAR_TOP với FLAG_ACTIVITY_SINGLE_TOP để xoá các Activity phía trên và tái sử dụng instance cũ; singleTask đảm bảo chỉ có một instance nhưng làm thay đổi hành vi back stack nên cần cân nhắc. Bẫy hay gặp là trong onNewIntent() quên gọi setIntent(intent) và quên đọc dữ liệu mới, nên màn hình vẫn hiện cuộc trò chuyện cũ."}}]}</script>
 </head>
 <body>
 <header class="topbar">

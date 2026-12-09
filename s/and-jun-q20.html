@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Junior: Vì sao Google khuyến nghị chuyển từ SharedPreferences sang DataStore? Khi d…</title>
+<title>Vì sao Google khuyến nghị chuyển từ SharedPreferences sang DataStore? Khi… | Phỏng vấn Android</title>
 <meta name="description" content="SharedPreferences có API đồng bộ: lần đọc đầu phải load cả file XML nên gọi từ main thread có thể chặn UI, commit() ghi đồng bộ, còn apply() tuy ghi bất đồng…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-jun-q20.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/junior/"},{"@type":"ListItem","position":5,"name":"Vì sao Google khuyến nghị chuyển từ SharedPrefe…","item":"https://trongmobile.github.io/flutter-prep/s/and-jun-q20.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Vì sao Google khuyến nghị chuyển từ SharedPreferences sang DataStore? Khi dùng Preferences DataStore cần tránh lỗi gì?","acceptedAnswer":{"@type":"Answer","text":"SharedPreferences có API đồng bộ: lần đọc đầu phải load cả file XML nên gọi từ main thread có thể chặn UI, commit() ghi đồng bộ, còn apply() tuy ghi bất đồng bộ nhưng hệ thống vẫn có lúc chờ các lần ghi dở (ví dụ khi Activity dừng) và gây ANR, lại không báo lỗi khi ghi thất bại. DataStore dùng coroutines và Flow: đọc qua data dạng Flow, ghi bằng edit { } là hàm suspend chạy như một transaction, lỗi I/O được ném ra để xử lý. Lỗi hay gặp là tạo nhiều instance DataStore cho cùng một file, gây IllegalStateException; nên khai báo một lần bằng delegate preferencesDataStore ở top-level. DataStore cũng không thay thế database: dữ liệu lớn hoặc có quan hệ vẫn dùng Room."}}]}</script>
 </head>
 <body>
 <header class="topbar">

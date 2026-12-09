@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn React Native Junior: Màn hình chi tiết sản phẩm gọi API theo id trong useEffect. Bạn tổ chứ…</title>
+<title>Màn hình chi tiết sản phẩm gọi API theo id trong useEffect. Bạn tổ chức tr… | Phỏng vấn React Native</title>
 <meta name="description" content="fetch chỉ reject khi không có response (mất mạng, lỗi DNS, request bị huỷ); 4xx/5xx vẫn resolve bình thường, nên phải tự kiểm tra res.ok hoặc res.status rồi…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/rn-jun-q18.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"React Native","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/junior/"},{"@type":"ListItem","position":5,"name":"Màn hình chi tiết sản phẩm gọi API theo id tron…","item":"https://trongmobile.github.io/flutter-prep/s/rn-jun-q18.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Màn hình chi tiết sản phẩm gọi API theo id trong useEffect. Bạn tổ chức trạng thái loading/error thế nào, và cần xử lý gì khi người dùng thoát màn hình hoặc đổi id trước khi request xong?","acceptedAnswer":{"@type":"Answer","text":"fetch chỉ reject khi không có response (mất mạng, lỗi DNS, request bị huỷ); 4xx/5xx vẫn resolve bình thường, nên phải tự kiểm tra res.ok hoặc res.status rồi ném lỗi. Màn hình nên có đủ ba trạng thái loading, error, data để UI không quay loading mãi khi API lỗi. Khi unmount hoặc id đổi, cleanup gọi abort() của AbortController để huỷ request cũ, tránh race condition: kết quả của id cũ về sau đè lên id mới. Request bị abort cũng reject, nên kiểm tra signal.aborted để không set state hay hiện lỗi cho trường hợp này."}}]}</script>
 </head>
 <body>
 <header class="topbar">

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Flutter Middle: Cần upload ảnh (vài MB) từ điện thoại lên server, có thanh tiến độ, cho phé…</title>
+<title>Cần upload ảnh (vài MB) từ điện thoại lên server, có thanh tiến độ, cho ph… | Phỏng vấn Flutter</title>
 <meta name="description" content="Dùng FormData.fromMap với MultipartFile.fromFile(path, filename:): nó đọc file theo luồng khi gửi nên không nạp cả file vào RAM (khác MultipartFile.fromBytes…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/mid-q31.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Flutter","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/"},{"@type":"ListItem","position":4,"name":"Middle","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/middle/"},{"@type":"ListItem","position":5,"name":"Cần upload ảnh (vài MB) từ điện thoại lên serve…","item":"https://trongmobile.github.io/flutter-prep/s/mid-q31.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Cần upload ảnh (vài MB) từ điện thoại lên server, có thanh tiến độ, cho phép huỷ, và không làm tràn bộ nhớ. Bạn dùng Dio với FormData, onSendProgress và CancelToken thế nào, và xử lý các lỗi hay gặp ra sao?","acceptedAnswer":{"@type":"Answer","text":"Dùng FormData.fromMap với MultipartFile.fromFile(path, filename:): nó đọc file theo luồng khi gửi nên không nạp cả file vào RAM (khác MultipartFile.fromBytes). Tiến độ lấy từ onSendProgress: (sent, total) {...}; đẩy giá trị vào ValueNotifier\u003cdouble> rồi hiển thị bằng ValueListenableBuilder để chỉ thanh tiến độ rebuild, và nhớ total có thể là -1 khi chưa biết. CancelToken gắn vào request, gọi cancelToken.cancel() khi người dùng bấm huỷ hoặc rời màn hình; request ném DioException có type == DioExceptionType.cancel, cần phân biệt để không hiện như lỗi. Nên nén và đổi kích thước ảnh trước khi gửi (ảnh chụp 12MP thường nặng vài MB, không cần gửi bản gốc), đặt sendTimeout đủ dài cho mạng yếu. Mạng chập chờn cần phân biệt lỗi tạm thời (timeout, mất kết nối) để cho thử lại với backoff, và file lớn nên chia chunk hoặc dùng giao thức resumable để không gửi lại từ đầu. Với upload dài khi app ra nền, Dio trong Dart không đảm bảo sống khi app bị hệ thống tạm dừng, cần plugin dùng cơ chế native (WorkManager, URLSession nền). Phía server cần idempotency hoặc id upload để retry không tạo bản trùng."}}]}</script>
 </head>
 <body>
 <header class="topbar">

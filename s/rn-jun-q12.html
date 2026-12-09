@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn React Native Junior: Màn hình đăng nhập: trên iOS bàn phím che mất nút Đăng nhập, còn sau k…</title>
+<title>Màn hình đăng nhập: trên iOS bàn phím che mất nút Đăng nhập, còn sau khi b… | Phỏng vấn React Native</title>
 <meta name="description" content="iOS không tự đẩy nội dung khi bàn phím hiện nên cần KeyboardAvoidingView với behavior=&quot;padding&quot;. Trên Android, template mặc định khai báo android:windowSoftI…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/rn-jun-q12.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"React Native","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/junior/"},{"@type":"ListItem","position":5,"name":"Màn hình đăng nhập: trên iOS bàn phím che mất n…","item":"https://trongmobile.github.io/flutter-prep/s/rn-jun-q12.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Màn hình đăng nhập: trên iOS bàn phím che mất nút Đăng nhập, còn sau khi bọc KeyboardAvoidingView thì trên Android nội dung lại bị đẩy lên quá nhiều. Bạn xử lý thế nào?","acceptedAnswer":{"@type":"Answer","text":"iOS không tự đẩy nội dung khi bàn phím hiện nên cần KeyboardAvoidingView với behavior=\"padding\". Trên Android, template mặc định khai báo android:windowSoftInputMode=\"adjustResize\" nên hệ thống thường đã tự thu nhỏ cửa sổ, thêm behavior nữa dễ bị đẩy hai lần; vì vậy hay viết behavior={Platform.OS === 'ios' ? 'padding' : undefined}. Nếu màn hình có header của navigation, đặt keyboardVerticalOffset bằng chiều cao header (lấy qua useHeaderHeight). Form dài thì bọc thêm ScrollView với keyboardShouldPersistTaps=\"handled\". Hành vi bàn phím còn phụ thuộc cấu hình như edge-to-edge nên luôn test trên máy thật; nhiều team dùng react-native-keyboard-controller để hai nền tảng chạy đồng nhất."}}]}</script>
 </head>
 <body>
 <header class="topbar">

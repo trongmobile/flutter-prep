@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Middle: Luồng checkout có 3 màn (địa chỉ, vận chuyển, xác nhận) dùng Navigation Com…</title>
+<title>Luồng checkout có 3 màn (địa chỉ, vận chuyển, xác nhận) dùng Navigation Co… | Phỏng vấn Android</title>
 <meta name="description" content="ViewModel gắn với ViewModelStoreOwner mà bạn truyền vào. Mặc định viewModel()/hiltViewModel() trong một destination dùng NavBackStackEntry của chính destinat…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-mid-q43.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Middle","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/middle/"},{"@type":"ListItem","position":5,"name":"Luồng checkout có 3 màn (địa chỉ, vận chuyển, x…","item":"https://trongmobile.github.io/flutter-prep/s/and-mid-q43.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Luồng checkout có 3 màn (địa chỉ, vận chuyển, xác nhận) dùng Navigation Compose, cả ba cần chung một state, và khi thoát luồng (hoàn tất hoặc Back về giỏ hàng) thì state phải bị xoá. ViewModel dùng chung nên đặt scope ở đâu, và nó bị huỷ khi nào?","acceptedAnswer":{"@type":"Answer","text":"ViewModel gắn với ViewModelStoreOwner mà bạn truyền vào. Mặc định viewModel()/hiltViewModel() trong một destination dùng NavBackStackEntry của chính destination đó: ViewModel được giữ qua xoay máy và chỉ bị huỷ khi entry bị pop khỏi back stack, chứ không phải khi composable rời composition. Vì thế mỗi màn sẽ có một ViewModel riêng, không chia sẻ được. Cách đúng là gom ba màn vào một nested graph rồi lấy ViewModel theo entry của graph cha: navController.getBackStackEntry\u003cCheckoutGraph>() rồi hiltViewModel(graphEntry). ViewModel này sống đến khi cả graph bị pop khỏi back stack, tức là đúng lúc kết thúc luồng; hoàn tất đơn thì navigate(Done) { popUpTo\u003cCheckoutGraph> { inclusive = true } } để dọn state. Bẫy: bọc lời gọi getBackStackEntry trong remember(entry), vì khi entry hiện tại đang chạy animation thoát và graph đã bị pop thì gọi trực tiếp sẽ ném IllegalArgumentException. Đừng dùng ViewModel scope theo Activity cho việc này: nó sống suốt Activity nên state cũ dính sang lần checkout kế tiếp. Chỉ những thứ cần chia sẻ trong luồng mới đặt ở đây; dữ liệu của riêng một màn vẫn dùng ViewModel của màn đó."}}]}</script>
 </head>
 <body>
 <header class="topbar">

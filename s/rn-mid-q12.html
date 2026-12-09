@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn React Native Middle: Màn Home có ô tìm kiếm ở đầu và một feed nặng bên dưới; mỗi lần gõ phí…</title>
+<title>Màn Home có ô tìm kiếm ở đầu và một feed nặng bên dưới; mỗi lần gõ phím cả… | Phỏng vấn React Native</title>
 <meta name="description" content="Nguyên nhân là state text của ô tìm kiếm nằm ở component Home, nên mỗi lần gõ Home render lại và kéo theo toàn bộ cây con, trong đó có feed. Cách đầu tiên là…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/rn-mid-q12.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"React Native","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/"},{"@type":"ListItem","position":4,"name":"Middle","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/middle/"},{"@type":"ListItem","position":5,"name":"Màn Home có ô tìm kiếm ở đầu và một feed nặng b…","item":"https://trongmobile.github.io/flutter-prep/s/rn-mid-q12.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Màn Home có ô tìm kiếm ở đầu và một feed nặng bên dưới; mỗi lần gõ phím cả feed render lại. Trước khi rải React.memo khắp nơi, bạn có thể tái cấu trúc component thế nào?","acceptedAnswer":{"@type":"Answer","text":"Nguyên nhân là state text của ô tìm kiếm nằm ở component Home, nên mỗi lần gõ Home render lại và kéo theo toàn bộ cây con, trong đó có feed. Cách đầu tiên là đưa state xuống gần nơi dùng (state colocation): tách SearchBar tự giữ text, chỉ báo lên cha khi thật sự cần (ví dụ lúc submit hoặc sau debounce), khi đó gõ phím chỉ render lại SearchBar. Cách thứ hai khi component giữ state phải bao quanh nội dung nặng: truyền phần nặng qua children hoặc prop; element đó do cha tạo ra nên giữ nguyên reference khi component bọc ngoài render lại, và React bỏ qua nó. Hai cách này giảm re-render mà không phải thêm memo/useCallback và lo deps; chỉ khi state buộc phải dùng chung mới cân nhắc memo hoá hoặc store có selector, và luôn kiểm chứng bằng Profiler."}}]}</script>
 </head>
 <body>
 <header class="topbar">

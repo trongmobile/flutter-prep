@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn React Native Junior: Nút &quot;Gọi hotline&quot;, &quot;Mở app đối tác&quot; và &quot;Mở cài đặt để cấp quyền&quot; dùng…</title>
+<title>Nút &quot;Gọi hotline&quot;, &quot;Mở app đối tác&quot; và &quot;Mở cài đặt để cấp quyền&quot; dùng Link… | Phỏng vấn React Native</title>
 <meta name="description" content="Linking.openURL(url) nhờ hệ điều hành mở URL bằng app phù hợp (https:, tel:, mailto: hay scheme riêng) và trả Promise bị reject nếu không có app nào xử lý. c…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/rn-jun-q47.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"React Native","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/junior/"},{"@type":"ListItem","position":5,"name":"Nút \"Gọi hotline\", \"Mở app đối tác\" và \"Mở cài…","item":"https://trongmobile.github.io/flutter-prep/s/rn-jun-q47.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Nút \"Gọi hotline\", \"Mở app đối tác\" và \"Mở cài đặt để cấp quyền\" dùng Linking.openURL. Trên iOS Linking.canOpenURL('someapp://') luôn trả false dù máy đã cài app đó, còn trên Android 11+ thì bấm nút không có gì xảy ra. Vì sao, và bạn xử lý trường hợp không có app nào mở được link thế nào?","acceptedAnswer":{"@type":"Answer","text":"Linking.openURL(url) nhờ hệ điều hành mở URL bằng app phù hợp (https:, tel:, mailto: hay scheme riêng) và trả Promise bị reject nếu không có app nào xử lý. canOpenURL bị giới hạn vì quyền riêng tư: trên iOS, với scheme tuỳ chỉnh bạn phải khai báo trong LSApplicationQueriesSchemes của Info.plist, không thì luôn trả false; trên Android 11 trở lên (package visibility) phải khai báo \u003cqueries> trong AndroidManifest.xml. Code kiểu if (await canOpenURL(url)) openURL(url) vì vậy âm thầm không làm gì trên máy thật. Cách làm ổn hơn là gọi thẳng openURL trong try/catch và có phương án dự phòng (trang web, link tải app trên store, thông báo rõ ràng); chỉ dùng canOpenURL khi cần ẩn hoặc hiện nút, kèm khai báo đầy đủ. Mở trang cài đặt của chính app (cấp lại quyền sau khi người dùng từ chối) dùng Linking.openSettings(). Thêm vài bẫy: tel: không làm gì trên iOS Simulator hoặc thiết bị không có SIM, nên đừng vội kết luận code sai; nội dung ghép vào mailto: hay query string phải qua encodeURIComponent."}}]}</script>
 </head>
 <body>
 <header class="topbar">

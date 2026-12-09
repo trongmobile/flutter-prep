@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Flutter Middle: Khách hàng yêu cầu app hỗ trợ người dùng TalkBack và VoiceOver. Flutter xây…</title>
+<title>Khách hàng yêu cầu app hỗ trợ người dùng TalkBack và VoiceOver. Flutter xâ… | Phỏng vấn Flutter</title>
 <meta name="description" content="Flutter tự sinh semantics tree từ widget: Text, các loại button và TextField đã có nhãn và vai trò sẵn nên trình đọc màn hình đọc được. Chỗ phải bổ sung: ico…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/mid-q25.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Flutter","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/"},{"@type":"ListItem","position":4,"name":"Middle","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/middle/"},{"@type":"ListItem","position":5,"name":"Khách hàng yêu cầu app hỗ trợ người dùng TalkBa…","item":"https://trongmobile.github.io/flutter-prep/s/mid-q25.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Khách hàng yêu cầu app hỗ trợ người dùng TalkBack và VoiceOver. Flutter xây dựng cây accessibility (semantics) thế nào, bạn thêm nhãn và gộp nội dung ra sao, và kiểm tra tự động những gì (vùng chạm, độ tương phản)?","acceptedAnswer":{"@type":"Answer","text":"Flutter tự sinh semantics tree từ widget: Text, các loại button và TextField đã có nhãn và vai trò sẵn nên trình đọc màn hình đọc được. Chỗ phải bổ sung: icon-only button thiếu nhãn (dùng tooltip của IconButton hoặc Semantics(label: ...)), ảnh có ý nghĩa (Image(semanticLabel:)), widget tự vẽ bằng CustomPaint hay GestureDetector (bọc Semantics(button: true, label:, onTap:)), và các trạng thái (selected, toggled, value). MergeSemantics gộp nhiều widget thành một mục đọc (ví dụ nhãn, giá và nút trong một card), ExcludeSemantics ẩn phần trang trí khỏi trình đọc, còn Semantics(liveRegion: true) hoặc SemanticsService.announce để thông báo thay đổi động. Các yêu cầu khác: vùng chạm tối thiểu 48×48 dp trên Android (44×44 pt trên iOS), kMinInteractiveDimension; độ tương phản đủ (WCAG: 4.5:1 cho chữ thường); hỗ trợ tăng cỡ chữ (không đặt chiều cao cố định cho text); không chỉ dùng màu để truyền đạt trạng thái; thứ tự focus hợp lý (FocusTraversalGroup). Kiểm tra tự động trong widget test bằng meetsGuideline(androidTapTargetGuideline), labeledTapTargetGuideline, textContrastGuideline, và vẫn cần thử thủ công bằng TalkBack, VoiceOver vì công cụ chỉ bắt được một phần."}}]}</script>
 </head>
 <body>
 <header class="topbar">

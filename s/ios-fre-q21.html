@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Fresher: UserDefaults phù hợp để lưu gì? Có nên lưu access token hay mật khẩu vào đó kh…</title>
+<title>UserDefaults phù hợp để lưu gì? Có nên lưu access token hay mật khẩu vào đ… | Phỏng vấn iOS</title>
 <meta name="description" content="UserDefaults lưu cặp key–value nhỏ như cài đặt người dùng (ngôn ngữ, dark mode) hay cờ đã xem onboarding. Dữ liệu được ghi thành file plist trong thư mục của…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-fre-q21.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/fresher/"},{"@type":"ListItem","position":5,"name":"UserDefaults phù hợp để lưu gì? Có nên lưu acce…","item":"https://trongmobile.github.io/flutter-prep/s/ios-fre-q21.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"UserDefaults phù hợp để lưu gì? Có nên lưu access token hay mật khẩu vào đó không?","acceptedAnswer":{"@type":"Answer","text":"UserDefaults lưu cặp key–value nhỏ như cài đặt người dùng (ngôn ngữ, dark mode) hay cờ đã xem onboarding. Dữ liệu được ghi thành file plist trong thư mục của app và được nạp vào bộ nhớ khi dùng, nên không hợp với dữ liệu lớn như danh sách sản phẩm hay ảnh. Nó cũng không được bảo vệ như Keychain: ai lấy được file (qua bản backup hay máy jailbreak) là đọc được, nên token và mật khẩu phải lưu trong Keychain. Không cần gọi synchronize() sau khi ghi, tài liệu của Apple ghi rõ method này không cần thiết và không nên dùng."}}]}</script>
 </head>
 <body>
 <header class="topbar">

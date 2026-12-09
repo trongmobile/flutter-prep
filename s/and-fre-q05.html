@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Fresher: List và MutableList trong Kotlin khác nhau thế nào? Các hàm như filter, ma…</title>
+<title>List và MutableList trong Kotlin khác nhau thế nào? Các hàm như filter, ma… | Phỏng vấn Android</title>
 <meta name="description" content="Kotlin tách interface read-only (List, Set, Map) và mutable (MutableList, MutableSet, MutableMap): listOf() trả về List không có add/remove, còn mutableListO…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-fre-q05.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/fresher/"},{"@type":"ListItem","position":5,"name":"List và MutableList trong Kotlin khác nhau thế…","item":"https://trongmobile.github.io/flutter-prep/s/and-fre-q05.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"List và MutableList trong Kotlin khác nhau thế nào? Các hàm như filter, map có sửa list gốc không?","acceptedAnswer":{"@type":"Answer","text":"Kotlin tách interface read-only (List, Set, Map) và mutable (MutableList, MutableSet, MutableMap): listOf() trả về List không có add/remove, còn mutableListOf() cho phép sửa. Read-only nghĩa là không sửa được qua tham chiếu đó, chưa chắc object bên dưới bất biến; thói quen tốt là giữ MutableList private trong class và chỉ expose List ra ngoài. filter, map, sortedBy không đụng vào list gốc mà trả về list mới, nên nối chuỗi gọi rất gọn. Bẫy hay gặp: sort() mới là hàm sắp xếp tại chỗ trên MutableList, còn sorted() trả về list mới và gọi xong không gán lại thì coi như không làm gì."}}]}</script>
 </head>
 <body>
 <header class="topbar">

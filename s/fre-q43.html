@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Flutter Fresher: Một hàng các thẻ tag (chip) bị lỗi tràn ngang khi dùng Row vì có quá nhiều…</title>
+<title>Một hàng các thẻ tag (chip) bị lỗi tràn ngang khi dùng Row vì có quá nhiều… | Phỏng vấn Flutter</title>
 <meta name="description" content="Row xếp các con trên một hàng duy nhất và không tự xuống dòng; nếu tổng chiều rộng vượt quá không gian thì báo lỗi overflow. Wrap xếp các con theo hàng và tự…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/fre-q43.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Flutter","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/fresher/"},{"@type":"ListItem","position":5,"name":"Một hàng các thẻ tag (chip) bị lỗi tràn ngang k…","item":"https://trongmobile.github.io/flutter-prep/s/fre-q43.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Một hàng các thẻ tag (chip) bị lỗi tràn ngang khi dùng Row vì có quá nhiều thẻ. Wrap khác Row thế nào và khi nào dùng?","acceptedAnswer":{"@type":"Answer","text":"Row xếp các con trên một hàng duy nhất và không tự xuống dòng; nếu tổng chiều rộng vượt quá không gian thì báo lỗi overflow. Wrap xếp các con theo hàng và tự xuống dòng khi hết chỗ, nên hợp với danh sách chip, tag, bộ lọc có số lượng và độ dài không biết trước. Khoảng cách chỉnh bằng spacing (giữa các con trên cùng hàng) và runSpacing (giữa các hàng); alignment và runAlignment dùng để căn lề. Wrap không cuộn và không lazy: mọi con được dựng ngay, nên chỉ hợp với số lượng nhỏ (vài chục); danh sách rất dài cần ListView hay GridView.builder. Đổi direction: Axis.vertical để xếp theo cột. Nếu muốn một hàng cuộn ngang thay vì xuống dòng, dùng SingleChildScrollView(scrollDirection: Axis.horizontal, child: Row(...)) hoặc ListView ngang."}}]}</script>
 </head>
 <body>
 <header class="topbar">

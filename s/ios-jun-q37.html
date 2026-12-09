@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Junior: Bạn merge main vào nhánh feature và Git báo conflict ở project.pbxproj, vì bạn…</title>
+<title>Bạn merge main vào nhánh feature và Git báo conflict ở project.pbxproj, vì… | Phỏng vấn iOS</title>
 <meta name="description" content="Mở file và đọc từng khối &lt;&lt;&lt;&lt;&lt;&lt;&lt;/=======/&gt;&gt;&gt;&gt;&gt;&gt;&gt;: khi hai bên cùng thêm file thì thường là các dòng thêm độc lập, nên giữ cả hai phía rồi xoá các dấu conflic…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-jun-q37.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/junior/"},{"@type":"ListItem","position":5,"name":"Bạn merge main vào nhánh feature và Git báo con…","item":"https://trongmobile.github.io/flutter-prep/s/ios-jun-q37.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Bạn merge main vào nhánh feature và Git báo conflict ở project.pbxproj, vì bạn và một đồng nghiệp cùng vừa thêm file mới. Bạn xử lý thế nào, và team làm gì để ít gặp lại?","acceptedAnswer":{"@type":"Answer","text":"Mở file và đọc từng khối \u003c\u003c\u003c\u003c\u003c\u003c\u003c/=======/>>>>>>>: khi hai bên cùng thêm file thì thường là các dòng thêm độc lập, nên giữ cả hai phía rồi xoá các dấu conflict, đừng chọn đại một bên vì sẽ làm mất file của đồng nghiệp hoặc của mình. Sau đó mở project bằng Xcode, build và kiểm tra file của cả hai vẫn nằm đúng target; nếu Xcode không mở được project hoặc thiếu file thì làm lại merge cẩn thận. Chỗ nào không chắc thì nhắn đồng nghiệp ngồi xem cùng thay vì đoán. Để giảm conflict: chia code thành Swift Package local (thêm file vào package không đụng pbxproj), dùng XcodeGen hay Tuist sinh project từ file khai báo, hoặc dùng nhóm thư mục đồng bộ (synchronized folders) từ Xcode 16 để project không còn liệt kê từng file. Ngoài ra merge hoặc rebase main thường xuyên, giữ PR nhỏ, và không commit xcuserdata hay DerivedData."}}]}</script>
 </head>
 <body>
 <header class="topbar">

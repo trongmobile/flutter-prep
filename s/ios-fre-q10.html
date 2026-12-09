@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Fresher: Kể các method vòng đời chính của UIViewController. Gọi API lấy dữ liệu nên đặt…</title>
+<title>Kể các method vòng đời chính của UIViewController. Gọi API lấy dữ liệu nên… | Phỏng vấn iOS</title>
 <meta name="description" content="Thứ tự chính: viewDidLoad (view đã được load, chỉ gọi một lần) → viewWillAppear → viewDidAppear mỗi lần màn hình hiện ra, và viewWillDisappear → viewDidDisap…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-fre-q10.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/fresher/"},{"@type":"ListItem","position":5,"name":"Kể các method vòng đời chính của UIViewControll…","item":"https://trongmobile.github.io/flutter-prep/s/ios-fre-q10.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Kể các method vòng đời chính của UIViewController. Gọi API lấy dữ liệu nên đặt ở viewDidLoad hay viewWillAppear?","acceptedAnswer":{"@type":"Answer","text":"Thứ tự chính: viewDidLoad (view đã được load, chỉ gọi một lần) → viewWillAppear → viewDidAppear mỗi lần màn hình hiện ra, và viewWillDisappear → viewDidDisappear khi bị che hoặc rời đi; override thì nhớ gọi super. viewDidLoad hợp để setup một lần và gọi API lần đầu. viewWillAppear chạy lại mỗi lần quay về màn hình (ví dụ pop từ màn chi tiết), hợp để làm mới dữ liệu có thể đã đổi, nhưng đặt API nặng ở đây thì mỗi lần quay lại đều gọi lại. Bẫy: từ iOS 13 modal mặc định hiện dạng sheet, khi sheet đóng thì màn hình bên dưới không được gọi lại viewWillAppear."}}]}</script>
 </head>
 <body>
 <header class="topbar">

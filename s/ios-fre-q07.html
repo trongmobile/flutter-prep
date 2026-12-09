@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Fresher: Swift xử lý lỗi bằng throws, do/catch, try? và try! như thế nào? Khi nào dùng…</title>
+<title>Swift xử lý lỗi bằng throws, do/catch, try? và try! như thế nào? Khi nào d… | Phỏng vấn iOS</title>
 <meta name="description" content="Hàm có thể ném lỗi được đánh dấu throws, lỗi là giá trị của kiểu conform protocol Error (thường là enum). Khi gọi phải viết try và đặt trong do/catch để xử l…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-fre-q07.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/fresher/"},{"@type":"ListItem","position":5,"name":"Swift xử lý lỗi bằng throws, do/catch, try? và…","item":"https://trongmobile.github.io/flutter-prep/s/ios-fre-q07.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Swift xử lý lỗi bằng throws, do/catch, try? và try! như thế nào? Khi nào dùng try??","acceptedAnswer":{"@type":"Answer","text":"Hàm có thể ném lỗi được đánh dấu throws, lỗi là giá trị của kiểu conform protocol Error (thường là enum). Khi gọi phải viết try và đặt trong do/catch để xử lý, hoặc để lỗi lan tiếp ra ngoài nếu hàm hiện tại cũng throws. try? đổi kết quả thành Optional, có lỗi thì nhận nil, hợp khi không cần biết lý do lỗi; try! crash nếu có lỗi nên rất hạn chế dùng. Bẫy hay gặp là lạm dụng try? khiến lỗi bị nuốt mất, lúc debug không biết vì sao dữ liệu rỗng."}}]}</script>
 </head>
 <body>
 <header class="topbar">

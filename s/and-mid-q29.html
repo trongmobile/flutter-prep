@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Middle: Hai Fragment trong cùng một flow cần chia sẻ danh sách sản phẩm đã chọn, và…</title>
+<title>Hai Fragment trong cùng một flow cần chia sẻ danh sách sản phẩm đã chọn, v… | Phỏng vấn Android</title>
 <meta name="description" content="ViewModel sống theo ViewModelStoreOwner sở hữu nó và chỉ bị xoá khi owner bị huỷ thật, không phải khi xoay màn hình. Scope Fragment (by viewModels()) dành ch…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-mid-q29.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Middle","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/middle/"},{"@type":"ListItem","position":5,"name":"Hai Fragment trong cùng một flow cần chia sẻ da…","item":"https://trongmobile.github.io/flutter-prep/s/and-mid-q29.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Hai Fragment trong cùng một flow cần chia sẻ danh sách sản phẩm đã chọn, và một ViewModel cần productId lúc khởi tạo mà bạn không biết truyền thế nào. ViewModel có những phạm vi nào (Activity, Fragment, nav graph), và truyền tham số bằng SavedStateHandle hay Factory?","acceptedAnswer":{"@type":"Answer","text":"ViewModel sống theo ViewModelStoreOwner sở hữu nó và chỉ bị xoá khi owner bị huỷ thật, không phải khi xoay màn hình. Scope Fragment (by viewModels()) dành cho state riêng của một màn; scope Activity (by activityViewModels()) để chia sẻ giữa các Fragment nhưng sống quá lâu và dễ lẫn state của các flow khác nhau trong cùng Activity; scope nav graph (hiltNavGraphViewModels(R.id.checkout_graph), hoặc getBackStackEntry trong Compose) hợp nhất cho một flow nhiều màn như checkout, vì nó sống đến khi rời graph. Đừng giữ View, Context hay Activity bên trong ViewModel. Về tham số: argument của destination tự có trong SavedStateHandle, nên với Hilt ViewModel chỉ cần savedStateHandle[\"productId\"] (hoặc toRoute\u003cT>() với type-safe navigation), và giá trị này còn sống qua process death. Tham số không nằm trong arguments (cấu hình, object phức tạp) thì dùng @AssistedInject/assisted factory hoặc tự viết ViewModelProvider.Factory (viewModelFactory { initializer { ... } }). Đừng khởi tạo ViewModel bằng constructor trực tiếp (MyViewModel(...)), vì khi đó nó không gắn với store và bị tạo lại mỗi lần."}}]}</script>
 </head>
 <body>
 <header class="topbar">

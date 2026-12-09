@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Fresher: Android có những cách lưu dữ liệu cục bộ nào? Bạn chọn thế nào giữa DataSt…</title>
+<title>Android có những cách lưu dữ liệu cục bộ nào? Bạn chọn thế nào giữa DataSt… | Phỏng vấn Android</title>
 <meta name="description" content="Chọn theo hình dạng dữ liệu. Cặp key-value nhỏ như cài đặt, cờ đã xem onboarding, theme: dùng Preferences DataStore thay cho SharedPreferences, vì nó bất đồn…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-fre-q41.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/fresher/"},{"@type":"ListItem","position":5,"name":"Android có những cách lưu dữ liệu cục bộ nào? B…","item":"https://trongmobile.github.io/flutter-prep/s/and-fre-q41.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Android có những cách lưu dữ liệu cục bộ nào? Bạn chọn thế nào giữa DataStore, file và Room (SQLite) cho ba trường hợp: cài đặt giao diện, ảnh/báo cáo tải về, danh sách đơn hàng?","acceptedAnswer":{"@type":"Answer","text":"Chọn theo hình dạng dữ liệu. Cặp key-value nhỏ như cài đặt, cờ đã xem onboarding, theme: dùng Preferences DataStore thay cho SharedPreferences, vì nó bất đồng bộ, đọc bằng Flow và ghi trong transaction, không chặn main thread. Dữ liệu dạng file (ảnh, PDF, JSON lớn): ghi vào internal storage (filesDir) hoặc cacheDir cho dữ liệu có thể tải lại, vì hệ thống được phép xoá cache khi thiếu bộ nhớ. Dữ liệu có cấu trúc, nhiều bản ghi, cần lọc, sắp xếp, join, phân trang hoặc dùng offline: dùng Room (lớp trừu tượng trên SQLite) với SQL được kiểm tra lúc compile và trả về Flow. Bẫy thường gặp: nhét cả danh sách lớn vào SharedPreferences/DataStore dưới dạng chuỗi JSON (phải đọc và ghi lại cả khối, không truy vấn được), hoặc ngược lại dùng cả database chỉ để lưu một cờ true/false. Dữ liệu trong bộ nhớ trong của app bị xoá khi gỡ app hoặc Clear data, còn token và mật khẩu thì không lưu dạng plain text."}}]}</script>
 </head>
 <body>
 <header class="topbar">

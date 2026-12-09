@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Middle: Vì sao nhiều codebase viết stateIn(viewModelScope, SharingStarted.WhileSubs…</title>
+<title>Vì sao nhiều codebase viết stateIn(viewModelScope, SharingStarted.WhileSub… | Phỏng vấn Android</title>
 <meta name="description" content="stateIn biến một Flow cold (vd. query Room) thành StateFlow hot dùng chung cho mọi collector, kèm giá trị khởi tạo để UI luôn có gì đó để vẽ. WhileSubscribed…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-mid-q04.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Middle","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/middle/"},{"@type":"ListItem","position":5,"name":"Vì sao nhiều codebase viết stateIn(viewModelSco…","item":"https://trongmobile.github.io/flutter-prep/s/and-mid-q04.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Vì sao nhiều codebase viết stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), UiState.Loading)? Con số 5000 có ý nghĩa gì, và so với Eagerly/Lazily thì sao?","acceptedAnswer":{"@type":"Answer","text":"stateIn biến một Flow cold (vd. query Room) thành StateFlow hot dùng chung cho mọi collector, kèm giá trị khởi tạo để UI luôn có gì đó để vẽ. WhileSubscribed(5_000) chỉ chạy upstream khi có ít nhất một collector; khi collector cuối cùng rời đi, nó chờ thêm 5 giây rồi mới dừng upstream. Khi xoay màn hình, UI cũ ngừng collect và UI mới collect lại chỉ sau vài trăm ms nên upstream không bị khởi động lại; còn khi app nằm background lâu, upstream dừng hẳn để không giữ query, listener hay kết nối vô ích. Eagerly chạy ngay và chỉ dừng khi scope bị huỷ; Lazily bắt đầu ở collector đầu tiên rồi cũng chạy mãi, nên dễ tốn tài nguyên khi UI không hiển thị."}}]}</script>
 </head>
 <body>
 <header class="topbar">

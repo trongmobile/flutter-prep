@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Flutter Junior: Dùng package http, khi server trả 404 hoặc 500 thì http.get có ném exceptio…</title>
+<title>Dùng package http, khi server trả 404 hoặc 500 thì http.get có ném excepti… | Phỏng vấn Flutter</title>
 <meta name="description" content="Không. http chỉ ném lỗi khi có sự cố ở tầng kết nối (mất mạng, không phân giải được tên miền…), còn mọi HTTP status đều trả về Response bình thường, nên phải…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/jun-q26.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Flutter","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/junior/"},{"@type":"ListItem","position":5,"name":"Dùng package http, khi server trả 404 hoặc 500…","item":"https://trongmobile.github.io/flutter-prep/s/jun-q26.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Dùng package http, khi server trả 404 hoặc 500 thì http.get có ném exception không? Nên xử lý thế nào?","acceptedAnswer":{"@type":"Answer","text":"Không. http chỉ ném lỗi khi có sự cố ở tầng kết nối (mất mạng, không phân giải được tên miền…), còn mọi HTTP status đều trả về Response bình thường, nên phải tự kiểm tra response.statusCode trước khi jsonDecode body. Thường gom việc này vào một lớp API client: 2xx thì parse, còn lại ném một exception tự định nghĩa (ví dụ ApiException) chứa status và message để UI hiển thị phù hợp. Ngược lại, dio mặc định coi status ngoài 2xx là lỗi và ném DioException, có thể đổi qua validateStatus."}}]}</script>
 </head>
 <body>
 <header class="topbar">

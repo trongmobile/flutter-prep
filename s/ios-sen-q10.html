@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Senior: App có hơn 30 dev cùng làm trên một target khổng lồ, build sạch mất hơn 10 phút…</title>
+<title>App có hơn 30 dev cùng làm trên một target khổng lồ, build sạch mất hơn 10… | Phỏng vấn iOS</title>
 <meta name="description" content="Tôi bắt đầu bằng số liệu: thời gian clean build, incremental build sau khi sửa một file hay đụng tới (Build Timeline của Xcode, log build trên CI) và số conf…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-sen-q10.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Senior","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/senior/"},{"@type":"ListItem","position":5,"name":"App có hơn 30 dev cùng làm trên một target khổn…","item":"https://trongmobile.github.io/flutter-prep/s/ios-sen-q10.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"App có hơn 30 dev cùng làm trên một target khổng lồ, build sạch mất hơn 10 phút và conflict liên tục. Bạn lập lộ trình tách module thế nào để không phải dừng làm tính năng, và đo hiệu quả ra sao?","acceptedAnswer":{"@type":"Answer","text":"Tôi bắt đầu bằng số liệu: thời gian clean build, incremental build sau khi sửa một file hay đụng tới (Build Timeline của Xcode, log build trên CI) và số conflict theo thư mục, để có baseline và biết chỗ nào đau nhất. Sau đó tách dần từ dưới lên thay vì big bang: trước là phần lá ít phụ thuộc như Networking, DesignSystem, Analytics, rồi mới tới từng feature; mỗi bước là một PR nhỏ merge được ngay, app vẫn chạy bình thường suốt quá trình. Quy tắc phụ thuộc (feature không import feature, chỉ đi qua module interface) được ghi thành tài liệu và kiểm tra tự động trên CI để graph không mục dần. Mỗi module có owner qua CODEOWNERS và demo app riêng để dev làm UI mà không cần build cả app. Sau mỗi giai đoạn so lại với baseline; build time không giảm thì xem lại ranh giới module thay vì tiếp tục chia nhỏ."}}]}</script>
 </head>
 <body>
 <header class="topbar">

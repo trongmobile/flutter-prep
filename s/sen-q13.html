@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Flutter Senior: App cần đồng bộ dữ liệu và nhận thông báo khi đang ở background trên cả iOS…</title>
+<title>App cần đồng bộ dữ liệu và nhận thông báo khi đang ở background trên cả iO… | Phỏng vấn Flutter</title>
 <meta name="description" content="Cả hai OS đều không đảm bảo app được chạy nền đúng lúc: Android có Doze, App Standby Buckets, periodic work của WorkManager tối thiểu 15 phút và có thể bị tr…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/sen-q13.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Flutter","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/"},{"@type":"ListItem","position":4,"name":"Senior","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/senior/"},{"@type":"ListItem","position":5,"name":"App cần đồng bộ dữ liệu và nhận thông báo khi đ…","item":"https://trongmobile.github.io/flutter-prep/s/sen-q13.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"App cần đồng bộ dữ liệu và nhận thông báo khi đang ở background trên cả iOS và Android. Những giới hạn nào của hệ điều hành ảnh hưởng đến thiết kế?","acceptedAnswer":{"@type":"Answer","text":"Cả hai OS đều không đảm bảo app được chạy nền đúng lúc: Android có Doze, App Standby Buckets, periodic work của WorkManager tối thiểu 15 phút và có thể bị trì hoãn; iOS chỉ chạy BGAppRefreshTask/BGProcessingTask khi hệ thống quyết định, còn silent push (content-available) bị throttle và không đánh thức app mà user đã force-quit. Vì vậy tôi thiết kế để dữ liệu vẫn đúng khi không có tác vụ nền nào chạy: server là nguồn sự thật, app luôn sync phần chênh lệch khi mở lại, background chỉ là tối ưu. Thông báo quan trọng gửi dạng push hiển thị (alert) chứ không dựa vào silent push để tự tạo local notification; cần chỉnh nội dung trước khi hiện trên iOS (giải mã, tải ảnh) thì dùng Notification Service Extension. Phía Flutter, handler nền của firebase_messaging chạy trong isolate riêng, phải là hàm top-level có @pragma('vm:entry-point') và không được đụng vào UI hay state của isolate chính."}}]}</script>
 </head>
 <body>
 <header class="topbar">

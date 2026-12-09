@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Fresher: Trong Navigation Compose, NavHost, NavController và nav graph là gì? navig…</title>
+<title>Trong Navigation Compose, NavHost, NavController và nav graph là gì? navig… | Phỏng vấn Android</title>
 <meta name="description" content="Navigation Component quản lý việc chuyển màn trong app. Nav graph là tập các destination (màn hình) cùng đường đi giữa chúng: với Fragment là file XML, với C…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-fre-q47.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/fresher/"},{"@type":"ListItem","position":5,"name":"Trong Navigation Compose, NavHost, NavControlle…","item":"https://trongmobile.github.io/flutter-prep/s/and-fre-q47.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Trong Navigation Compose, NavHost, NavController và nav graph là gì? navigate và popBackStack làm việc với back stack thế nào, và làm sao để bấm Back sau khi đăng nhập không quay lại màn login?","acceptedAnswer":{"@type":"Answer","text":"Navigation Component quản lý việc chuyển màn trong app. Nav graph là tập các destination (màn hình) cùng đường đi giữa chúng: với Fragment là file XML, với Compose là các khối composable(\"route\") { ... } khai báo trong NavHost. NavHost là vùng chứa hiển thị destination hiện tại và cần một startDestination; NavController (tạo bằng rememberNavController()) là bộ điều khiển. navigate(\"detail/42\") đẩy một destination mới lên back stack; bấm Back hoặc gọi popBackStack() bỏ destination trên cùng để quay về màn trước (hàm trả về false nếu không còn gì để bỏ). Muốn bỏ luôn các màn phía sau khi đi tiếp, dùng popUpTo(...) trong navigate, với inclusive = true thì xoá cả điểm mốc: đây là cách chuẩn khi chuyển từ login sang home. Bẫy: truyền NavController xuống từng composable con làm khó test và dễ gọi sai chỗ, nên truyền callback như onItemClick và để chỉ NavHost biết tới controller; route chỉ nên mang id, rồi màn đích tự tải dữ liệu thay vì nhét cả object lớn vào route."}}]}</script>
 </head>
 <body>
 <header class="topbar">

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Junior: Màn danh sách đơn hàng SwiftUI cần kéo để làm mới, ô tìm kiếm trên thanh điều h…</title>
+<title>Màn danh sách đơn hàng SwiftUI cần kéo để làm mới, ô tìm kiếm trên thanh đ… | Phỏng vấn iOS</title>
 <meta name="description" content=".refreshable { await vm.reload() } gắn vào List (hoặc ScrollView): closure là async và SwiftUI giữ spinner cho tới khi nó return, nên phải await đúng việc tả…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-jun-q46.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/junior/"},{"@type":"ListItem","position":5,"name":"Màn danh sách đơn hàng SwiftUI cần kéo để làm m…","item":"https://trongmobile.github.io/flutter-prep/s/ios-jun-q46.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Màn danh sách đơn hàng SwiftUI cần kéo để làm mới, ô tìm kiếm trên thanh điều hướng và vuốt dòng để xoá. Bạn dùng .refreshable, .searchable, .swipeActions thế nào, và vì sao spinner của pull-to-refresh hay quay mãi hoặc biến mất quá sớm?","acceptedAnswer":{"@type":"Answer","text":".refreshable { await vm.reload() } gắn vào List (hoặc ScrollView): closure là async và SwiftUI giữ spinner cho tới khi nó return, nên phải await đúng việc tải. Nếu bên trong chỉ Task { await load() } (fire-and-forget) thì closure return ngay và spinner tắt sớm; ngược lại hàm không có timeout mà treo thì spinner quay mãi. Task này bị huỷ khi view biến mất, nên URLSession có thể ném URLError.cancelled, hãy bỏ qua thay vì hiện lỗi. .searchable(text: $query) phải nằm trong NavigationStack (đặt ngoài thì không có ô tìm kiếm); đừng gọi API mỗi lần gõ, dùng .task(id: query) với Task.sleep ngắn làm debounce, vì task cũ tự bị huỷ khi query đổi; view con đọc @Environment(\\.isSearching) để biết đang tìm. .swipeActions gắn lên từng dòng bên trong List, chứa các Button; role: .destructive cho màu đỏ và animation xoá, nhưng bạn vẫn phải xoá thật khỏi data source, nếu không dòng sẽ hiện lại. .swipeActions chỉ chạy trong List, không có tác dụng trong LazyVStack."}}]}</script>
 </head>
 <body>
 <header class="topbar">

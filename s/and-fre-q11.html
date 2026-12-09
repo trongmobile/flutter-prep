@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Fresher: Checked exception và unchecked exception khác nhau thế nào? Gọi một hàm Ja…</title>
+<title>Checked exception và unchecked exception khác nhau thế nào? Gọi một hàm Ja… | Phỏng vấn Android</title>
 <meta name="description" content="Checked exception là lớp con của Exception nhưng không thuộc nhánh RuntimeException (ví dụ IOException); compiler Java bắt buộc phải try/catch hoặc khai báo…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-fre-q11.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/fresher/"},{"@type":"ListItem","position":5,"name":"Checked exception và unchecked exception khác n…","item":"https://trongmobile.github.io/flutter-prep/s/and-fre-q11.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Checked exception và unchecked exception khác nhau thế nào? Gọi một hàm Java ném IOException từ Kotlin thì cần lưu ý gì?","acceptedAnswer":{"@type":"Answer","text":"Checked exception là lớp con của Exception nhưng không thuộc nhánh RuntimeException (ví dụ IOException); compiler Java bắt buộc phải try/catch hoặc khai báo throws. Unchecked exception là RuntimeException và các lớp con (NullPointerException, IllegalArgumentException, IndexOutOfBoundsException), thường do lỗi lập trình nên không bắt buộc xử lý; Error như OutOfMemoryError cũng không bị kiểm tra. Kotlin không có checked exception, nên khi gọi API Java ném IOException compiler không nhắc gì, bạn phải tự nhớ bắt lỗi nếu không muốn app crash. Ngược lại, hàm Kotlin muốn code Java bắt buộc xử lý exception thì gắn @Throws(IOException::class)."}}]}</script>
 </head>
 <body>
 <header class="topbar">

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Junior: Màn danh sách SwiftUI có @State var selected: Product? và @State var showDetail…</title>
+<title>Màn danh sách SwiftUI có @State var selected: Product? và @State var showD… | Phỏng vấn iOS</title>
 <meta name="description" content="Cách trên tách một ý (đang xem sản phẩm nào) thành hai state độc lập: chỉ cần quên gán, gán sai thứ tự, hoặc đóng sheet mà selected vẫn giữ giá trị cũ là hai…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-jun-q34.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/junior/"},{"@type":"ListItem","position":5,"name":"Màn danh sách SwiftUI có @State var selected: P…","item":"https://trongmobile.github.io/flutter-prep/s/ios-jun-q34.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Màn danh sách SwiftUI có @State var selected: Product? và @State var showDetail = false; bấm một dòng thì gán selected = product; showDetail = true, còn sheet viết .sheet(isPresented: $showDetail) { DetailView(product: selected!) }. Thỉnh thoảng sheet hiện sản phẩm cũ hoặc crash vì nil. Vì sao, và .sheet(item:) giải quyết thế nào?","acceptedAnswer":{"@type":"Answer","text":"Cách trên tách một ý (đang xem sản phẩm nào) thành hai state độc lập: chỉ cần quên gán, gán sai thứ tự, hoặc đóng sheet mà selected vẫn giữ giá trị cũ là hai state lệch nhau, và selected! gặp nil thì crash. .sheet(item: $selected) dùng một nguồn duy nhất: selected khác nil thì sheet hiện, và closure nhận luôn product đã unwrap nên không cần force unwrap. Khi sheet đóng, dù bấm nút hay vuốt xuống, SwiftUI tự gán selected về nil nên không còn trạng thái thừa. Kiểu dữ liệu phải conform Identifiable. Mẫu này áp dụng tương tự cho fullScreenCover(item:). Nguyên tắc chung là biểu diễn trạng thái bằng một giá trị optional (nil nghĩa là không hiện) thay vì một cờ Bool kèm dữ liệu rời."}}]}</script>
 </head>
 <body>
 <header class="topbar">

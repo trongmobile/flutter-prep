@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Fresher: init trong Swift hoạt động thế nào? Struct và class khác nhau ra sao về khởi t…</title>
+<title>init trong Swift hoạt động thế nào? Struct và class khác nhau ra sao về kh… | Phỏng vấn iOS</title>
 <meta name="description" content="Quy tắc cốt lõi: mọi stored property phải có giá trị trước khi instance được dùng (riêng var kiểu Optional tự mang giá trị nil). Struct được cấp sẵn memberwi…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-fre-q28.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/fresher/"},{"@type":"ListItem","position":5,"name":"init trong Swift hoạt động thế nào? Struct và c…","item":"https://trongmobile.github.io/flutter-prep/s/ios-fre-q28.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"init trong Swift hoạt động thế nào? Struct và class khác nhau ra sao về khởi tạo, và convenience init dùng để làm gì?","acceptedAnswer":{"@type":"Answer","text":"Quy tắc cốt lõi: mọi stored property phải có giá trị trước khi instance được dùng (riêng var kiểu Optional tự mang giá trị nil). Struct được cấp sẵn memberwise initializer, ví dụ Point(x: 3) khi các property có giá trị mặc định; nếu tự viết init ngay trong thân struct thì mất memberwise init (viết trong extension thì vẫn giữ). Class không có memberwise init nên phải tự viết. Designated init là init chính: nó phải khởi tạo mọi property của chính class đó rồi mới gọi super.init của lớp cha, sau bước này mới được dùng self hay sửa property thừa kế. convenience init là init phụ, bắt buộc gọi một init khác của cùng class (self.init(...)), thường chỉ để cung cấp giá trị mặc định. init? là failable init, trả về nil khi dữ liệu không hợp lệ. required init buộc lớp con phải cài lại, như init?(coder:) của UIView."}}]}</script>
 </head>
 <body>
 <header class="topbar">

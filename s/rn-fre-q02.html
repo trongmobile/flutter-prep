@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn React Native Fresher: Closure là gì? Cho một ví dụ closure bạn gặp khi viết code thực tế.</title>
+<title>Closure là gì? Cho một ví dụ closure bạn gặp khi viết code thực tế. | Phỏng vấn React Native</title>
 <meta name="description" content="Closure là khi một hàm ghi nhớ và truy cập được các biến của scope nơi nó được tạo, kể cả khi hàm bên ngoài đã chạy xong. Ví dụ createCounter trả về một hàm…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/rn-fre-q02.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"React Native","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/fresher/"},{"@type":"ListItem","position":5,"name":"Closure là gì? Cho một ví dụ closure bạn gặp kh…","item":"https://trongmobile.github.io/flutter-prep/s/rn-fre-q02.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Closure là gì? Cho một ví dụ closure bạn gặp khi viết code thực tế.","acceptedAnswer":{"@type":"Answer","text":"Closure là khi một hàm ghi nhớ và truy cập được các biến của scope nơi nó được tạo, kể cả khi hàm bên ngoài đã chạy xong. Ví dụ createCounter trả về một hàm vẫn giữ được biến count; mỗi lần gọi createCounter lại tạo ra một closure với count riêng. Ứng dụng thực tế: giấu dữ liệu private, tạo hàm cấu hình sẵn (factory), viết debounce. Trong React, mỗi event handler khai báo trong component cũng là closure: nó nhìn thấy props và state của đúng lần render đã tạo ra nó. Bẫy kinh điển là dùng var trong vòng for với callback chạy sau: mọi callback dùng chung một biến, nên hãy dùng let."}}]}</script>
 </head>
 <body>
 <header class="topbar">

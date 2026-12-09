@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Junior: Một dev bọc try { viewModelScope.launch { api.load() } } catch (e: Exceptio…</title>
+<title>Một dev bọc try { viewModelScope.launch { api.load() } } catch (e: Excepti… | Phỏng vấn Android</title>
 <meta name="description" content="launch chỉ khởi động coroutine rồi trả về Job ngay, nên khi khối try kết thúc thì coroutine còn chưa chạy tới api.load(); lỗi ném sau đó nằm ngoài try. Excep…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-jun-q39.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/junior/"},{"@type":"ListItem","position":5,"name":"Một dev bọc try { viewModelScope.launch { api.l…","item":"https://trongmobile.github.io/flutter-prep/s/and-jun-q39.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Một dev bọc try { viewModelScope.launch { api.load() } } catch (e: Exception) { ... } nhưng khi API lỗi app vẫn crash. Vì sao try/catch bên ngoài launch không bắt được lỗi, nên đặt nó ở đâu, và launch, async, CoroutineExceptionHandler xử lý exception khác nhau thế nào?","acceptedAnswer":{"@type":"Answer","text":"launch chỉ khởi động coroutine rồi trả về Job ngay, nên khi khối try kết thúc thì coroutine còn chưa chạy tới api.load(); lỗi ném sau đó nằm ngoài try. Exception trong launch không được ném lại cho nơi gọi mà lan lên Job cha, rồi tới CoroutineExceptionHandler hoặc handler mặc định của thread, nên app crash. Cách đúng là đặt try/catch bên trong coroutine, quanh lời gọi suspend, và bắt đúng loại lỗi (IOException, HttpException); nếu bắt Exception rộng thì phải ném lại CancellationException, không thì tín hiệu huỷ bị nuốt. async khác launch: lỗi được giữ trong Deferred và ném ra ở await(). Nhưng async là con của scope nên lỗi vẫn huỷ scope cha ngay, chỉ bọc await() bằng try/catch thì chưa đủ; hãy bọc cả coroutineScope { } chứa async, vì coroutineScope ném lại lỗi cho nơi gọi. CoroutineExceptionHandler chỉ là lưới an toàn cuối cùng để log hoặc báo lỗi, không làm coroutine chạy tiếp, và chỉ có tác dụng khi gắn vào coroutine gốc (như viewModelScope.launch(handler)); gắn vào launch con hoặc vào async thì bị bỏ qua."}}]}</script>
 </head>
 <body>
 <header class="topbar">

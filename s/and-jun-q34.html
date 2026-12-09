@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Junior: Đồng nghiệp hardcode một API key trong code rồi commit lên Git. Có những rủ…</title>
+<title>Đồng nghiệp hardcode một API key trong code rồi commit lên Git. Có những r… | Phỏng vấn Android</title>
 <meta name="description" content="Rủi ro có hai tầng. Trên Git, key nằm vĩnh viễn trong lịch sử commit (xoá ở commit sau không đủ), ai đọc được repo đều thấy, nên việc đầu tiên là thu hồi hoặ…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-jun-q34.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/junior/"},{"@type":"ListItem","position":5,"name":"Đồng nghiệp hardcode một API key trong code rồi…","item":"https://trongmobile.github.io/flutter-prep/s/and-jun-q34.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Đồng nghiệp hardcode một API key trong code rồi commit lên Git. Có những rủi ro gì, bạn xử lý ngay và về lâu dài thế nào? Đưa key vào BuildConfig có an toàn không?","acceptedAnswer":{"@type":"Answer","text":"Rủi ro có hai tầng. Trên Git, key nằm vĩnh viễn trong lịch sử commit (xoá ở commit sau không đủ), ai đọc được repo đều thấy, nên việc đầu tiên là thu hồi hoặc rotate key ở nhà cung cấp rồi mới dọn code. Trong APK, ai tải app về cũng giải nén và đọc được chuỗi bằng jadx hay apktool; R8 chỉ đổi tên class/method chứ không mã hoá chuỗi hằng. Đưa key vào local.properties (đã .gitignore) hoặc biến môi trường của CI rồi sinh buildConfigField giúp key không nằm trong repo, nhưng key vẫn nằm trong APK nên chỉ giải quyết được vấn đề Git. Vì vậy phải phân loại: key vốn dành cho client (như Google Maps) thì giới hạn theo package name và chữ ký SHA-1 ở console nhà cung cấp; secret thật (khoá server, key trả phí theo lượt gọi, quyền ghi dữ liệu) không bao giờ để trong app mà gọi qua backend của bạn. Bật thêm secret scanning cho repo để bắt sớm lần sau."}}]}</script>
 </head>
 <body>
 <header class="topbar">

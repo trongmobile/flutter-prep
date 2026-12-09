@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Middle: Form nhập liệu bị mất hết text đã gõ mỗi khi bật/tắt trạng thái loading, dù tex…</title>
+<title>Form nhập liệu bị mất hết text đã gõ mỗi khi bật/tắt trạng thái loading, d… | Phỏng vấn iOS</title>
 <meta name="description" content="SwiftUI gắn @State với identity của view chứ không gắn với struct view. Identity gồm structural identity (vị trí trong cây, mỗi nhánh if/else là một vị trí k…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-mid-q09.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Middle","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/middle/"},{"@type":"ListItem","position":5,"name":"Form nhập liệu bị mất hết text đã gõ mỗi khi bậ…","item":"https://trongmobile.github.io/flutter-prep/s/ios-mid-q09.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Form nhập liệu bị mất hết text đã gõ mỗi khi bật/tắt trạng thái loading, dù text nằm trong @State của view con. Nguyên nhân liên quan tới identity của view là gì, và sửa thế nào?","acceptedAnswer":{"@type":"Answer","text":"SwiftUI gắn @State với identity của view chứ không gắn với struct view. Identity gồm structural identity (vị trí trong cây, mỗi nhánh if/else là một vị trí khác nhau) và explicit identity (id trong ForEach, modifier .id(...)). Nếu viết if isLoading { FormView().disabled(true) } else { FormView() } thì khi đổi nhánh, SwiftUI coi đó là hai view khác nhau, huỷ view cũ cùng state của nó rồi tạo view mới. Cách sửa là giữ một view duy nhất và thay đổi bằng modifier (.disabled(isLoading), .opacity, .overlay) thay vì rẽ nhánh. Ngược lại, khi muốn chủ động reset state (đổi user, đổi sản phẩm), gắn .id(product.id) để SwiftUI tạo view mới; đừng dùng .id(UUID()) vì view sẽ bị tạo lại ở mỗi lần render."}}]}</script>
 </head>
 <body>
 <header class="topbar">

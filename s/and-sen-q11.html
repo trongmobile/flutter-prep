@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Senior: Bản release parse JSON ra object toàn field null rồi crash, trong khi bản d…</title>
+<title>Bản release parse JSON ra object toàn field null rồi crash, trong khi bản… | Phỏng vấn Android</title>
 <meta name="description" content="R8 vừa shrink (xoá code không reachable), vừa obfuscate (đổi tên), vừa optimize, và nó chỉ nhìn thấy những gì được tham chiếu tĩnh. Thư viện dựa vào reflecti…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-sen-q11.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Senior","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/senior/"},{"@type":"ListItem","position":5,"name":"Bản release parse JSON ra object toàn field nul…","item":"https://trongmobile.github.io/flutter-prep/s/and-sen-q11.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Bản release parse JSON ra object toàn field null rồi crash, trong khi bản debug chạy bình thường. Bạn nghi R8 — điều tra và xử lý thế nào?","acceptedAnswer":{"@type":"Answer","text":"R8 vừa shrink (xoá code không reachable), vừa obfuscate (đổi tên), vừa optimize, và nó chỉ nhìn thấy những gì được tham chiếu tĩnh. Thư viện dựa vào reflection như Gson đọc field theo tên, nên khi field bị đổi tên thì JSON không map được; R8 còn có thể thấy field không bao giờ được gán trong code và coi nó luôn mang giá trị mặc định. Điều tra: tái hiện bằng bản build có isMinifyEnabled = true, retrace stack trace bằng mapping.txt, xem usage.txt để biết R8 đã xoá gì. Xử lý: thêm keep rule hẹp nhất có thể cho model hoặc dùng @Keep; tốt hơn là chuyển sang thư viện sinh code như kotlinx.serialization hay Moshi codegen để không phụ thuộc reflection. Tránh keep cả package hay -dontobfuscate; và nhớ R8 full mode (mặc định từ AGP 8.0) tối ưu mạnh hơn, nên rule từng đủ với ProGuard có thể không còn đủ."}}]}</script>
 </head>
 <body>
 <header class="topbar">

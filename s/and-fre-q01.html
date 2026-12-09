@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Fresher: val và var khác nhau thế nào? Khai báo val list = mutableListOf(1, 2) rồi…</title>
+<title>val và var khác nhau thế nào? Khai báo val list = mutableListOf(1, 2) rồi… | Phỏng vấn Android</title>
 <meta name="description" content="var là biến gán lại được, còn val là tham chiếu chỉ gán một lần (read-only), tương tự final trong Java. val chỉ khoá tham chiếu chứ không khoá object nó trỏ…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-fre-q01.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/fresher/"},{"@type":"ListItem","position":5,"name":"val và var khác nhau thế nào? Khai báo val list…","item":"https://trongmobile.github.io/flutter-prep/s/and-fre-q01.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"val và var khác nhau thế nào? Khai báo val list = mutableListOf(1, 2) rồi gọi list.add(3) có được không?","acceptedAnswer":{"@type":"Answer","text":"var là biến gán lại được, còn val là tham chiếu chỉ gán một lần (read-only), tương tự final trong Java. val chỉ khoá tham chiếu chứ không khoá object nó trỏ tới: list.add(3) vẫn chạy vì MutableList cho sửa nội dung, chỉ có gán list = ... sang list khác mới lỗi compile. Muốn nội dung cũng không sửa được thì dùng kiểu read-only List (tạo bằng listOf). Riêng const val là hằng compile-time, chỉ nhận kiểu nguyên thuỷ hoặc String và chỉ khai báo ở top-level, trong object hoặc companion object. Thói quen tốt là mặc định dùng val, chỉ chuyển sang var khi thật sự cần gán lại."}}]}</script>
 </head>
 <body>
 <header class="topbar">

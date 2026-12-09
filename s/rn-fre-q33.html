@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn React Native Fresher: Viết một component tái sử dụng như AppButton thế nào? Khai báo props,…</title>
+<title>Viết một component tái sử dụng như AppButton thế nào? Khai báo props, giá… | Phỏng vấn React Native</title>
 <meta name="description" content="Một component tái sử dụng tốt có API nhỏ và rõ: khai báo kiểu props bằng TypeScript, props tuỳ chọn có giá trị mặc định ngay ở bước destructuring (variant =…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/rn-fre-q33.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"React Native","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/fresher/"},{"@type":"ListItem","position":5,"name":"Viết một component tái sử dụng như AppButton th…","item":"https://trongmobile.github.io/flutter-prep/s/rn-fre-q33.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Viết một component tái sử dụng như AppButton thế nào? Khai báo props, giá trị mặc định và cho phép tuỳ biến style ra sao?","acceptedAnswer":{"@type":"Answer","text":"Một component tái sử dụng tốt có API nhỏ và rõ: khai báo kiểu props bằng TypeScript, props tuỳ chọn có giá trị mặc định ngay ở bước destructuring (variant = 'primary'), và nhận prop style để nơi dùng chỉnh thêm. Muốn style từ ngoài ghi đè được thì đặt style gốc trước và style truyền vào sau trong mảng, vì phần tử đứng sau thắng: style={[styles.base, style]}. Thay vì copy component ra nhiều bản, dùng prop biến thể như variant: 'primary' | 'outline'. Bọc bằng Pressable để có phản hồi khi nhấn và có disabled. Component chung không nên tự gọi API hay tự điều hướng; hãy nhận onPress từ bên ngoài để dùng được ở mọi màn hình. Nếu cần chèn nội dung tuỳ ý bên trong (ví dụ icon kèm chữ) thì nhận children kiểu React.ReactNode thay vì thêm hàng loạt prop."}}]}</script>
 </head>
 <body>
 <header class="topbar">

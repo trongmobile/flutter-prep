@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Senior: App chat mã hoá đầu cuối cần hiện push có preview nội dung và ảnh. Bạn dùng sil…</title>
+<title>App chat mã hoá đầu cuối cần hiện push có preview nội dung và ảnh. Bạn dùn… | Phỏng vấn iOS</title>
 <meta name="description" content="Tôi chọn Notification Service Extension. Silent push (content-available: 1) chỉ là gợi ý để đánh thức app, bị hệ thống throttle và không được giao cho app mà…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-sen-q16.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Senior","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/senior/"},{"@type":"ListItem","position":5,"name":"App chat mã hoá đầu cuối cần hiện push có previ…","item":"https://trongmobile.github.io/flutter-prep/s/ios-sen-q16.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"App chat mã hoá đầu cuối cần hiện push có preview nội dung và ảnh. Bạn dùng silent push hay Notification Service Extension? Vì sao?","acceptedAnswer":{"@type":"Answer","text":"Tôi chọn Notification Service Extension. Silent push (content-available: 1) chỉ là gợi ý để đánh thức app, bị hệ thống throttle và không được giao cho app mà user đã force-quit, nên không dùng được cho thông báo bắt buộc phải tới tay người dùng. Với NSE, server gửi push hiển thị có mutable-content: 1; extension nhận trong didReceive(_:withContentHandler:), giải mã bằng khoá đọc từ Keychain dùng chung, tải ảnh rồi gắn UNNotificationAttachment trước khi gọi contentHandler. Extension chỉ có khoảng 30 giây và ít memory; nếu lỗi hoặc hết giờ, hệ thống hiện nguyên alert gốc. Vì vậy alert gốc chỉ nên là câu chung chung như 'Bạn có tin nhắn mới', còn ciphertext đặt trong một field riêng của payload."}}]}</script>
 </head>
 <body>
 <header class="topbar">

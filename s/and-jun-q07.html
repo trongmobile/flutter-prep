@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Junior: Vì sao trong Java, biến local dùng bên trong lambda hoặc anonymous class ph…</title>
+<title>Vì sao trong Java, biến local dùng bên trong lambda hoặc anonymous class p… | Phỏng vấn Android</title>
 <meta name="description" content="Lambda hay anonymous class có thể chạy sau khi method đã return (callback click, callback mạng), lúc đó biến local trên stack không còn nữa. Java giải quyết…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-jun-q07.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/junior/"},{"@type":"ListItem","position":5,"name":"Vì sao trong Java, biến local dùng bên trong la…","item":"https://trongmobile.github.io/flutter-prep/s/and-jun-q07.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Vì sao trong Java, biến local dùng bên trong lambda hoặc anonymous class phải là final hoặc effectively final? Kotlin xử lý khác thế nào?","acceptedAnswer":{"@type":"Answer","text":"Lambda hay anonymous class có thể chạy sau khi method đã return (callback click, callback mạng), lúc đó biến local trên stack không còn nữa. Java giải quyết bằng cách copy giá trị biến vào lambda; để bản copy và biến gốc không bao giờ lệch nhau, Java chỉ cho capture biến không bị gán lại sau khi khởi tạo (effectively final). Muốn thay đổi giá trị thì dùng field của class hoặc bọc trong object như AtomicInteger. Kotlin cho phép lambda sửa var local bằng cách tự bọc biến vào một object Ref ở bytecode; tiện, nhưng nên nhớ nếu lambda chạy ở thread khác thì biến đó bị đọc ghi từ nhiều thread."}}]}</script>
 </head>
 <body>
 <header class="topbar">

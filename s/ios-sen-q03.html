@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Senior: Màn hình gallery hiển thị lưới thumbnail từ ảnh chụp camera và app bị kill vì h…</title>
+<title>Màn hình gallery hiển thị lưới thumbnail từ ảnh chụp camera và app bị kill… | Phỏng vấn iOS</title>
 <meta name="description" content="Dung lượng file JPEG không quyết định memory: khi hiển thị, ảnh được decode thành bitmap khoảng width × height × 4 byte, nên ảnh 12MP (4032×3024) chiếm gần 5…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-sen-q03.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Senior","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/senior/"},{"@type":"ListItem","position":5,"name":"Màn hình gallery hiển thị lưới thumbnail từ ảnh…","item":"https://trongmobile.github.io/flutter-prep/s/ios-sen-q03.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Màn hình gallery hiển thị lưới thumbnail từ ảnh chụp camera và app bị kill vì hết memory. Vì sao, và xử lý thế nào?","acceptedAnswer":{"@type":"Answer","text":"Dung lượng file JPEG không quyết định memory: khi hiển thị, ảnh được decode thành bitmap khoảng width × height × 4 byte, nên ảnh 12MP (4032×3024) chiếm gần 50MB dù chỉ hiện trong ô 100×100 point. Vài chục ảnh như vậy đủ khiến app bị hệ thống kill vì vượt giới hạn memory. Cách đúng là downsample bằng ImageIO: tạo thumbnail có kích thước pixel tối đa bằng kích thước ô nhân scale màn hình, không bao giờ decode ảnh gốc, và làm việc này trên background queue. Kết quả nên cache bằng NSCache với cost là số byte đã decode. Với trường hợp đơn giản, từ iOS 15 có sẵn preparingThumbnail(of:) của UIImage."}}]}</script>
 </head>
 <body>
 <header class="topbar">

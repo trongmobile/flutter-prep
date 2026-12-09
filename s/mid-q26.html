@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Flutter Middle: Một thẻ vừa có onTap vừa có onDoubleTap bị trễ phản hồi khi chạm, và một it…</title>
+<title>Một thẻ vừa có onTap vừa có onDoubleTap bị trễ phản hồi khi chạm, và một i… | Phỏng vấn Flutter</title>
 <meta name="description" content="Mỗi lần chạm, các GestureRecognizer cùng bắt đầu &#39;thi đấu&#39; trong gesture arena: chỉ một recognizer thắng và nhận sự kiện, các recognizer còn lại bị loại. Một…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/mid-q26.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Flutter","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/"},{"@type":"ListItem","position":4,"name":"Middle","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/middle/"},{"@type":"ListItem","position":5,"name":"Một thẻ vừa có onTap vừa có onDoubleTap bị trễ…","item":"https://trongmobile.github.io/flutter-prep/s/mid-q26.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Một thẻ vừa có onTap vừa có onDoubleTap bị trễ phản hồi khi chạm, và một item vuốt ngang đặt trong PageView hay ListView thì lúc nhận lúc không. Gesture arena của Flutter giải quyết xung đột cử chỉ thế nào?","acceptedAnswer":{"@type":"Answer","text":"Mỗi lần chạm, các GestureRecognizer cùng bắt đầu 'thi đấu' trong gesture arena: chỉ một recognizer thắng và nhận sự kiện, các recognizer còn lại bị loại. Một recognizer có thể thắng sớm khi đủ điều kiện (ví dụ kéo vượt ngưỡng), hoặc thua khi recognizer khác thắng. Vì vậy onTap cùng onDoubleTap trên một widget: tap phải đợi hết khoảng chờ double-tap (khoảng 300 ms) để biết có lần chạm thứ hai không, gây trễ; chỉ khai báo onDoubleTap khi thật cần. Cử chỉ kéo ngang trong widget cuộn ngang (PageView, TabBarView, ListView ngang) tranh nhau cùng hướng: bên nào thắng phụ thuộc hướng kéo ban đầu; cuộn dọc và vuốt ngang khác hướng thì cùng tồn tại tốt. Muốn kiểm soát thì dùng RawGestureDetector với recognizer tuỳ chỉnh (như EagerGestureRecognizer để thắng ngay), Listener để nhận pointer thô ngoài arena, behavior: HitTestBehavior.opaque để vùng trống cũng nhận chạm, và gestureRecognizers của platform view (bản đồ, WebView) để quyết định cử chỉ nào được chuyển cho view native. Để debug, đặt debugPrintGestureArenaDiagnostics = true rồi đọc log."}}]}</script>
 </head>
 <body>
 <header class="topbar">

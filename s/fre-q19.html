@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Flutter Fresher: Làm sao cấu hình theme chung cho toàn app và lấy màu từ theme bên trong wi…</title>
+<title>Làm sao cấu hình theme chung cho toàn app và lấy màu từ theme bên trong wi… | Phỏng vấn Flutter</title>
 <meta name="description" content="Truyền ThemeData vào theme: (và darkTheme: cho dark mode) của MaterialApp, thường tạo bảng màu bằng ColorScheme.fromSeed(seedColor: ...); từ Flutter 3.16, Ma…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/fre-q19.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Flutter","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/fresher/"},{"@type":"ListItem","position":5,"name":"Làm sao cấu hình theme chung cho toàn app và lấ…","item":"https://trongmobile.github.io/flutter-prep/s/fre-q19.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Làm sao cấu hình theme chung cho toàn app và lấy màu từ theme bên trong widget?","acceptedAnswer":{"@type":"Answer","text":"Truyền ThemeData vào theme: (và darkTheme: cho dark mode) của MaterialApp, thường tạo bảng màu bằng ColorScheme.fromSeed(seedColor: ...); từ Flutter 3.16, Material 3 đã là mặc định. Trong widget, đọc giá trị qua Theme.of(context), ví dụ Theme.of(context).colorScheme.primary hay Theme.of(context).textTheme.titleLarge. Dùng theme thay vì hard-code màu giúp đổi giao diện hoặc hỗ trợ dark mode chỉ ở một chỗ."}}]}</script>
 </head>
 <body>
 <header class="topbar">

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Junior: Trong code review, bạn thấy đồng nghiệp dùng lẫn lộn let, apply, also, run.…</title>
+<title>Trong code review, bạn thấy đồng nghiệp dùng lẫn lộn let, apply, also, run… | Phỏng vấn Android</title>
 <meta name="description" content="Chọn theo hai câu hỏi: trong block tham chiếu object bằng this hay it, và block trả về gì. apply (this, trả về chính object) hợp để cấu hình object vừa tạo;…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-jun-q01.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/junior/"},{"@type":"ListItem","position":5,"name":"Trong code review, bạn thấy đồng nghiệp dùng lẫ…","item":"https://trongmobile.github.io/flutter-prep/s/and-jun-q01.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Trong code review, bạn thấy đồng nghiệp dùng lẫn lộn let, apply, also, run. Bạn giải thích cách chọn scope function thế nào?","acceptedAnswer":{"@type":"Answer","text":"Chọn theo hai câu hỏi: trong block tham chiếu object bằng this hay it, và block trả về gì. apply (this, trả về chính object) hợp để cấu hình object vừa tạo; also (it, trả về chính object) cho việc phụ như log, validate mà không làm đứt chuỗi gọi; let (it, trả về kết quả lambda) hay đi cùng ?. để xử lý giá trị nullable hoặc biến đổi giá trị; run (this, trả về kết quả lambda) khi vừa truy cập member vừa tính ra một giá trị, còn with(obj) { } giống run nhưng không phải extension. Bẫy hay gặp là lồng nhiều scope function khiến this/it bị che và rất khó đọc; quá hai tầng thì nên tách ra biến có tên rõ ràng."}}]}</script>
 </head>
 <body>
 <header class="topbar">

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Fresher: Khai báo một API bằng Retrofit thế nào (@GET, @Path, @Query, @POST với @Bo…</title>
+<title>Khai báo một API bằng Retrofit thế nào (@GET, @Path, @Query, @POST với @Bo… | Phỏng vấn Android</title>
 <meta name="description" content="Retrofit biến một interface thành HTTP client: mỗi hàm là một endpoint. @GET(&quot;users/{id}&quot;) cho biết method HTTP và đường dẫn tương đối so với baseUrl (nên kế…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-fre-q42.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/fresher/"},{"@type":"ListItem","position":5,"name":"Khai báo một API bằng Retrofit thế nào (@GET, @…","item":"https://trongmobile.github.io/flutter-prep/s/and-fre-q42.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Khai báo một API bằng Retrofit thế nào (@GET, @Path, @Query, @POST với @Body)? Converter dùng để làm gì, và JSON được parse thành data class ra sao?","acceptedAnswer":{"@type":"Answer","text":"Retrofit biến một interface thành HTTP client: mỗi hàm là một endpoint. @GET(\"users/{id}\") cho biết method HTTP và đường dẫn tương đối so với baseUrl (nên kết thúc bằng dấu /); @Path điền vào {id}, @Query thành ?page=1, @Body gửi một object làm body cho @POST/@PUT, @Header thêm header. Retrofit chỉ lo phần gọi HTTP, việc đổi JSON thành object (và ngược lại) là của converter: GsonConverterFactory, Moshi hoặc kotlinx.serialization, và phải addConverterFactory khi build, thiếu thì báo lỗi không biết chuyển @Body/kiểu trả về. Tên field trong data class phải khớp key JSON, khác thì ánh xạ bằng @SerializedName, @Json(name = ...) hoặc @SerialName. Với hàm suspend, Retrofit trả thẳng body và ném HttpException khi server trả 4xx/5xx, IOException khi mất mạng. Lưu ý: Gson không biết null safety của Kotlin, field thiếu trong JSON có thể thành null dù khai báo non-null, trong khi Moshi và kotlinx.serialization chặt hơn."}}]}</script>
 </head>
 <body>
 <header class="topbar">

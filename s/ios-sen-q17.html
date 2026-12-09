@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Senior: App ngân hàng cần lưu refresh token và một khoá để ký giao dịch, yêu cầu Face I…</title>
+<title>App ngân hàng cần lưu refresh token và một khoá để ký giao dịch, yêu cầu F… | Phỏng vấn iOS</title>
 <meta name="description" content="Refresh token để trong Keychain, không bao giờ trong UserDefaults hay file plist, với accessibility vừa đủ: cần đọc lúc máy khoá (refresh ở background) thì A…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-sen-q17.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Senior","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/senior/"},{"@type":"ListItem","position":5,"name":"App ngân hàng cần lưu refresh token và một khoá…","item":"https://trongmobile.github.io/flutter-prep/s/ios-sen-q17.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"App ngân hàng cần lưu refresh token và một khoá để ký giao dịch, yêu cầu Face ID mỗi lần ký. Bạn lưu trữ trên iOS thế nào?","acceptedAnswer":{"@type":"Answer","text":"Refresh token để trong Keychain, không bao giờ trong UserDefaults hay file plist, với accessibility vừa đủ: cần đọc lúc máy khoá (refresh ở background) thì AfterFirstUnlockThisDeviceOnly, không cần thì WhenUnlockedThisDeviceOnly; hậu tố ThisDeviceOnly ngăn item theo bản backup sang máy khác. Khoá ký nên sinh trong Secure Enclave: private key không bao giờ rời chip, app chỉ gửi dữ liệu vào để ký, và gắn SecAccessControl với .biometryCurrentSet để mỗi lần ký phải qua Face ID; khi user thay đổi dữ liệu sinh trắc, khoá mất hiệu lực và phải đăng ký lại. Server giữ public key để verify chữ ký. Lưu ý item Keychain có thể còn lại sau khi gỡ app, nên lần chạy đầu sau khi cài lại cần dọn dữ liệu cũ."}}]}</script>
 </head>
 <body>
 <header class="topbar">

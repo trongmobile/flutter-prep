@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Flutter Middle: Vì sao phải cancel() StreamSubscription? Có những cách nào để không quên vi…</title>
+<title>Vì sao phải cancel() StreamSubscription? Có những cách nào để không quên v… | Phỏng vấn Flutter</title>
 <meta name="description" content="Nếu nguồn stream sống lâu (service, socket, Firebase…), subscription giữ callback và cả State mà callback capture, nên không cancel sẽ leak memory, vẫn nhận…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/mid-q05.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Flutter","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/"},{"@type":"ListItem","position":4,"name":"Middle","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/middle/"},{"@type":"ListItem","position":5,"name":"Vì sao phải cancel() StreamSubscription? Có nhữ…","item":"https://trongmobile.github.io/flutter-prep/s/mid-q05.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Vì sao phải cancel() StreamSubscription? Có những cách nào để không quên việc này?","acceptedAnswer":{"@type":"Answer","text":"Nếu nguồn stream sống lâu (service, socket, Firebase…), subscription giữ callback và cả State mà callback capture, nên không cancel sẽ leak memory, vẫn nhận event và dễ gọi setState sau khi widget đã dispose. Cancel còn báo cho nguồn phát dọn dẹp: generator async* dừng và chạy finally, StreamController gọi onCancel. Cách an toàn: lưu subscription và cancel trong dispose(), dùng StreamBuilder để framework tự quản lý, ref.onDispose(sub.cancel) trong Riverpod, hoặc await for (thoát vòng lặp bằng break/return sẽ tự cancel). Nếu stream đến từ widget, nhớ hủy và subscribe lại trong didUpdateWidget khi stream thay đổi."}}]}</script>
 </head>
 <body>
 <header class="topbar">

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Junior: Màn danh sách bài viết đang làm thế này: ViewModel gọi API rồi gán thẳng kế…</title>
+<title>Màn danh sách bài viết đang làm thế này: ViewModel gọi API rồi gán thẳng k… | Phỏng vấn Android</title>
 <meta name="description" content="Repository là lớp trung gian che nguồn dữ liệu (API, Room, DataStore) khỏi ViewModel, ViewModel chỉ gọi repository.observePosts(). Single source of truth (SS…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-jun-q44.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/junior/"},{"@type":"ListItem","position":5,"name":"Màn danh sách bài viết đang làm thế này: ViewMo…","item":"https://trongmobile.github.io/flutter-prep/s/and-jun-q44.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Màn danh sách bài viết đang làm thế này: ViewModel gọi API rồi gán thẳng kết quả vào StateFlow. Người dùng mất mạng hoặc xoay máy thì mất danh sách, còn bài viết được \"thích\" ở màn chi tiết thì danh sách vẫn hiện bản cũ. Repository pattern và single source of truth giải quyết những vấn đề này thế nào?","acceptedAnswer":{"@type":"Answer","text":"Repository là lớp trung gian che nguồn dữ liệu (API, Room, DataStore) khỏi ViewModel, ViewModel chỉ gọi repository.observePosts(). Single source of truth (SSOT) nghĩa là mỗi loại dữ liệu chỉ có một nơi là bản chuẩn, thường là Room: mạng không đẩy thẳng ra UI mà chỉ ghi vào Room, UI chỉ quan sát Room qua Flow. Nhờ vậy offline vẫn có dữ liệu đã lưu; mọi màn cùng quan sát một bảng nên bấm thích ở màn chi tiết thì danh sách tự cập nhật; dữ liệu sống sót qua xoay máy và process death; luồng một chiều dễ đoán, không phải gộp \"cache\" với \"mạng\" ngay trong ViewModel. Cách làm: observePosts() trả Flow từ DAO, còn refresh() là hàm suspend gọi API rồi upsert vào Room; lỗi mạng chỉ báo bằng Snackbar chứ không xoá danh sách đang hiển thị. Bẫy: ghi đè cột chỉ có ở local (cờ đã đọc, bookmark) khi upsert dữ liệu server; trả Entity hay DTO thẳng ra UI thay vì map sang domain model; để Repository giữ Context hoặc View."}}]}</script>
 </head>
 <body>
 <header class="topbar">

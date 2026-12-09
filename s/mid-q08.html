@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Flutter Middle: Bạn thiết lập đa ngôn ngữ cho app Flutter bằng intl + ARB như thế nào? Xử l…</title>
+<title>Bạn thiết lập đa ngôn ngữ cho app Flutter bằng intl + ARB như thế nào? Xử… | Phỏng vấn Flutter</title>
 <meta name="description" content="Thêm flutter_localizations và intl, bật generate: true trong pubspec.yaml, khai báo l10n.yaml (thư mục ARB, file template) và viết mỗi ngôn ngữ một file app_…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/mid-q08.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Flutter","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/"},{"@type":"ListItem","position":4,"name":"Middle","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/middle/"},{"@type":"ListItem","position":5,"name":"Bạn thiết lập đa ngôn ngữ cho app Flutter bằng…","item":"https://trongmobile.github.io/flutter-prep/s/mid-q08.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Bạn thiết lập đa ngôn ngữ cho app Flutter bằng intl + ARB như thế nào? Xử lý tham số và số nhiều ra sao?","acceptedAnswer":{"@type":"Answer","text":"Thêm flutter_localizations và intl, bật generate: true trong pubspec.yaml, khai báo l10n.yaml (thư mục ARB, file template) và viết mỗi ngôn ngữ một file app_xx.arb; flutter gen-l10n (hoặc tự chạy khi build) sinh class AppLocalizations type-safe — các bản Flutter gần đây sinh file thẳng vào source thay vì synthetic package flutter_gen cũ. Đăng ký localizationsDelegates và supportedLocales vào MaterialApp, rồi gọi AppLocalizations.of(context)!.key. Tham số và số nhiều viết theo cú pháp ICU ({count, plural, =0{…} other{…}}) để mỗi ngôn ngữ có quy tắc riêng; tránh tự ghép chuỗi vì thứ tự từ khác nhau giữa các ngôn ngữ."}}]}</script>
 </head>
 <body>
 <header class="topbar">

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn React Native Senior: Memory của app tăng dần sau mỗi lần vào ra màn chi tiết sản phẩm, cuối…</title>
+<title>Memory của app tăng dần sau mỗi lần vào ra màn chi tiết sản phẩm, cuối cùn… | Phỏng vấn React Native</title>
 <meta name="description" content="Tôi lặp lại flow vào/ra vài chục lần trên build release, theo dõi memory bằng Android Studio Profiler hoặc Xcode, rồi tách xem phần tăng nằm ở JS heap hay bộ…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/rn-sen-q09.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"React Native","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/"},{"@type":"ListItem","position":4,"name":"Senior","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/senior/"},{"@type":"ListItem","position":5,"name":"Memory của app tăng dần sau mỗi lần vào ra màn…","item":"https://trongmobile.github.io/flutter-prep/s/rn-sen-q09.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Memory của app tăng dần sau mỗi lần vào ra màn chi tiết sản phẩm, cuối cùng app bị OS kill. Bạn tìm và xử lý leak trong RN thế nào?","acceptedAnswer":{"@type":"Answer","text":"Tôi lặp lại flow vào/ra vài chục lần trên build release, theo dõi memory bằng Android Studio Profiler hoặc Xcode, rồi tách xem phần tăng nằm ở JS heap hay bộ nhớ native. Với JS heap, chụp heap snapshot bằng tab Memory của React Native DevTools trước và sau, so sánh object không được giải phóng và lần theo retaining path; với native thì dùng heap dump (Android) hoặc Allocations/Memory Graph (iOS). Nguyên nhân hay gặp trong RN: subscription không được gỡ (AppState, Keyboard, Dimensions, event emitter của native module, WebSocket), setInterval/setTimeout không clear, closure giữ state của màn bị lưu vào store toàn cục hoặc cache cấp module không giới hạn, callback JS bị SDK native giữ lại, và cache ảnh không giới hạn. Cách phòng: effect nào đăng ký thì cleanup phải huỷ, dùng API trả subscription và gọi .remove(), giới hạn kích thước cache, và có kịch bản E2E lặp flow để bắt hồi quy."}}]}</script>
 </head>
 <body>
 <header class="topbar">

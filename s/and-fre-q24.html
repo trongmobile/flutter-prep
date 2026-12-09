@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Fresher: SharedPreferences dùng để lưu gì? commit() và apply() khác nhau thế nào?</title>
+<title>SharedPreferences dùng để lưu gì? commit() và apply() khác nhau thế nào? | Phỏng vấn Android</title>
 <meta name="description" content="SharedPreferences lưu các cặp key–value nhỏ kiểu cơ bản (Boolean, Int, String, Set&lt;String&gt;…) vào một file XML trong thư mục riêng của app, hợp cho cài đặt nh…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-fre-q24.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/fresher/"},{"@type":"ListItem","position":5,"name":"SharedPreferences dùng để lưu gì? commit() và a…","item":"https://trongmobile.github.io/flutter-prep/s/and-fre-q24.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"SharedPreferences dùng để lưu gì? commit() và apply() khác nhau thế nào?","acceptedAnswer":{"@type":"Answer","text":"SharedPreferences lưu các cặp key–value nhỏ kiểu cơ bản (Boolean, Int, String, Set\u003cString>…) vào một file XML trong thư mục riêng của app, hợp cho cài đặt như theme, ngôn ngữ, đã xem onboarding chưa. commit() ghi xuống đĩa đồng bộ và trả về Boolean báo thành công, gọi trên main thread có thể làm giật UI; apply() cập nhật bộ nhớ ngay rồi ghi đĩa bất đồng bộ, không trả kết quả, thường là lựa chọn mặc định. Không dùng nó cho dữ liệu lớn hay có cấu trúc (dùng Room) và không lưu token, mật khẩu dạng plain text. Với code mới, Jetpack DataStore là lựa chọn được khuyến nghị thay thế vì API bất đồng bộ và an toàn hơn."}}]}</script>
 </head>
 <body>
 <header class="topbar">

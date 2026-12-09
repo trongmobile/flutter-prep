@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Flutter Middle: Các design token riêng của app (màu thành công, màu cảnh báo, khoảng cách)…</title>
+<title>Các design token riêng của app (màu thành công, màu cảnh báo, khoảng cách)… | Phỏng vấn Flutter</title>
 <meta name="description" content="ThemeExtension&lt;T&gt; cho phép gắn dữ liệu tuỳ biến vào ThemeData và lấy ra qua Theme.of(context).extension&lt;AppColors&gt;(), thay vì rải hằng số màu khắp app. Class…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/mid-q24.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Flutter","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/"},{"@type":"ListItem","position":4,"name":"Middle","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/middle/"},{"@type":"ListItem","position":5,"name":"Các design token riêng của app (màu thành công,…","item":"https://trongmobile.github.io/flutter-prep/s/mid-q24.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Các design token riêng của app (màu thành công, màu cảnh báo, khoảng cách) không nằm trong ColorScheme của Material. Làm sao thêm chúng vào theme bằng ThemeExtension, hỗ trợ dark mode, và lưu lựa chọn sáng/tối của người dùng?","acceptedAnswer":{"@type":"Answer","text":"ThemeExtension\u003cT> cho phép gắn dữ liệu tuỳ biến vào ThemeData và lấy ra qua Theme.of(context).extension\u003cAppColors>(), thay vì rải hằng số màu khắp app. Class extension phải cài copyWith và lerp (để chuyển theme có animation mượt). Khai báo hai bản (sáng và tối) rồi gắn vào ThemeData(extensions: [...]) của theme và darkTheme. Với Material 3, dùng ColorScheme.fromSeed(seedColor:, brightness:) để sinh bảng màu nhất quán và chỉ thêm extension cho phần nằm ngoài scheme. Chọn chế độ bằng MaterialApp(themeMode: ThemeMode.system | light | dark); muốn người dùng đổi và nhớ lựa chọn thì giữ ThemeMode trong một notifier (Riverpod, Provider, Cubit), lưu bằng shared_preferences và đọc lúc khởi động để không nháy sai theme khi mở app. Giữ API gọn bằng extension trên BuildContext (context.appColors.success). Đừng hard-code màu trong widget, và kiểm tra cả hai theme (golden test sáng và tối) cùng độ tương phản."}}]}</script>
 </head>
 <body>
 <header class="topbar">

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Junior: Một bạn viết DispatchQueue.main.sync { ... } trong viewDidLoad để &quot;chắc chắn ch…</title>
+<title>Một bạn viết DispatchQueue.main.sync { ... } trong viewDidLoad để &quot;chắc ch… | Phỏng vấn iOS</title>
 <meta name="description" content="viewDidLoad vốn đã chạy trên main thread. sync chặn thread hiện tại cho tới khi block chạy xong, nhưng block lại được xếp vào main queue, mà main queue là se…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-jun-q09.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/junior/"},{"@type":"ListItem","position":5,"name":"Một bạn viết DispatchQueue.main.sync { ... } tr…","item":"https://trongmobile.github.io/flutter-prep/s/ios-jun-q09.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Một bạn viết DispatchQueue.main.sync { ... } trong viewDidLoad để \"chắc chắn chạy trên main\" và app crash ngay khi mở màn hình. Giải thích vì sao.","acceptedAnswer":{"@type":"Answer","text":"viewDidLoad vốn đã chạy trên main thread. sync chặn thread hiện tại cho tới khi block chạy xong, nhưng block lại được xếp vào main queue, mà main queue là serial và chỉ chạy được block mới khi main thread rảnh: hai bên chờ nhau mãi, tức deadlock. Với trường hợp gọi sync lên đúng serial queue mà thread hiện tại đang chạy như thế này, libdispatch phát hiện được và chủ động dừng app (crash EXC_BREAKPOINT) thay vì để treo; còn deadlock giữa nhiều thread chờ chéo nhau thì app thường chỉ đứng hình. Đang ở background mà cần cập nhật UI thì dùng DispatchQueue.main.async; nếu đã ở main thread thì cứ gọi thẳng."}}]}</script>
 </head>
 <body>
 <header class="topbar">

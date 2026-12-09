@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Flutter Middle: Ô tìm kiếm gọi API mỗi khi gõ một ký tự, và kết quả của từ khoá cũ đôi khi…</title>
+<title>Ô tìm kiếm gọi API mỗi khi gõ một ký tự, và kết quả của từ khoá cũ đôi khi… | Phỏng vấn Flutter</title>
 <meta name="description" content="Có hai vấn đề cần giải riêng: gọi quá nhiều request (cần debounce) và kết quả về sai thứ tự (race condition). Debounce thuần Dart: giữ một Timer?, mỗi lần on…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/mid-q22.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Flutter","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/"},{"@type":"ListItem","position":4,"name":"Middle","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/middle/"},{"@type":"ListItem","position":5,"name":"Ô tìm kiếm gọi API mỗi khi gõ một ký tự, và kết…","item":"https://trongmobile.github.io/flutter-prep/s/mid-q22.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Ô tìm kiếm gọi API mỗi khi gõ một ký tự, và kết quả của từ khoá cũ đôi khi về sau, đè lên kết quả mới. Bạn debounce và loại bỏ kết quả cũ thế nào trong Flutter (Timer thuần, rxdart hay Bloc/Riverpod)?","acceptedAnswer":{"@type":"Answer","text":"Có hai vấn đề cần giải riêng: gọi quá nhiều request (cần debounce) và kết quả về sai thứ tự (race condition). Debounce thuần Dart: giữ một Timer?, mỗi lần onChanged thì cancel() timer cũ rồi tạo timer mới 300ms trước khi gọi API, và nhớ cancel() trong dispose(). Race condition: gắn cho mỗi lần tìm một mã (bộ đếm hoặc chính chuỗi query) và bỏ kết quả nếu nó không còn là lần tìm mới nhất; hoặc dùng CancelToken của Dio để huỷ request cũ (server vẫn có thể xử lý nhưng app không nhận kết quả). Với Stream, rxdart có debounceTime và switchMap (tự huỷ subscription của request cũ khi có query mới), gọn nhất khi đã dùng Stream hay Bloc. Với Bloc có EventTransformer kèm restartable() của bloc_concurrency; với Riverpod, AsyncNotifier có thể kiểm tra mã tìm kiếm sau mỗi await, hoặc dùng ref.onDispose để huỷ request khi provider bị invalidate. Cũng nên bỏ qua query rỗng hoặc quá ngắn, và hiển thị trạng thái loading riêng cho lần tìm đang chạy."}}]}</script>
 </head>
 <body>
 <header class="topbar">

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn React Native Junior: Màn hình Home gọi 3 API song song (banner, danh mục, sản phẩm gợi ý).…</title>
+<title>Màn hình Home gọi 3 API song song (banner, danh mục, sản phẩm gợi ý). Chỉ… | Phỏng vấn React Native</title>
 <meta name="description" content="Promise.all reject ngay khi một promise reject (fail-fast), nên chỉ cần banner lỗi là mất luôn dữ liệu hai API kia dù chúng thành công; nó hợp khi các kết qu…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/rn-jun-q09.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"React Native","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/junior/"},{"@type":"ListItem","position":5,"name":"Màn hình Home gọi 3 API song song (banner, danh…","item":"https://trongmobile.github.io/flutter-prep/s/rn-jun-q09.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Màn hình Home gọi 3 API song song (banner, danh mục, sản phẩm gợi ý). Chỉ cần API banner lỗi là cả màn hình trắng. Bạn dùng Promise.all hay Promise.allSettled, và vì sao?","acceptedAnswer":{"@type":"Answer","text":"Promise.all reject ngay khi một promise reject (fail-fast), nên chỉ cần banner lỗi là mất luôn dữ liệu hai API kia dù chúng thành công; nó hợp khi các kết quả phụ thuộc nhau, thiếu một cái là vô nghĩa. Promise.allSettled chờ tất cả xong và trả về mảng { status: 'fulfilled', value } hoặc { status: 'rejected', reason }, nên từng khu vực tự hiển thị dữ liệu hoặc trạng thái lỗi riêng. Cả hai đều chạy các request song song, khác với await lần lượt từng cái làm tổng thời gian cộng dồn. Lưu ý Promise.all reject sớm không huỷ các request còn lại, chúng vẫn chạy tới khi xong."}}]}</script>
 </head>
 <body>
 <header class="topbar">

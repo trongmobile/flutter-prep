@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Junior: Mất mạng thì màn Home trắng trơn và báo lỗi, dù hôm qua người dùng vừa xem xong…</title>
+<title>Mất mạng thì màn Home trắng trơn và báo lỗi, dù hôm qua người dùng vừa xem… | Phỏng vấn iOS</title>
 <meta name="description" content="ViewModel làm theo thứ tự: đọc cache và hiển thị ngay (đánh dấu là dữ liệu cũ), gọi API, thành công thì cập nhật UI và ghi đè cache, thất bại thì giữ nguyên…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-jun-q42.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/junior/"},{"@type":"ListItem","position":5,"name":"Mất mạng thì màn Home trắng trơn và báo lỗi, dù…","item":"https://trongmobile.github.io/flutter-prep/s/ios-jun-q42.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Mất mạng thì màn Home trắng trơn và báo lỗi, dù hôm qua người dùng vừa xem xong. Product muốn mở app là thấy ngay dữ liệu cũ rồi cập nhật khi có mạng. Bạn làm cache-then-network thế nào, và có nên dùng NWPathMonitor để chặn gọi API khi 'không có mạng' không?","acceptedAnswer":{"@type":"Answer","text":"ViewModel làm theo thứ tự: đọc cache và hiển thị ngay (đánh dấu là dữ liệu cũ), gọi API, thành công thì cập nhật UI và ghi đè cache, thất bại thì giữ nguyên dữ liệu đang có và chỉ báo nhẹ bằng banner hoặc toast; chỉ hiện lỗi toàn màn khi cache cũng trống. Với model Codable nhỏ, cache đơn giản là encode JSON rồi ghi file (write(to:options: .atomic)) vào thư mục Caches; hệ thống có thể xoá thư mục này khi thiếu dung lượng nên dữ liệu bắt buộc phải giữ thì để Application Support, còn dữ liệu lớn cần truy vấn thì dùng Core Data hoặc SwiftData. NWPathMonitor hợp để hiện banner 'Đang offline' và tự tải lại khi mạng trở lại (nhớ start(queue:) và về main thread khi đổi UI). Không nên dùng nó làm cổng chặn request: .satisfied chỉ nói có đường mạng, không đảm bảo tới được server (captive portal, Wi-Fi không ra internet), còn .unsatisfied có thể sai tạm thời lúc đổi mạng. Cách đúng là cứ gọi request rồi xử lý URLError (.notConnectedToInternet, .timedOut); nếu muốn request chờ có mạng thay vì lỗi ngay thì đặt waitsForConnectivity = true trong URLSessionConfiguration."}}]}</script>
 </head>
 <body>
 <header class="topbar">

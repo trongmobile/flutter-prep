@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Junior: Danh sách todo dùng ForEach(todos.indices, id: \.self) hoặc ForEach(names, id:…</title>
+<title>Danh sách todo dùng ForEach(todos.indices, id: \.self) hoặc ForEach(names,… | Phỏng vấn iOS</title>
 <meta name="description" content="SwiftUI dùng id để biết row nào là row nào giữa các lần cập nhật. Dùng index làm id thì khi xoá phần tử đầu, mọi row phía sau đổi id, SwiftUI hiểu là nội dun…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-jun-q19.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/junior/"},{"@type":"ListItem","position":5,"name":"Danh sách todo dùng ForEach(todos.indices, id:…","item":"https://trongmobile.github.io/flutter-prep/s/ios-jun-q19.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Danh sách todo dùng ForEach(todos.indices, id: \\.self) hoặc ForEach(names, id: \\.self). Khi xoá hoặc chèn phần tử thì animation sai, trạng thái của row này nhảy sang row khác. Vì sao?","acceptedAnswer":{"@type":"Answer","text":"SwiftUI dùng id để biết row nào là row nào giữa các lần cập nhật. Dùng index làm id thì khi xoá phần tử đầu, mọi row phía sau đổi id, SwiftUI hiểu là nội dung các row bị thay đổi chứ không phải một row bị xoá, nên animation sai và @State bên trong row (đang mở rộng, đang nhập dở) bị gắn nhầm sang dữ liệu khác. Dùng \\.self với dữ liệu có thể trùng nhau (hai todo cùng tên) thì id không còn duy nhất và hành vi không xác định. Cách đúng là cho model conform Identifiable với id ổn định: id từ server, hoặc UUID tạo một lần khi tạo object, tuyệt đối không tạo mới trong body."}}]}</script>
 </head>
 <body>
 <header class="topbar">

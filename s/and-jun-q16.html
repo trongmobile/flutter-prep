@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Junior: viewModelScope, lifecycleScope và GlobalScope khác nhau thế nào? Vì sao khô…</title>
+<title>viewModelScope, lifecycleScope và GlobalScope khác nhau thế nào? Vì sao kh… | Phỏng vấn Android</title>
 <meta name="description" content="viewModelScope bị huỷ khi ViewModel bị clear, tức khi màn hình thực sự đóng chứ không phải khi xoay máy, nên hợp để gọi API và giữ kết quả cho UI. lifecycleS…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-jun-q16.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/junior/"},{"@type":"ListItem","position":5,"name":"viewModelScope, lifecycleScope và GlobalScope k…","item":"https://trongmobile.github.io/flutter-prep/s/and-jun-q16.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"viewModelScope, lifecycleScope và GlobalScope khác nhau thế nào? Vì sao không nên dùng GlobalScope để gọi API của một màn hình?","acceptedAnswer":{"@type":"Answer","text":"viewModelScope bị huỷ khi ViewModel bị clear, tức khi màn hình thực sự đóng chứ không phải khi xoay máy, nên hợp để gọi API và giữ kết quả cho UI. lifecycleScope gắn với Activity/Fragment (với view của Fragment thì dùng viewLifecycleOwner.lifecycleScope) và bị huỷ khi lifecycle DESTROYED, nên request bắt đầu ở đây bị huỷ rồi phải gọi lại mỗi lần xoay máy; nó hợp với việc thuần UI như collect state. GlobalScope không gắn với vòng đời nào: coroutine chạy tiếp sau khi màn hình đóng, lambda giữ tham chiếu tới ViewModel/View gây rò rỉ bộ nhớ, và có thể cập nhật UI đã bị huỷ. Việc thực sự phải chạy tiếp khi người dùng rời màn hình (upload, đồng bộ) nên giao cho WorkManager hoặc một scope ở tầng application được quản lý rõ ràng."}}]}</script>
 </head>
 <body>
 <header class="topbar">

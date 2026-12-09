@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn React Native Fresher: Trong stack navigator của React Navigation, navigate, push, goBack và…</title>
+<title>Trong stack navigator của React Navigation, navigate, push, goBack và popT… | Phỏng vấn React Native</title>
 <meta name="description" content="Stack navigator giữ một chồng màn hình: navigation.navigate(&#39;Detail&#39;) chuyển tới màn hình theo tên, còn goBack() bỏ màn hiện tại để về màn trước, giống nút b…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/rn-fre-q20.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"React Native","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/fresher/"},{"@type":"ListItem","position":5,"name":"Trong stack navigator của React Navigation, nav…","item":"https://trongmobile.github.io/flutter-prep/s/rn-fre-q20.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Trong stack navigator của React Navigation, navigate, push, goBack và popToTop khác nhau thế nào?","acceptedAnswer":{"@type":"Answer","text":"Stack navigator giữ một chồng màn hình: navigation.navigate('Detail') chuyển tới màn hình theo tên, còn goBack() bỏ màn hiện tại để về màn trước, giống nút back của Android hay cử chỉ vuốt back trên iOS. push('Detail', params) luôn đẩy thêm một màn mới, kể cả khi đang đứng ở chính Detail, hợp với luồng như sản phẩm liên quan (chi tiết → chi tiết); còn navigate tới đúng màn đang hiển thị thì không tạo màn mới mà chỉ cập nhật params. popToTop() quay thẳng về màn đầu tiên của stack, ví dụ sau khi đặt hàng xong. Screen nhận navigation qua props; component con nằm sâu hơn thì lấy bằng hook useNavigation()."}}]}</script>
 </head>
 <body>
 <header class="topbar">

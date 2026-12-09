@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn React Native Middle: Sau khi đăng nhập, app gọi navigation.navigate(&#39;Home&#39;), nhưng bấm back…</title>
+<title>Sau khi đăng nhập, app gọi navigation.navigate(&#39;Home&#39;), nhưng bấm back trê… | Phỏng vấn React Native</title>
 <meta name="description" content="Vấn đề là màn Login và màn chính nằm chung một stack, nên navigate chỉ đẩy thêm màn mới và Login vẫn còn trong lịch sử. Cách React Navigation khuyến nghị là…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/rn-mid-q09.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"React Native","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/"},{"@type":"ListItem","position":4,"name":"Middle","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/middle/"},{"@type":"ListItem","position":5,"name":"Sau khi đăng nhập, app gọi navigation.navigate(…","item":"https://trongmobile.github.io/flutter-prep/s/rn-mid-q09.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Sau khi đăng nhập, app gọi navigation.navigate('Home'), nhưng bấm back trên Android lại quay về màn Login; đăng xuất xong cũng có thể back vào màn cần đăng nhập. Bạn tổ chức auth flow với React Navigation thế nào?","acceptedAnswer":{"@type":"Answer","text":"Vấn đề là màn Login và màn chính nằm chung một stack, nên navigate chỉ đẩy thêm màn mới và Login vẫn còn trong lịch sử. Cách React Navigation khuyến nghị là khai báo màn hình có điều kiện theo trạng thái đăng nhập: chưa đăng nhập thì navigator chỉ có nhóm màn auth, đã đăng nhập thì chỉ có nhóm màn chính. Khi state auth đổi (lưu trong Context hoặc store), navigator tự chuyển sang nhóm màn mới và các màn của nhóm cũ bị gỡ khỏi lịch sử, nên không back lại được, cũng không cần tự gọi navigate hay reset sau khi đăng nhập. Lúc mở app, trong khi đọc token từ secure storage thì hiển thị splash, tránh nháy màn Login. Deep link tới màn cần đăng nhập phải được xử lý sau khi auth sẵn sàng, vì lúc chưa đăng nhập màn đó chưa tồn tại trong navigator."}}]}</script>
 </head>
 <body>
 <header class="topbar">

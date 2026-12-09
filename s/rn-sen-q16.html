@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn React Native Senior: Một dev đặt secret key của cổng thanh toán vào .env và đọc qua react-n…</title>
+<title>Một dev đặt secret key của cổng thanh toán vào .env và đọc qua react-nativ… | Phỏng vấn React Native</title>
 <meta name="description" content="Lập luận này sai. Biến từ .env qua react-native-config hay EXPO_PUBLIC_* đều được nhúng nguyên văn vào app (trong bundle JS hoặc resource native), và bytecod…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/rn-sen-q16.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"React Native","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/"},{"@type":"ListItem","position":4,"name":"Senior","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/senior/"},{"@type":"ListItem","position":5,"name":"Một dev đặt secret key của cổng thanh toán vào…","item":"https://trongmobile.github.io/flutter-prep/s/rn-sen-q16.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Một dev đặt secret key của cổng thanh toán vào .env và đọc qua react-native-config, lập luận rằng Hermes đã biên dịch ra bytecode nên không ai đọc được. Bạn phản hồi thế nào?","acceptedAnswer":{"@type":"Answer","text":"Lập luận này sai. Biến từ .env qua react-native-config hay EXPO_PUBLIC_* đều được nhúng nguyên văn vào app (trong bundle JS hoặc resource native), và bytecode Hermes không phải là mã hoá: string literal vẫn nằm nguyên trong file, có sẵn công cụ disassemble/decompile bytecode Hermes, thậm chí lệnh strings cũng đủ thấy key. Kẻ tấn công còn có thể dùng proxy hoặc Frida để xem request lúc chạy. Nguyên tắc là mọi thứ nằm trong app đều coi như public: secret thật (key thanh toán, key AI, key quản trị) phải ở backend; app gọi backend bằng token ngắn hạn của user, backend mới gọi dịch vụ bên thứ ba. Key bắt buộc nằm ở client (Maps SDK, analytics) thì giới hạn bằng restriction theo package name/bundle id/chữ ký và quota. App Check, Play Integrity hay App Attest giúp backend biết request đến từ app thật, nhưng chỉ là lớp bổ sung chứ không thay cho việc không giao secret cho client."}}]}</script>
 </head>
 <body>
 <header class="topbar">

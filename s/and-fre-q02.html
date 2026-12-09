@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Fresher: Kotlin chống NullPointerException bằng cách nào? Giải thích ?., ?: và !! q…</title>
+<title>Kotlin chống NullPointerException bằng cách nào? Giải thích ?., ?: và !! q… | Phỏng vấn Android</title>
 <meta name="description" content="Kotlin tách kiểu non-null (String) và nullable (String?); compiler không cho gọi thẳng method trên kiểu nullable, nên phần lớn lỗi null bị chặn ngay lúc comp…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-fre-q02.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/fresher/"},{"@type":"ListItem","position":5,"name":"Kotlin chống NullPointerException bằng cách nào…","item":"https://trongmobile.github.io/flutter-prep/s/and-fre-q02.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Kotlin chống NullPointerException bằng cách nào? Giải thích ?., ?: và !! qua ví dụ.","acceptedAnswer":{"@type":"Answer","text":"Kotlin tách kiểu non-null (String) và nullable (String?); compiler không cho gọi thẳng method trên kiểu nullable, nên phần lớn lỗi null bị chặn ngay lúc compile thay vì crash lúc chạy. ?. (safe call) chỉ gọi khi giá trị khác null, ngược lại cả biểu thức trả về null. ?: (Elvis) đưa ra giá trị thay thế khi vế trái là null, hay dùng kèm return để thoát sớm khỏi hàm. !! ép về non-null và ném NullPointerException nếu giá trị đang là null, nên chỉ dùng khi thật sự chắc chắn; thấy !! rải rác khắp code thường là dấu hiệu xử lý null chưa tốt."}}]}</script>
 </head>
 <body>
 <header class="topbar">

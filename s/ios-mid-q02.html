@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Middle: Bạn đưa logic refresh token vào một actor để tránh race condition, nhưng log vẫ…</title>
+<title>Bạn đưa logic refresh token vào một actor để tránh race condition, nhưng l… | Phỏng vấn iOS</title>
 <meta name="description" content="Actor chỉ đảm bảo tại một thời điểm có tối đa một đoạn code chạy trên nó, nhưng actor là reentrant: tại mỗi await, actor được phép xử lý lời gọi khác. Reques…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-mid-q02.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Middle","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/middle/"},{"@type":"ListItem","position":5,"name":"Bạn đưa logic refresh token vào một actor để tr…","item":"https://trongmobile.github.io/flutter-prep/s/ios-mid-q02.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Bạn đưa logic refresh token vào một actor để tránh race condition, nhưng log vẫn cho thấy API refresh bị gọi 2–3 lần khi nhiều request cùng gặp 401. Vì sao actor không chặn được, và sửa thế nào?","acceptedAnswer":{"@type":"Answer","text":"Actor chỉ đảm bảo tại một thời điểm có tối đa một đoạn code chạy trên nó, nhưng actor là reentrant: tại mỗi await, actor được phép xử lý lời gọi khác. Request thứ nhất thấy token hết hạn và await refresh; trong lúc chờ, request thứ hai vào actor, cũng thấy token hết hạn và gọi refresh lần nữa. Cách sửa phổ biến là lưu Task refresh đang chạy vào một property, các lời gọi đến sau chỉ await chính task đó. Nguyên tắc chung khi viết actor: sau mỗi await đừng giả định state còn như cũ, hãy kiểm tra lại, và gom phần đọc rồi sửa state vào đoạn đồng bộ không có await."}}]}</script>
 </head>
 <body>
 <header class="topbar">

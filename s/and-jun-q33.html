@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Junior: Team cần ba môi trường dev, staging, prod với base URL khác nhau và muốn cà…</title>
+<title>Team cần ba môi trường dev, staging, prod với base URL khác nhau và muốn c… | Phỏng vấn Android</title>
 <meta name="description" content="buildTypes mô tả cách build (debug, release): bật R8 không, ký bằng keystore nào, có debuggable không. productFlavors mô tả biến thể của sản phẩm (dev/stagin…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-jun-q33.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/junior/"},{"@type":"ListItem","position":5,"name":"Team cần ba môi trường dev, staging, prod với b…","item":"https://trongmobile.github.io/flutter-prep/s/and-jun-q33.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Team cần ba môi trường dev, staging, prod với base URL khác nhau và muốn cài song song trên cùng một máy. buildTypes và productFlavors khác nhau thế nào, bạn cấu hình ra sao?","acceptedAnswer":{"@type":"Answer","text":"buildTypes mô tả cách build (debug, release): bật R8 không, ký bằng keystore nào, có debuggable không. productFlavors mô tả biến thể của sản phẩm (dev/staging/prod): base URL, tên app, applicationId, resource riêng trong src/\u003cflavor>. Gradle ghép hai phía thành build variant như devDebug, prodRelease, và mỗi flavor phải thuộc một dimension khai báo trong flavorDimensions. Android định danh app bằng applicationId nên muốn cài song song phải đặt applicationIdSuffix khác nhau (.dev, .staging). Giá trị theo môi trường đưa vào buildConfigField rồi đọc qua BuildConfig.BASE_URL; từ AGP 8.0 BuildConfig không còn được sinh mặc định nên cần bật buildFeatures { buildConfig = true }, và giá trị chuỗi phải có thêm cặp nháy kép bên trong, thiếu thì lỗi compile. Bẫy hay gặp là test nhầm variant nên trỏ nhầm môi trường."}}]}</script>
 </head>
 <body>
 <header class="topbar">

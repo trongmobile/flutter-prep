@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Senior: Store kiểu Redux giữ AppState là struct chứa mảng vài nghìn tin nhắn. Time Prof…</title>
+<title>Store kiểu Redux giữ AppState là struct chứa mảng vài nghìn tin nhắn. Time… | Phỏng vấn iOS</title>
 <meta name="description" content="Copy-on-write chỉ tránh được copy khi buffer được tham chiếu duy nhất đúng lúc ghi. Reducer kiểu var next = state rồi next.messages.append(m) khiến buffer đa…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-sen-q09.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Senior","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/senior/"},{"@type":"ListItem","position":5,"name":"Store kiểu Redux giữ AppState là struct chứa mả…","item":"https://trongmobile.github.io/flutter-prep/s/ios-sen-q09.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Store kiểu Redux giữ AppState là struct chứa mảng vài nghìn tin nhắn. Time Profiler cho thấy mỗi lần nhận tin mới, reducer lại copy toàn bộ mảng dù Array có copy-on-write. Vì sao, và sửa thế nào?","acceptedAnswer":{"@type":"Answer","text":"Copy-on-write chỉ tránh được copy khi buffer được tham chiếu duy nhất đúng lúc ghi. Reducer kiểu var next = state rồi next.messages.append(m) khiến buffer đang được cả state cũ trong store lẫn next cùng giữ khi append, nên lần nào cũng copy cả mảng: chi phí O(n) cho mỗi tin, kèm áp lực memory. Cách sửa là cho reducer nhận inout AppState và sửa tại chỗ, để buffer chỉ có một chủ và append không phải copy; các thư viện như TCA cũng thiết kế reducer nhận inout State. Ngoài ra tránh để nơi khác giữ bản sao state trong lúc ghi (middleware, lịch sử undo, snapshot gửi cho UI), vì mỗi bản sao còn sống lại buộc lần ghi kế tiếp phải copy. Sửa xong đo lại bằng Time Profiler để chắc phần copy đã biến mất."}}]}</script>
 </head>
 <body>
 <header class="topbar">

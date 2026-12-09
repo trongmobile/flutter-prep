@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Junior: Review code thấy orders.map { $0.items }.reduce([], +), names.map { Int($0) } r…</title>
+<title>Review code thấy orders.map { $0.items }.reduce([], +), names.map { Int($0… | Phỏng vấn iOS</title>
 <meta name="description" content="map biến đổi từng phần tử và giữ nguyên số lượng; filter giữ phần tử thoả điều kiện; compactMap biến đổi rồi bỏ kết quả nil, thay cho map + lọc + force unwra…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-jun-q39.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/junior/"},{"@type":"ListItem","position":5,"name":"Review code thấy orders.map { $0.items }.reduce…","item":"https://trongmobile.github.io/flutter-prep/s/ios-jun-q39.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Review code thấy orders.map { $0.items }.reduce([], +), names.map { Int($0) } rồi tự lọc nil, và một chuỗi filter/map/sorted chạy ngay trong body cho cả nghìn phần tử. map, compactMap, flatMap, filter, reduce, sorted khác nhau thế nào, và lazy có tác dụng gì?","acceptedAnswer":{"@type":"Answer","text":"map biến đổi từng phần tử và giữ nguyên số lượng; filter giữ phần tử thoả điều kiện; compactMap biến đổi rồi bỏ kết quả nil, thay cho map + lọc + force unwrap; flatMap biến mỗi phần tử thành một sequence rồi làm phẳng ([[Item]] thành [Item]), gọn hơn map { $0.items }.reduce([], +) và tránh copy mảng ở từng vòng. Bẫy lịch sử: trước Swift 4.1, flatMap với closure trả Optional cũng bỏ nil, giờ phải dùng compactMap; flatMap trên Optional vẫn còn, dùng để tránh Optional\u003cOptional>. reduce(_:_:) gom về một giá trị; khi gom vào Array hay Dictionary nên dùng reduce(into:) để sửa tại chỗ, thay vì tạo bản copy mới mỗi vòng (O(n²)). sorted(by:) trả mảng mới, còn sort(by:) sắp xếp tại chỗ trên var. lazy trì hoãn tính toán: array.lazy.map { }.filter { }.first xử lý từng phần tử theo nhu cầu, không sinh mảng trung gian và dừng ngay khi có kết quả; đổi lại closure chạy lại mỗi lần duyệt, nên chỉ dùng khi chuỗi dài hoặc chỉ cần vài phần tử. Lọc/sắp xếp nặng thì tính một lần ở ViewModel, đừng để trong body hay cellForRowAt vì chúng chạy lại liên tục."}}]}</script>
 </head>
 <body>
 <header class="topbar">

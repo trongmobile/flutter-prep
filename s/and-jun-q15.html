@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Junior: Hàm suspend có tự chạy ở background thread không? Nên đặt withContext(Dispa…</title>
+<title>Hàm suspend có tự chạy ở background thread không? Nên đặt withContext(Disp… | Phỏng vấn Android</title>
 <meta name="description" content="Không. suspend chỉ có nghĩa là hàm có thể tạm dừng mà không chặn thread; code bên trong vẫn chạy trên dispatcher của coroutine gọi nó, nên một hàm suspend đọ…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-jun-q15.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/junior/"},{"@type":"ListItem","position":5,"name":"Hàm suspend có tự chạy ở background thread khôn…","item":"https://trongmobile.github.io/flutter-prep/s/and-jun-q15.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Hàm suspend có tự chạy ở background thread không? Nên đặt withContext(Dispatchers.IO) ở tầng nào?","acceptedAnswer":{"@type":"Answer","text":"Không. suspend chỉ có nghĩa là hàm có thể tạm dừng mà không chặn thread; code bên trong vẫn chạy trên dispatcher của coroutine gọi nó, nên một hàm suspend đọc file kiểu blocking được gọi từ viewModelScope (mặc định Dispatchers.Main.immediate) vẫn chặn main thread. Google khuyến nghị hàm suspend phải main-safe: lớp nào làm việc blocking thì tự chuyển thread bằng withContext, thường ở repository hoặc data source, để ViewModel gọi thoải mái từ main. Dispatchers.IO dành cho việc chờ I/O (file, database, SDK blocking), Dispatchers.Default cho tính toán nặng như sort list lớn hay xử lý ảnh. Hàm suspend của Retrofit và DAO suspend của Room đã main-safe sẵn, không cần bọc thêm."}}]}</script>
 </head>
 <body>
 <header class="topbar">

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Junior: Bạn dùng struct Product làm phần tử của Set và làm key của Dictionary, compiler…</title>
+<title>Bạn dùng struct Product làm phần tử của Set và làm key của Dictionary, com… | Phỏng vấn iOS</title>
 <meta name="description" content="Với struct và enum, chỉ cần khai báo : Hashable (trong định nghĩa kiểu hoặc extension cùng file) là compiler tự sinh == và hash(into:), miễn mọi stored prope…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-jun-q38.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/junior/"},{"@type":"ListItem","position":5,"name":"Bạn dùng struct Product làm phần tử của Set và…","item":"https://trongmobile.github.io/flutter-prep/s/ios-jun-q38.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Bạn dùng struct Product làm phần tử của Set và làm key của Dictionary, compiler báo Type 'Product' does not conform to protocol 'Hashable'. Khi nào compiler tự sinh Equatable/Hashable, khi nào phải tự viết, và Comparable, Identifiable liên quan thế nào?","acceptedAnswer":{"@type":"Answer","text":"Với struct và enum, chỉ cần khai báo : Hashable (trong định nghĩa kiểu hoặc extension cùng file) là compiler tự sinh == và hash(into:), miễn mọi stored property hay associated value đều đã Hashable; lỗi trên nghĩa là chưa khai báo, hoặc có một property không conform (như [String: Any]). Class thì không được sinh tự động. Phải tự viết khi 'cùng một đối tượng' chỉ xét theo một phần dữ liệu, ví dụ id: để compiler sinh theo mọi field thì cùng sản phẩm mà đổi giá đã thành hai phần tử khác nhau trong Set. Luật cần nhớ: hai giá trị == thì phải có cùng hash, nên đã so theo id thì chỉ băm id, vi phạm sẽ làm Set/Dictionary tìm sai. Hashable cũng là điều kiện của item trong UICollectionViewDiffableDataSource: băm theo mọi field thì sửa một field là item bị coi như item mới (xoá rồi chèn, mất animation và vị trí cuộn), nên dùng id làm item identifier và reconfigureItems khi nội dung đổi. Identifiable chỉ cần id: Hashable cho ForEach/List, không kéo theo Equatable. Comparable chỉ cần tự viết \u003c, các toán tử còn lại có sẵn; enum không có raw value được sinh \u003c theo thứ tự khai báo case."}}]}</script>
 </head>
 <body>
 <header class="topbar">

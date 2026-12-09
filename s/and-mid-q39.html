@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Middle: Ở màn thanh toán, mạng chập chờn: người dùng bấm &#39;Đặt hàng&#39;, request treo 1…</title>
+<title>Ở màn thanh toán, mạng chập chờn: người dùng bấm &#39;Đặt hàng&#39;, request treo… | Phỏng vấn Android</title>
 <meta name="description" content="Chỉ chặn ở UI là chưa đủ, vì phải xử lý cả trường hợp &#39;không rõ kết quả&#39;. Lớp UI: ViewModel giữ state Idle → Submitting → Success/Failed và bỏ qua lệnh đặt h…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-mid-q39.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Middle","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/middle/"},{"@type":"ListItem","position":5,"name":"Ở màn thanh toán, mạng chập chờn: người dùng bấ…","item":"https://trongmobile.github.io/flutter-prep/s/and-mid-q39.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Ở màn thanh toán, mạng chập chờn: người dùng bấm 'Đặt hàng', request treo 10 giây nên họ bấm lại, kết quả là hai đơn trùng. Có lúc app báo timeout nhưng server đã tạo đơn. Bạn thiết kế phía Android và API thế nào để không bao giờ tạo đơn trùng?","acceptedAnswer":{"@type":"Answer","text":"Chỉ chặn ở UI là chưa đủ, vì phải xử lý cả trường hợp 'không rõ kết quả'. Lớp UI: ViewModel giữ state Idle → Submitting → Success/Failed và bỏ qua lệnh đặt hàng khi đang Submitting (đừng chỉ dựa vào việc disable nút, vì hai lần bấm có thể tới trước khi UI kịp vẽ lại). Lớp API: dùng idempotency key. Client sinh một UUID cho mỗi ý định đặt hàng (không phải mỗi lần bấm hay mỗi lần retry), gửi qua header Idempotency-Key; server lưu key cùng kết quả, nhận lại cùng key thì trả về đúng đơn đã tạo thay vì tạo mới. Key phải sống qua xoay máy và process death nên lưu trong SavedStateHandle (hoặc Room nếu luồng kéo dài). Timeout không có nghĩa là thất bại: cho thử lại với cùng key, hoặc hỏi server trạng thái theo key trước khi cho đặt lại. Chỉ tự retry lỗi mạng và 5xx, kèm backoff có jitter; không retry 4xx. Nếu đơn phải được gửi đi kể cả khi người dùng tắt app thì đẩy vào WorkManager với unique work theo key. Với thanh toán thật, cổng thanh toán cũng cần idempotency key riêng. Nguyên tắc: client chỉ giảm khả năng trùng, server mới là nơi bảo đảm."}}]}</script>
 </head>
 <body>
 <header class="topbar">

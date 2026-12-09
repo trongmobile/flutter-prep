@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Junior: Vì sao property delegate thường được khai báo weak? Viết weak var delegate: Pic…</title>
+<title>Vì sao property delegate thường được khai báo weak? Viết weak var delegate… | Phỏng vấn iOS</title>
 <meta name="description" content="Quan hệ hay gặp là VC (owner) giữ strong một view hay object con, còn object con gọi ngược lại VC qua delegate; nếu delegate cũng strong thì hai bên giữ nhau…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-jun-q05.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/junior/"},{"@type":"ListItem","position":5,"name":"Vì sao property delegate thường được khai báo w…","item":"https://trongmobile.github.io/flutter-prep/s/ios-jun-q05.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Vì sao property delegate thường được khai báo weak? Viết weak var delegate: PickerDelegate? mà compiler báo lỗi thì sửa thế nào?","acceptedAnswer":{"@type":"Answer","text":"Quan hệ hay gặp là VC (owner) giữ strong một view hay object con, còn object con gọi ngược lại VC qua delegate; nếu delegate cũng strong thì hai bên giữ nhau và không bao giờ được giải phóng. Vì vậy delegate để weak, và nó phải là optional vì ARC tự gán nil khi object bị huỷ. weak chỉ áp dụng cho reference type, nên protocol phải được giới hạn cho class bằng protocol PickerDelegate: AnyObject; nếu không, compiler báo lỗi vì struct hay enum cũng có thể conform. UIKit cũng làm như vậy: delegate và dataSource của UITableView đều là weak."}}]}</script>
 </head>
 <body>
 <header class="topbar">

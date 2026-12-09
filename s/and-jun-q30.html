@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Junior: Đơn hàng có nhiều dòng sản phẩm. Làm sao để Room trả về một Order kèm danh…</title>
+<title>Đơn hàng có nhiều dòng sản phẩm. Làm sao để Room trả về một Order kèm danh… | Phỏng vấn Android</title>
 <meta name="description" content="Room cố tình không cho entity chứa tham chiếu tới entity khác: nạp quan hệ kiểu lazy trên main thread sẽ làm UI chậm, và một field List&lt;OrderItem&gt; cũng không…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-jun-q30.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/junior/"},{"@type":"ListItem","position":5,"name":"Đơn hàng có nhiều dòng sản phẩm. Làm sao để Roo…","item":"https://trongmobile.github.io/flutter-prep/s/and-jun-q30.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Đơn hàng có nhiều dòng sản phẩm. Làm sao để Room trả về một Order kèm danh sách OrderItem chỉ với một lần gọi DAO, và vì sao không khai báo thẳng List\u003cOrderItem> trong entity Order?","acceptedAnswer":{"@type":"Answer","text":"Room cố tình không cho entity chứa tham chiếu tới entity khác: nạp quan hệ kiểu lazy trên main thread sẽ làm UI chậm, và một field List\u003cOrderItem> cũng không có cột nào để lưu nên bị báo lỗi lúc compile. Cách đúng là mô hình theo bảng: bảng con có cột khoá ngoại orderId (khai báo @ForeignKey với onDelete = CASCADE, kèm @Index trên cột đó, thiếu index Room sẽ cảnh báo vì xoá hoặc join phải quét cả bảng con), rồi tạo một class thường, không phải entity, gộp @Embedded val order và @Relation(parentColumn = \"id\", entityColumn = \"orderId\") val items. DAO trả về class này và nên gắn @Transaction, vì Room chạy hai query (bảng cha rồi bảng con) và cần chúng nhìn cùng một trạng thái dữ liệu. Quan hệ nhiều-nhiều thì thêm bảng nối và dùng associateBy = Junction(...)."}}]}</script>
 </head>
 <body>
 <header class="topbar">

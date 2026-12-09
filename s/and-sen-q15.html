@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Senior: Bạn xây design system bằng Compose cho 5 team cùng dùng thế nào để UI nhất…</title>
+<title>Bạn xây design system bằng Compose cho 5 team cùng dùng thế nào để UI nhất… | Phỏng vấn Android</title>
 <meta name="description" content="Tôi đặt design system trong module :core:designsystem gồm hai lớp. Lớp token: màu, typography, spacing, shape được cung cấp qua CompositionLocal trong một Ap…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-sen-q15.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Senior","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/senior/"},{"@type":"ListItem","position":5,"name":"Bạn xây design system bằng Compose cho 5 team c…","item":"https://trongmobile.github.io/flutter-prep/s/and-sen-q15.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Bạn xây design system bằng Compose cho 5 team cùng dùng thế nào để UI nhất quán mà không làm chậm tốc độ phát triển?","acceptedAnswer":{"@type":"Answer","text":"Tôi đặt design system trong module :core:designsystem gồm hai lớp. Lớp token: màu, typography, spacing, shape được cung cấp qua CompositionLocal trong một AppTheme (bọc hoặc thay MaterialTheme), dùng staticCompositionLocalOf cho giá trị hiếm khi đổi vì đọc rẻ, đổi thì recompose cả subtree. Lớp component: AppButton, AppTextField… với API hẹp, nhận tham số ngữ nghĩa như variant = Primary thay vì màu tuỳ ý, để thiết kế có thể thay đổi tập trung. Mỗi component có @Preview và screenshot test cho light/dark, font scale lớn, RTL để chặn regression. Về quy trình: designer và dev dùng chung tên token, có owner và cách đóng góp component mới, lint cấm hard-code màu hoặc dùng thẳng MaterialTheme.colorScheme trong feature module. Màn hình View cũ thì ánh xạ cùng bộ token sang theme XML trong thời gian chuyển đổi."}}]}</script>
 </head>
 <body>
 <header class="topbar">

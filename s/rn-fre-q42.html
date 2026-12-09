@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn React Native Fresher: Màn Danh bạ cần hiển thị các liên hệ theo nhóm chữ cái (A, B, C…) kèm…</title>
+<title>Màn Danh bạ cần hiển thị các liên hệ theo nhóm chữ cái (A, B, C…) kèm tiêu… | Phỏng vấn React Native</title>
 <meta name="description" content="SectionList là phiên bản của FlatList dành cho dữ liệu chia nhóm, cùng cơ chế ảo hoá (chỉ render phần gần màn hình). Dữ liệu truyền qua prop sections là mảng…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/rn-fre-q42.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"React Native","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/fresher/"},{"@type":"ListItem","position":5,"name":"Màn Danh bạ cần hiển thị các liên hệ theo nhóm…","item":"https://trongmobile.github.io/flutter-prep/s/rn-fre-q42.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Màn Danh bạ cần hiển thị các liên hệ theo nhóm chữ cái (A, B, C…) kèm tiêu đề từng nhóm. Dùng SectionList hay FlatList, dữ liệu phải có dạng nào, và stickySectionHeadersEnabled để làm gì?","acceptedAnswer":{"@type":"Answer","text":"SectionList là phiên bản của FlatList dành cho dữ liệu chia nhóm, cùng cơ chế ảo hoá (chỉ render phần gần màn hình). Dữ liệu truyền qua prop sections là mảng các object dạng { title, data: Item[] }: tên data là bắt buộc, các trường còn lại như title tự đặt. renderItem vẽ từng dòng, renderSectionHeader nhận { section } để vẽ tiêu đề nhóm, và keyExtractor trả về key cho item. stickySectionHeadersEnabled làm tiêu đề nhóm dính ở đầu màn hình cho tới khi nhóm sau đẩy nó đi; mặc định chỉ bật trên iOS vì đó là kiểu quen thuộc của nền tảng này. Nếu dữ liệu chỉ có một cấp thì dùng FlatList cho đơn giản; có thể giả lập nhóm bằng FlatList kèm item loại \"header\" và stickyHeaderIndices, nhưng bạn phải tự trộn dữ liệu và xử lý hai loại item. Dữ liệu từ API thường là mảng phẳng nên cần gom nhóm trước khi đưa vào, và quên đổi sang đúng cấu trúc { title, data } là lý do thường gặp khiến danh sách trống."}}]}</script>
 </head>
 <body>
 <header class="topbar">

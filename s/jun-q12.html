@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Flutter Junior: Tạo AnimationController trong một StatefulWidget cần những gì? Vì sao cần v…</title>
+<title>Tạo AnimationController trong một StatefulWidget cần những gì? Vì sao cần… | Phỏng vấn Flutter</title>
 <meta name="description" content="State cần with SingleTickerProviderStateMixin (hoặc TickerProviderStateMixin nếu có nhiều controller) để truyền vsync: this; controller được tạo trong initSt…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/jun-q12.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Flutter","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/junior/"},{"@type":"ListItem","position":5,"name":"Tạo AnimationController trong một StatefulWidge…","item":"https://trongmobile.github.io/flutter-prep/s/jun-q12.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Tạo AnimationController trong một StatefulWidget cần những gì? Vì sao cần vsync và phải dispose?","acceptedAnswer":{"@type":"Answer","text":"State cần with SingleTickerProviderStateMixin (hoặc TickerProviderStateMixin nếu có nhiều controller) để truyền vsync: this; controller được tạo trong initState và giải phóng trong dispose() trước super.dispose(). vsync gắn controller với một Ticker bị tạm dừng khi widget không hiển thị (ví dụ màn hình đang bị route khác che), tránh tốn CPU và pin cho animation không ai thấy. Quên dispose khi ticker còn chạy sẽ gặp lỗi ... was disposed with an active Ticker và rò rỉ tài nguyên."}}]}</script>
 </head>
 <body>
 <header class="topbar">

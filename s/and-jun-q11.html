@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Junior: Gọi API xong, Activity chạy supportFragmentManager.beginTransaction().repla…</title>
+<title>Gọi API xong, Activity chạy supportFragmentManager.beginTransaction().repl… | Phỏng vấn Android</title>
 <meta name="description" content="Khi Activity dừng (người dùng bấm Home, khoá màn hình, chuyển sang app khác), FragmentManager đã lưu trạng thái các Fragment vào saved state. Transaction com…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-jun-q11.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/junior/"},{"@type":"ListItem","position":5,"name":"Gọi API xong, Activity chạy supportFragmentMana…","item":"https://trongmobile.github.io/flutter-prep/s/and-jun-q11.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Gọi API xong, Activity chạy supportFragmentManager.beginTransaction().replace(...).commit() để chuyển sang màn kết quả. Thỉnh thoảng app crash với IllegalStateException: Can not perform this action after onSaveInstanceState. Vì sao, và sửa thế nào?","acceptedAnswer":{"@type":"Answer","text":"Khi Activity dừng (người dùng bấm Home, khoá màn hình, chuyển sang app khác), FragmentManager đã lưu trạng thái các Fragment vào saved state. Transaction commit sau thời điểm đó không nằm trong state đã lưu, nếu process bị kill rồi khôi phục thì nó sẽ mất, nên commit() ném exception thay vì để mất lặng lẽ. Lỗi này hay gặp khi callback mạng trả về đúng lúc app đang ở background. Cách sửa gốc là chỉ chạy transaction khi UI còn ít nhất ở STARTED: đưa kết quả vào ViewModel, UI observe bằng LiveData hoặc collect trong repeatOnLifecycle(Lifecycle.State.STARTED), người dùng quay lại thì việc chuyển màn mới diễn ra. Nếu buộc phải gọi từ callback không gắn lifecycle, kiểm tra supportFragmentManager.isStateSaved trước khi commit; commitAllowingStateLoss() chỉ dùng khi chấp nhận được việc transaction có thể mất, không nên dùng chỉ để che crash."}}]}</script>
 </head>
 <body>
 <header class="topbar">

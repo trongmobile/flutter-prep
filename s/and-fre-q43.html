@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Fresher: App crash trên máy test. Bạn đọc Logcat và stack trace để tìm nguyên nhân…</title>
+<title>App crash trên máy test. Bạn đọc Logcat và stack trace để tìm nguyên nhân… | Phỏng vấn Android</title>
 <meta name="description" content="Mở Logcat trong Android Studio, chọn đúng thiết bị và lọc theo app (package:mine), để mức level:error cho gọn. Tìm dòng FATAL EXCEPTION: ngay dưới là loại ex…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-fre-q43.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/fresher/"},{"@type":"ListItem","position":5,"name":"App crash trên máy test. Bạn đọc Logcat và stac…","item":"https://trongmobile.github.io/flutter-prep/s/and-fre-q43.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"App crash trên máy test. Bạn đọc Logcat và stack trace để tìm nguyên nhân thế nào? Các mức log khác nhau ra sao và lọc log thế nào?","acceptedAnswer":{"@type":"Answer","text":"Mở Logcat trong Android Studio, chọn đúng thiết bị và lọc theo app (package:mine), để mức level:error cho gọn. Tìm dòng FATAL EXCEPTION: ngay dưới là loại exception cùng message (NullPointerException, IllegalStateException...) rồi stack trace. Cách đọc: đi từ trên xuống, bỏ qua các dòng của framework (android.*, androidx.*, kotlinx.*) và tìm dòng đầu tiên thuộc package của mình (ví dụ MainActivity.onCreate(MainActivity.kt:27)): đó là chỗ cần mở. Luôn kéo xuống xem Caused by: cuối cùng vì nguyên nhân gốc thường nằm ở đó, exception ngoài cùng chỉ là lớp bọc (ví dụ Unable to start activity). Các mức log tăng dần: Log.v (Verbose), d (Debug), i (Info), w (Warn), e (Error); lọc thêm theo tag: hoặc từ khoá. Khi chỉ đọc log chưa đủ, đặt breakpoint ở lề dòng code, chạy bằng Debug, rồi xem giá trị biến, Step Over/Step Into và Evaluate Expression thay vì đoán. Bẫy: log token, mật khẩu hay dữ liệu cá nhân (log có thể lộ qua adb hoặc bug report), và nuốt exception bằng catch rỗng khiến không còn gì để đọc."}}]}</script>
 </head>
 <body>
 <header class="topbar">

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Fresher: compileSdk, targetSdk và minSdk khác nhau thế nào? Mỗi giá trị ảnh hưởng g…</title>
+<title>compileSdk, targetSdk và minSdk khác nhau thế nào? Mỗi giá trị ảnh hưởng g… | Phỏng vấn Android</title>
 <meta name="description" content="minSdk là API thấp nhất app hỗ trợ: máy cũ hơn không cài được và Google Play không hiện app cho máy đó; gọi API mới hơn minSdk thì phải kiểm tra Build.VERSIO…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-fre-q37.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/fresher/"},{"@type":"ListItem","position":5,"name":"compileSdk, targetSdk và minSdk khác nhau thế n…","item":"https://trongmobile.github.io/flutter-prep/s/and-fre-q37.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"compileSdk, targetSdk và minSdk khác nhau thế nào? Mỗi giá trị ảnh hưởng gì đến app?","acceptedAnswer":{"@type":"Answer","text":"minSdk là API thấp nhất app hỗ trợ: máy cũ hơn không cài được và Google Play không hiện app cho máy đó; gọi API mới hơn minSdk thì phải kiểm tra Build.VERSION.SDK_INT hoặc dùng thư viện AndroidX tương thích, lint sẽ cảnh báo nếu quên. compileSdk là phiên bản SDK dùng để biên dịch, quyết định bạn gọi được những API nào; nó chỉ ảnh hưởng lúc build chứ không đổi hành vi lúc chạy, và thường đặt bản mới nhất. targetSdk khai báo bạn đã kiểm thử app với phiên bản Android nào: hệ thống bật các hành vi và hạn chế của phiên bản đó (ví dụ từ targetSdk 33 phải xin quyền POST_NOTIFICATIONS để hiện thông báo), nên nâng targetSdk phải test lại app. Google Play bắt app mới và bản cập nhật phải nhắm tới targetSdk đủ mới, mốc cụ thể đổi theo từng năm. Quan hệ thường gặp: minSdk ≤ targetSdk ≤ compileSdk."}}]}</script>
 </head>
 <body>
 <header class="topbar">

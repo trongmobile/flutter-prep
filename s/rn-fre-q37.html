@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn React Native Fresher: Giải thích cấu trúc một project React Native: android/, ios/, node_mo…</title>
+<title>Giải thích cấu trúc một project React Native: android/, ios/, node_modules… | Phỏng vấn React Native</title>
 <meta name="description" content="index.js là điểm vào của app, gọi AppRegistry.registerComponent để đăng ký component gốc App (viết trong App.tsx) với đúng tên project mà phía native sẽ tìm…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/rn-fre-q37.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"React Native","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/fresher/"},{"@type":"ListItem","position":5,"name":"Giải thích cấu trúc một project React Native: a…","item":"https://trongmobile.github.io/flutter-prep/s/rn-fre-q37.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Giải thích cấu trúc một project React Native: android/, ios/, node_modules/, package.json, index.js, App.tsx. dependencies và devDependencies khác nhau thế nào?","acceptedAnswer":{"@type":"Answer","text":"index.js là điểm vào của app, gọi AppRegistry.registerComponent để đăng ký component gốc App (viết trong App.tsx) với đúng tên project mà phía native sẽ tìm khi khởi động. android/ và ios/ là hai project native thật (Gradle và Xcode) mà bạn mở bằng Android Studio hoặc Xcode, nơi sửa quyền, icon, AndroidManifest.xml, Info.plist hay thêm code native; project Expo \"managed\" có thể không có hai thư mục này vì chúng được sinh ra khi chạy prebuild. node_modules/ chứa thư viện cài từ npm hoặc yarn, rất nặng, không commit lên git và luôn cài lại được từ lockfile. package.json liệt kê tên project, các script (start, android, ios, test) và phiên bản thư viện. dependencies là thư viện app cần khi chạy (react, react-native, react-navigation...), devDependencies chỉ phục vụ lúc phát triển (TypeScript, ESLint, Jest, các gói type). Với app React Native thì Metro chỉ đóng gói những gì bạn import, nên sự phân biệt này chủ yếu để mô tả ý nghĩa, và quan trọng hơn khi bạn xuất bản thư viện lên npm. Lockfile (package-lock.json hoặc yarn.lock) cần commit để cả team cài cùng một phiên bản."}}]}</script>
 </head>
 <body>
 <header class="topbar">

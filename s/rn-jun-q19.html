@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn React Native Junior: Team định dùng AsyncStorage để lưu danh sách vài nghìn sản phẩm cho ch…</title>
+<title>Team định dùng AsyncStorage để lưu danh sách vài nghìn sản phẩm cho chế độ… | Phỏng vấn React Native</title>
 <meta name="description" content="AsyncStorage là key-value bất đồng bộ, chỉ lưu chuỗi (object phải JSON.stringify/JSON.parse), không mã hoá, không có truy vấn hay index. Nó hợp với dữ liệu n…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/rn-jun-q19.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"React Native","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/junior/"},{"@type":"ListItem","position":5,"name":"Team định dùng AsyncStorage để lưu danh sách và…","item":"https://trongmobile.github.io/flutter-prep/s/rn-jun-q19.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Team định dùng AsyncStorage để lưu danh sách vài nghìn sản phẩm cho chế độ offline cùng với cài đặt người dùng. Bạn góp ý gì?","acceptedAnswer":{"@type":"Answer","text":"AsyncStorage là key-value bất đồng bộ, chỉ lưu chuỗi (object phải JSON.stringify/JSON.parse), không mã hoá, không có truy vấn hay index. Nó hợp với dữ liệu nhỏ như cài đặt, cờ đã xem onboarding. Lưu cả nghìn sản phẩm trong một key nghĩa là mỗi lần đọc/ghi phải parse lại cả khối trên JS thread, và implementation mặc định trên Android còn giới hạn tổng dung lượng database. Dữ liệu lớn hoặc cần truy vấn nên dùng SQLite (expo-sqlite, op-sqlite) hoặc WatermelonDB; key-value cần đọc nhanh có thể dùng MMKV. Vì không mã hoá, AsyncStorage cũng không dành cho dữ liệu nhạy cảm."}}]}</script>
 </head>
 <body>
 <header class="topbar">

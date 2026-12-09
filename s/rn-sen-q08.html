@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn React Native Senior: Một thuật toán xử lý dữ liệu viết bằng JS thuần chạy rất nhanh khi thử…</title>
+<title>Một thuật toán xử lý dữ liệu viết bằng JS thuần chạy rất nhanh khi thử trê… | Phỏng vấn React Native</title>
 <meta name="description" content="Hermes được thiết kế cho React Native với ưu tiên là startup và memory: ở bản release, bundle được hermesc biên dịch sẵn thành bytecode lúc build, nên app kh…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/rn-sen-q08.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"React Native","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/"},{"@type":"ListItem","position":4,"name":"Senior","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/senior/"},{"@type":"ListItem","position":5,"name":"Một thuật toán xử lý dữ liệu viết bằng JS thuần…","item":"https://trongmobile.github.io/flutter-prep/s/rn-sen-q08.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Một thuật toán xử lý dữ liệu viết bằng JS thuần chạy rất nhanh khi thử trên Node, nhưng trong app dùng Hermes lại chậm hơn hẳn. Vì sao, bạn xử lý thế nào, và Hermes còn khác V8/JavaScriptCore ở điểm nào cần biết?","acceptedAnswer":{"@type":"Answer","text":"Hermes được thiết kế cho React Native với ưu tiên là startup và memory: ở bản release, bundle được hermesc biên dịch sẵn thành bytecode lúc build, nên app không phải parse và compile JS khi khởi động. GC của Hermes (Hades) làm phần lớn công việc song song trên thread nền nên các lần dừng ngắn, hợp với ứng dụng có UI. Đổi lại, Hermes không dùng JIT, nên code CPU-bound chạy lâu (xử lý chuỗi lớn, crypto viết bằng JS thuần, parse dữ liệu khổng lồ) có thể chậm hơn trên engine có JIT; cách xử lý đúng là đưa việc nặng xuống native/JSI hoặc backend chứ không phải đổi engine. Vài khác biệt hành vi cần biết: Function.prototype.toString không trả lại source gốc, và một số tính năng JS mới có thể chưa được hỗ trợ đầy đủ. Hermes là engine mặc định từ RN 0.70, và React Native DevTools kết nối thẳng vào Hermes để debug, thay cho cách remote debugging qua Chrome trước đây vốn chạy JS trên một engine khác."}}]}</script>
 </head>
 <body>
 <header class="topbar">

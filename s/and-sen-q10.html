@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Senior: CI build mất 15 phút, build incremental trên máy dev cũng chậm. Với codebas…</title>
+<title>CI build mất 15 phút, build incremental trên máy dev cũng chậm. Với codeba… | Phỏng vấn Android</title>
 <meta name="description" content="Đo trước khi sửa: Build Scan (--scan) hoặc Build Analyzer cho biết thời gian nằm ở phase configuration hay execution, task nào không cacheable, annotation pr…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-sen-q10.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Senior","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/senior/"},{"@type":"ListItem","position":5,"name":"CI build mất 15 phút, build incremental trên má…","item":"https://trongmobile.github.io/flutter-prep/s/and-sen-q10.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"CI build mất 15 phút, build incremental trên máy dev cũng chậm. Với codebase khoảng 50 module, bạn tối ưu Gradle theo hướng nào?","acceptedAnswer":{"@type":"Answer","text":"Đo trước khi sửa: Build Scan (--scan) hoặc Build Analyzer cho biết thời gian nằm ở phase configuration hay execution, task nào không cacheable, annotation processor nào chậm. Các đòn bẩy chính: bật configuration cache để bỏ qua cả phase configuration khi build script và input không đổi; bật build cache, CI đẩy lên remote cache còn máy dev kéo về; chuyển kapt sang KSP vì kapt phải sinh Java stub cho code Kotlin; bỏ logic nặng ở top-level build script (đọc file, gọi git) khỏi phase configuration. Gom cấu hình chung vào convention plugin trong build-logic thay vì subprojects {}/allprojects {} vốn tạo coupling giữa các project, quản lý version bằng version catalog. Về cấu trúc: module nhỏ, đồ thị phụ thuộc nông, dùng implementation để thay đổi ở một module không lan rộng, nhờ vậy Gradle chạy song song tốt hơn. Trên CI thì chỉ build và test các module bị ảnh hưởng bởi thay đổi."}}]}</script>
 </head>
 <body>
 <header class="topbar">

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Junior: Thiết lập Room cơ bản gồm những thành phần nào? Vì sao gọi DAO đồng bộ trên…</title>
+<title>Thiết lập Room cơ bản gồm những thành phần nào? Vì sao gọi DAO đồng bộ trê… | Phỏng vấn Android</title>
 <meta name="description" content="Ba thành phần: @Entity mô tả bảng, @Dao khai báo các thao tác (@Query, @Insert, @Update, @Delete), và một class abstract kế thừa RoomDatabase gắn @Database(e…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-jun-q19.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/junior/"},{"@type":"ListItem","position":5,"name":"Thiết lập Room cơ bản gồm những thành phần nào?…","item":"https://trongmobile.github.io/flutter-prep/s/and-jun-q19.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Thiết lập Room cơ bản gồm những thành phần nào? Vì sao gọi DAO đồng bộ trên main thread thì app crash?","acceptedAnswer":{"@type":"Answer","text":"Ba thành phần: @Entity mô tả bảng, @Dao khai báo các thao tác (@Query, @Insert, @Update, @Delete), và một class abstract kế thừa RoomDatabase gắn @Database(entities = [...], version = ...) để cung cấp DAO; database nên tạo một instance dùng chung vì khởi tạo tốn kém. Room kiểm tra câu SQL lúc compile nên sai tên bảng, tên cột là lỗi build chứ không đợi tới runtime. Mặc định Room ném IllegalStateException khi chạy query đồng bộ trên main thread, vì truy cập đĩa có thể chặn UI lâu và gây ANR; cách đúng là khai báo DAO suspend hoặc trả về Flow để Room tự chạy ở background. allowMainThreadQueries() chỉ nên dùng trong test."}}]}</script>
 </head>
 <body>
 <header class="topbar">

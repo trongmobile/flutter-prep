@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Junior: Màn hình chi tiết cần gọi hai API độc lập (thông tin sản phẩm và đánh giá).…</title>
+<title>Màn hình chi tiết cần gọi hai API độc lập (thông tin sản phẩm và đánh giá)… | Phỏng vấn Android</title>
 <meta name="description" content="launch trả về Job, dùng cho việc không cần kết quả trả về; async trả về Deferred&lt;T&gt; và lấy kết quả bằng await(). Để chạy song song, tạo cả hai async trước rồ…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-jun-q14.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/junior/"},{"@type":"ListItem","position":5,"name":"Màn hình chi tiết cần gọi hai API độc lập (thôn…","item":"https://trongmobile.github.io/flutter-prep/s/and-jun-q14.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Màn hình chi tiết cần gọi hai API độc lập (thông tin sản phẩm và đánh giá). Bạn dùng launch hay async để gọi song song? Hai builder này khác nhau thế nào?","acceptedAnswer":{"@type":"Answer","text":"launch trả về Job, dùng cho việc không cần kết quả trả về; async trả về Deferred\u003cT> và lấy kết quả bằng await(). Để chạy song song, tạo cả hai async trước rồi mới await; viết async { ... }.await() liền nhau thì thực chất vẫn tuần tự. Bọc trong coroutineScope để nếu một request lỗi thì request còn lại bị huỷ theo và exception được ném ra đúng chỗ gọi, bắt bằng try/catch bên ngoài. Lưu ý async không có nghĩa là \"chạy ở background\": nó vẫn chạy trên dispatcher của scope, việc chuyển thread là trách nhiệm của withContext hoặc của hàm suspend main-safe như hàm suspend của Retrofit."}}]}</script>
 </head>
 <body>
 <header class="topbar">

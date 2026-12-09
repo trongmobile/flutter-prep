@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Junior: Màn thanh toán hỗ trợ tiền mặt, thẻ (kèm 4 số cuối) và ví điện tử (kèm tên…</title>
+<title>Màn thanh toán hỗ trợ tiền mặt, thẻ (kèm 4 số cuối) và ví điện tử (kèm tên… | Phỏng vấn Android</title>
 <meta name="description" content="Mỗi hằng của enum class là một instance duy nhất được tạo sẵn, mọi hằng có cùng tập property với giá trị cố định, nên không gắn được dữ liệu riêng cho từng l…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-jun-q03.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/junior/"},{"@type":"ListItem","position":5,"name":"Màn thanh toán hỗ trợ tiền mặt, thẻ (kèm 4 số c…","item":"https://trongmobile.github.io/flutter-prep/s/and-jun-q03.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Màn thanh toán hỗ trợ tiền mặt, thẻ (kèm 4 số cuối) và ví điện tử (kèm tên ví). Vì sao enum class không đủ để mô tả, và bạn dùng sealed class/sealed interface thế nào?","acceptedAnswer":{"@type":"Answer","text":"Mỗi hằng của enum class là một instance duy nhất được tạo sẵn, mọi hằng có cùng tập property với giá trị cố định, nên không gắn được dữ liệu riêng cho từng lần dùng: không thể có Card mang số 1234 cho đơn này và 5678 cho đơn khác. sealed cũng giới hạn tập kiểu con ngay lúc compile (chỉ khai báo được trong cùng module và cùng package), nhưng mỗi kiểu con là class bình thường: có thể là data class mang field riêng và tạo bao nhiêu instance cũng được; kiểu không cần dữ liệu thì dùng data object. Vì compiler biết đủ các kiểu con, when trên kiểu sealed phủ hết các nhánh mà không cần else; thêm phương thức thanh toán mới thì mọi chỗ chưa xử lý báo lỗi compile, miễn là không viết nhánh else. enum vẫn hợp với tập giá trị cố định không mang dữ liệu riêng, như SortOrder.ASC/DESC."}}]}</script>
 </head>
 <body>
 <header class="topbar">

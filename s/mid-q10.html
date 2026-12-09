@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Flutter Middle: Khi viết CustomPainter, shouldRepaint và tham số repaint dùng để làm gì?</title>
+<title>Khi viết CustomPainter, shouldRepaint và tham số repaint dùng để làm gì? | Phỏng vấn Flutter</title>
 <meta name="description" content="shouldRepaint(old) được gọi khi CustomPaint nhận một instance painter mới: trả true nếu dữ liệu vẽ khác (so field với old), trả false để bỏ qua bước paint; l…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/mid-q10.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Flutter","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/"},{"@type":"ListItem","position":4,"name":"Middle","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/middle/"},{"@type":"ListItem","position":5,"name":"Khi viết CustomPainter, shouldRepaint và tham s…","item":"https://trongmobile.github.io/flutter-prep/s/mid-q10.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Khi viết CustomPainter, shouldRepaint và tham số repaint dùng để làm gì?","acceptedAnswer":{"@type":"Answer","text":"shouldRepaint(old) được gọi khi CustomPaint nhận một instance painter mới: trả true nếu dữ liệu vẽ khác (so field với old), trả false để bỏ qua bước paint; luôn true thì lãng phí, luôn false thì chart không cập nhật khi data đổi. Với animation, truyền Listenable (ví dụ AnimationController) vào super(repaint: ...): painter vẽ lại mỗi khi listenable thông báo mà không cần rebuild widget. Giữ paint() nhẹ (không I/O, không tính toán nặng), và với hình animate liên tục có thể bọc RepaintBoundary để không kéo phần còn lại của màn hình repaint theo."}}]}</script>
 </head>
 <body>
 <header class="topbar">

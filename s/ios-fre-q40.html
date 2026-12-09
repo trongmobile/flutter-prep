@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Fresher: Generics trong Swift là gì? Vì sao Array&lt;T&gt; dùng được cho mọi kiểu, và T: Equa…</title>
+<title>Generics trong Swift là gì? Vì sao Array&lt;T&gt; dùng được cho mọi kiểu, và T:… | Phỏng vấn iOS</title>
 <meta name="description" content="Generics cho phép viết một hàm hoặc kiểu dùng chung cho nhiều kiểu dữ liệu mà vẫn kiểm tra kiểu ngay lúc compile, thay vì copy code cho từng kiểu hoặc dùng A…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-fre-q40.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/fresher/"},{"@type":"ListItem","position":5,"name":"Generics trong Swift là gì? Vì sao Array\u003cT> dùn…","item":"https://trongmobile.github.io/flutter-prep/s/ios-fre-q40.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Generics trong Swift là gì? Vì sao Array\u003cT> dùng được cho mọi kiểu, và T: Equatable trong hàm generic nghĩa là gì?","acceptedAnswer":{"@type":"Answer","text":"Generics cho phép viết một hàm hoặc kiểu dùng chung cho nhiều kiểu dữ liệu mà vẫn kiểm tra kiểu ngay lúc compile, thay vì copy code cho từng kiểu hoặc dùng Any rồi ép kiểu. Array\u003cElement> là một struct generic: [Int], [String] hay [Product] đều là cùng một định nghĩa với Element được thay bằng kiểu cụ thể, nên compiler biết numbers[0] là Int mà không cần as!. Hàm generic khai báo tham số kiểu trong \u003cT>. Không có ràng buộc thì bên trong hàm chỉ làm được những gì mọi kiểu đều làm được (gán, truyền đi); muốn so sánh bằng == thì ràng buộc T: Equatable, muốn làm key của Dictionary hoặc phần tử của Set thì T: Hashable, và có thể viết điều kiện bằng mệnh đề where. Khác với Any, generic giữ nguyên thông tin kiểu nên indexOf(3, in: [\"a\"]) bị chặn ngay lúc compile. Lưu ý Stack\u003cInt> và Stack\u003cString> là hai kiểu khác nhau, không gán cho nhau được."}}]}</script>
 </head>
 <body>
 <header class="topbar">

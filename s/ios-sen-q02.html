@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Senior: App mất gần 3 giây cho cold launch và PM muốn giảm một nửa. Bạn phân tích và tố…</title>
+<title>App mất gần 3 giây cho cold launch và PM muốn giảm một nửa. Bạn phân tích… | Phỏng vấn iOS</title>
 <meta name="description" content="Tôi tách launch làm hai đoạn. Trước main: dyld load và link các dynamic framework, chạy static initializer và +load của Objective-C; càng nhiều dynamic frame…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-sen-q02.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Senior","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/senior/"},{"@type":"ListItem","position":5,"name":"App mất gần 3 giây cho cold launch và PM muốn g…","item":"https://trongmobile.github.io/flutter-prep/s/ios-sen-q02.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"App mất gần 3 giây cho cold launch và PM muốn giảm một nửa. Bạn phân tích và tối ưu thế nào?","acceptedAnswer":{"@type":"Answer","text":"Tôi tách launch làm hai đoạn. Trước main: dyld load và link các dynamic framework, chạy static initializer và +load của Objective-C; càng nhiều dynamic framework thì đoạn này càng dài, nên gộp hoặc chuyển sang link static và loại bỏ +load. Từ main tới frame đầu tiên: mọi việc trong didFinishLaunching, khởi tạo SDK, mở database, dựng root view controller; chỉ giữ thứ cần cho frame đầu, còn lại lazy hoặc dời ra sau khi UI hiện. Đo bằng template App Launch của Instruments trên máy thật ở trạng thái cold launch (ví dụ sau khi khởi động lại máy), và theo dõi số liệu thật của user qua Xcode Organizer hoặc MetricKit. Bẫy hay gặp là SDK analytics, quảng cáo khởi tạo đồng bộ và singleton nặng bị chạm tới quá sớm."}}]}</script>
 </head>
 <body>
 <header class="topbar">

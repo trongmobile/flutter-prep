@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Fresher: Trong SwiftUI, $name khác name thế nào? Vì sao TextField cần $name còn Text th…</title>
+<title>Trong SwiftUI, $name khác name thế nào? Vì sao TextField cần $name còn Tex… | Phỏng vấn iOS</title>
 <meta name="description" content="Với @State var name, viết name là đọc giá trị String hiện tại, còn $name là projected value của property wrapper: một Binding&lt;String&gt;, tức một &quot;tay cầm&quot; vừa…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-fre-q44.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/fresher/"},{"@type":"ListItem","position":5,"name":"Trong SwiftUI, $name khác name thế nào? Vì sao…","item":"https://trongmobile.github.io/flutter-prep/s/ios-fre-q44.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Trong SwiftUI, $name khác name thế nào? Vì sao TextField cần $name còn Text thì chỉ cần name?","acceptedAnswer":{"@type":"Answer","text":"Với @State var name, viết name là đọc giá trị String hiện tại, còn $name là projected value của property wrapper: một Binding\u003cString>, tức một \"tay cầm\" vừa đọc vừa ghi vào chính nơi lưu của state. Text(name) chỉ hiển thị nên nhận giá trị thường. TextField(\"Tên\", text: $name) phải ghi ngược lại mỗi khi người dùng gõ nên tham số text có kiểu Binding\u003cString>; Toggle(isOn: $isOn), Slider(value: $volume), Picker(selection: $choice) cũng vậy. Luồng hai chiều: state đổi thì view vẽ lại, người dùng gõ thì binding ghi vào state rồi view vẽ lại. Form là container gom các điều khiển thành biểu mẫu theo kiểu của hệ thống, chia nhóm bằng Section. Binding cũng là cách cho view con sửa state của view cha mà không sở hữu dữ liệu (@Binding var); với model dùng macro @Observable thì dùng @Bindable để lấy $model.name. Bẫy: viết TextField(\"Tên\", text: name) sẽ báo lỗi không chuyển được String sang Binding\u003cString>; và @State nên khai báo private vì nó thuộc riêng view đó."}}]}</script>
 </head>
 <body>
 <header class="topbar">

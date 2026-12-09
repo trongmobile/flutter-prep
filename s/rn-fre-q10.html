@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn React Native Fresher: JSX là gì? Kể vài quy tắc JSX hay bị viết sai, đặc biệt khi dùng tron…</title>
+<title>JSX là gì? Kể vài quy tắc JSX hay bị viết sai, đặc biệt khi dùng trong Rea… | Phỏng vấn React Native</title>
 <meta name="description" content="JSX là cú pháp mở rộng của JavaScript, được Babel biên dịch thành lời gọi hàm (jsx() hoặc React.createElement) tạo ra object mô tả UI, nên bản chất nó là Jav…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/rn-fre-q10.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"React Native","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/fresher/"},{"@type":"ListItem","position":5,"name":"JSX là gì? Kể vài quy tắc JSX hay bị viết sai,…","item":"https://trongmobile.github.io/flutter-prep/s/rn-fre-q10.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"JSX là gì? Kể vài quy tắc JSX hay bị viết sai, đặc biệt khi dùng trong React Native.","acceptedAnswer":{"@type":"Answer","text":"JSX là cú pháp mở rộng của JavaScript, được Babel biên dịch thành lời gọi hàm (jsx() hoặc React.createElement) tạo ra object mô tả UI, nên bản chất nó là JavaScript chứ không phải HTML. Quy tắc cần nhớ: mỗi biểu thức JSX chỉ có một phần tử gốc (bọc bằng View hoặc Fragment \u003c>...\u003c/>), mọi thẻ phải đóng (\u003cImage />), trong {} chỉ đặt được biểu thức nên dùng toán tử ba ngôi hoặc map thay cho if/for, và tên component phải viết hoa chữ cái đầu. Riêng React Native, chữ phải nằm trong \u003cText>: đặt chuỗi trực tiếp trong \u003cView> sẽ lỗi \"Text strings must be rendered within a \u003cText> component\". Style truyền qua prop style dưới dạng object, không có className như web."}}]}</script>
 </head>
 <body>
 <header class="topbar">

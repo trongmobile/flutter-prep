@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Junior: Mảng players chứa struct Player; bạn viết for var p in players { p.score += 1 }…</title>
+<title>Mảng players chứa struct Player; bạn viết for var p in players { p.score +… | Phỏng vấn iOS</title>
 <meta name="description" content="Struct là value type: khi vòng lặp lấy từng phần tử ra, p là một bản sao độc lập, nên p.score += 1 chỉ sửa bản sao rồi bị bỏ đi và mảng gốc không đổi. Nếu vi…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-jun-q26.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/junior/"},{"@type":"ListItem","position":5,"name":"Mảng players chứa struct Player; bạn viết for v…","item":"https://trongmobile.github.io/flutter-prep/s/ios-jun-q26.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Mảng players chứa struct Player; bạn viết for var p in players { p.score += 1 } nhưng điểm trong mảng không đổi, trong khi đổi Player thành class thì lại đổi. Giải thích và sửa cho trường hợp struct thế nào?","acceptedAnswer":{"@type":"Answer","text":"Struct là value type: khi vòng lặp lấy từng phần tử ra, p là một bản sao độc lập, nên p.score += 1 chỉ sửa bản sao rồi bị bỏ đi và mảng gốc không đổi. Nếu viết for p in players thì p là hằng, compiler báo lỗi vì không gán được vào property. Với class, phần tử của mảng là tham chiếu tới object, p trỏ cùng object nên sửa là thấy ngay ở mọi nơi đang giữ nó, kể cả mảng khác bạn vừa gán let backup = players, vì chép mảng lúc này chỉ chép các tham chiếu. Với struct, hãy sửa qua index như players[i].score += 1, hoặc dựng mảng mới bằng map. Chọn struct khi mỗi nơi cần bản dữ liệu riêng, chọn class khi cần một object chung được nhiều nơi thay đổi."}}]}</script>
 </head>
 <body>
 <header class="topbar">

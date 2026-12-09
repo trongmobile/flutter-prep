@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Flutter Fresher: var, dynamic và Object khác nhau thế nào khi khai báo biến?</title>
+<title>var, dynamic và Object khác nhau thế nào khi khai báo biến? | Phỏng vấn Flutter</title>
 <meta name="description" content="var để compiler tự suy ra kiểu từ giá trị khởi tạo và kiểu đó cố định: var name = &#39;An&#39;; thì name là String, gán số vào sẽ lỗi compile. dynamic tắt kiểm tra k…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/fre-q01.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Flutter","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/fresher/"},{"@type":"ListItem","position":5,"name":"var, dynamic và Object khác nhau thế nào khi kh…","item":"https://trongmobile.github.io/flutter-prep/s/fre-q01.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"var, dynamic và Object khác nhau thế nào khi khai báo biến?","acceptedAnswer":{"@type":"Answer","text":"var để compiler tự suy ra kiểu từ giá trị khởi tạo và kiểu đó cố định: var name = 'An'; thì name là String, gán số vào sẽ lỗi compile. dynamic tắt kiểm tra kiểu tĩnh, gọi method nào cũng compile được nhưng sai thì crash lúc runtime; Object nhận mọi giá trị non-null nhưng vẫn được kiểm tra kiểu, muốn dùng method riêng phải kiểm tra is hoặc cast. Pitfall: var x; không có giá trị khởi tạo thì x thành dynamic, nên hạn chế dynamic và chỉ dùng khi thật cần (ví dụ dữ liệu JSON chưa parse)."}}]}</script>
 </head>
 <body>
 <header class="topbar">

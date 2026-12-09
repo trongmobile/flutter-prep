@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Fresher: when trong Kotlin khác switch của Java ở những điểm nào?</title>
+<title>when trong Kotlin khác switch của Java ở những điểm nào? | Phỏng vấn Android</title>
 <meta name="description" content="when không cần break và không có fall-through: nhánh đầu tiên khớp sẽ chạy rồi thoát. Điều kiện linh hoạt hơn nhiều: gộp nhiều giá trị bằng dấu phẩy, kiểm tr…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-fre-q04.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/fresher/"},{"@type":"ListItem","position":5,"name":"when trong Kotlin khác switch của Java ở những…","item":"https://trongmobile.github.io/flutter-prep/s/and-fre-q04.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"when trong Kotlin khác switch của Java ở những điểm nào?","acceptedAnswer":{"@type":"Answer","text":"when không cần break và không có fall-through: nhánh đầu tiên khớp sẽ chạy rồi thoát. Điều kiện linh hoạt hơn nhiều: gộp nhiều giá trị bằng dấu phẩy, kiểm tra khoảng với in 5..7, kiểm tra kiểu với is (kèm smart cast), hoặc viết when không có đối số để thay chuỗi if-else if dài. when còn là expression nên trả về được giá trị; khi dùng như expression thì phải phủ hết mọi trường hợp, thường bằng nhánh else (với enum hay sealed class đã liệt kê đủ thì không cần else)."}}]}</script>
 </head>
 <body>
 <header class="topbar">

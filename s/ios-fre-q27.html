@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Fresher: Stored property, computed property, lazy và property observer (didSet) khác nh…</title>
+<title>Stored property, computed property, lazy và property observer (didSet) khá… | Phỏng vấn iOS</title>
 <meta name="description" content="Stored property lưu giá trị ngay trong instance (var hoặc let). Computed property không lưu gì mà tính lại mỗi lần đọc qua get (và tuỳ chọn set), hợp cho giá…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-fre-q27.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/fresher/"},{"@type":"ListItem","position":5,"name":"Stored property, computed property, lazy và pro…","item":"https://trongmobile.github.io/flutter-prep/s/ios-fre-q27.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Stored property, computed property, lazy và property observer (didSet) khác nhau thế nào?","acceptedAnswer":{"@type":"Answer","text":"Stored property lưu giá trị ngay trong instance (var hoặc let). Computed property không lưu gì mà tính lại mỗi lần đọc qua get (và tuỳ chọn set), hợp cho giá trị suy ra từ property khác như area hay fullName; nó luôn khai báo bằng var. lazy var chỉ tính giá trị ở lần truy cập đầu tiên rồi lưu lại, hợp cho thứ tốn kém như DateFormatter hay view phức tạp; nó chỉ dùng được với var, và trong struct thì việc truy cập lần đầu là mutating. Property observer willSet/didSet chạy ngay trước và sau mỗi lần giá trị thay đổi, hay dùng để cập nhật UI khi model đổi; chúng không chạy khi gán giá trị trong init của chính type đó. Nhớ phân biệt: computed property chạy lại code mỗi lần đọc nên đừng đặt việc nặng ở đó."}}]}</script>
 </head>
 <body>
 <header class="topbar">

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Junior: Vì sao nên dùng ListAdapter + DiffUtil.ItemCallback thay vì gọi notifyDataS…</title>
+<title>Vì sao nên dùng ListAdapter + DiffUtil.ItemCallback thay vì gọi notifyData… | Phỏng vấn Android</title>
 <meta name="description" content="notifyDataSetChanged() báo rằng mọi thứ có thể đã đổi: RecyclerView phải bind lại toàn bộ item đang hiển thị, mất animation thêm/xoá và vị trí cuộn có thể nh…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-jun-q21.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/junior/"},{"@type":"ListItem","position":5,"name":"Vì sao nên dùng ListAdapter + DiffUtil.ItemCall…","item":"https://trongmobile.github.io/flutter-prep/s/and-jun-q21.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Vì sao nên dùng ListAdapter + DiffUtil.ItemCallback thay vì gọi notifyDataSetChanged() mỗi khi danh sách đổi? areItemsTheSame và areContentsTheSame khác nhau thế nào?","acceptedAnswer":{"@type":"Answer","text":"notifyDataSetChanged() báo rằng mọi thứ có thể đã đổi: RecyclerView phải bind lại toàn bộ item đang hiển thị, mất animation thêm/xoá và vị trí cuộn có thể nhảy. ListAdapter tính diff giữa list cũ và mới trên background thread rồi tự gọi đúng các notifyItemInserted/Removed/Changed. areItemsTheSame trả lời câu hỏi \"có phải cùng một item không\", thường so id; areContentsTheSame chỉ được gọi khi đã là cùng item, trả lời \"nội dung hiển thị có đổi không\", thường dùng == của data class. Bẫy hay gặp là sửa trực tiếp list hoặc object đã submit rồi submitList lại: ListAdapter không thấy khác biệt, nên luôn submit một list mới với item mới (tạo bằng copy)."}}]}</script>
 </head>
 <body>
 <header class="topbar">

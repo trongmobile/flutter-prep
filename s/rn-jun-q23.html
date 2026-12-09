@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn React Native Junior: Bạn debug một lỗi logic JS và một màn hình re-render quá nhiều thế nào…</title>
+<title>Bạn debug một lỗi logic JS và một màn hình re-render quá nhiều thế nào? Vì… | Phỏng vấn React Native</title>
 <meta name="description" content="Với React Native hiện tại chạy Hermes, công cụ chính là React Native DevTools: mở từ Dev Menu hoặc nhấn j trong terminal đang chạy Metro, có Console, Sources…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/rn-jun-q23.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"React Native","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/junior/"},{"@type":"ListItem","position":5,"name":"Bạn debug một lỗi logic JS và một màn hình re-r…","item":"https://trongmobile.github.io/flutter-prep/s/rn-jun-q23.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Bạn debug một lỗi logic JS và một màn hình re-render quá nhiều thế nào? Vì sao các hướng dẫn cũ dùng Flipper hay \"Debug JS Remotely\" trên Chrome không còn phù hợp?","acceptedAnswer":{"@type":"Answer","text":"Với React Native hiện tại chạy Hermes, công cụ chính là React Native DevTools: mở từ Dev Menu hoặc nhấn j trong terminal đang chạy Metro, có Console, Sources để đặt breakpoint, cùng tab Components và Profiler của React DevTools để xem props/state và đo component nào render lại, mất bao lâu. Flipper đã bị bỏ khỏi template mặc định, còn Remote JS Debugging chạy JS trên V8 của Chrome thay vì trên thiết bị nên hành vi có thể khác thật (khác engine, gọi native đồng bộ không chạy) và đã bị deprecated. Lỗi phía native thì đọc Logcat trong Android Studio hoặc console của Xcode; lỗi network có thể log ở tầng API client hoặc dùng proxy như Proxyman, Charles."}}]}</script>
 </head>
 <body>
 <header class="topbar">

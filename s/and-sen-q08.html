@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Senior: GC của ART đã chạy concurrent, vậy vì sao vẫn nên tránh tạo object trong on…</title>
+<title>GC của ART đã chạy concurrent, vậy vì sao vẫn nên tránh tạo object trong o… | Phỏng vấn Android</title>
 <meta name="description" content="GC concurrent (concurrent copying, có từ Android 8) giảm mạnh thời gian dừng app nhưng không miễn phí: cấp phát dày khiến GC chạy thường xuyên, tốn CPU và bă…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-sen-q08.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Senior","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/senior/"},{"@type":"ListItem","position":5,"name":"GC của ART đã chạy concurrent, vậy vì sao vẫn n…","item":"https://trongmobile.github.io/flutter-prep/s/and-sen-q08.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"GC của ART đã chạy concurrent, vậy vì sao vẫn nên tránh tạo object trong onDraw(), onBindViewHolder hay vòng lặp animation? Bạn phát hiện allocation churn bằng cách nào?","acceptedAnswer":{"@type":"Answer","text":"GC concurrent (concurrent copying, có từ Android 8) giảm mạnh thời gian dừng app nhưng không miễn phí: cấp phát dày khiến GC chạy thường xuyên, tốn CPU và băng thông bộ nhớ, tranh tài nguyên với main thread và RenderThread, và vẫn có những pause ngắn. Trên máy yếu, chừng đó đủ làm lỡ deadline frame (khoảng 16ms ở 60Hz, 8ms ở 120Hz). onDraw có thể chạy mỗi frame, nên tạo Paint, Path, Rect mới mỗi lần nghĩa là hàng nghìn object mỗi giây. Cách làm đúng: khởi tạo trước thành field rồi tái sử dụng, tránh autoboxing, iterator và nối chuỗi trong code nóng. Để phát hiện: Memory Profiler của Android Studio (ghi lại allocation, xem biểu đồ răng cưa và call stack), Perfetto để thấy GC trùng với frame chậm, và lint DrawAllocation cảnh báo sẵn khi cấp phát trong onDraw."}}]}</script>
 </head>
 <body>
 <header class="topbar">

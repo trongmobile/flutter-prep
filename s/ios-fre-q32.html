@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Fresher: some View trong var body: some View nghĩa là gì? Vì sao không viết thẳng View…</title>
+<title>some View trong var body: some View nghĩa là gì? Vì sao không viết thẳng V… | Phỏng vấn iOS</title>
 <meta name="description" content="View là protocol có associated type (Body), nên trước đây không dùng trần làm kiểu trả về được. some View là opaque return type: hàm trả về đúng một kiểu cụ…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-fre-q32.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/fresher/"},{"@type":"ListItem","position":5,"name":"some View trong var body: some View nghĩa là gì…","item":"https://trongmobile.github.io/flutter-prep/s/ios-fre-q32.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"some View trong var body: some View nghĩa là gì? Vì sao không viết thẳng View làm kiểu trả về được?","acceptedAnswer":{"@type":"Answer","text":"View là protocol có associated type (Body), nên trước đây không dùng trần làm kiểu trả về được. some View là opaque return type: hàm trả về đúng một kiểu cụ thể tuân thủ View, compiler biết kiểu thật (ví dụ ModifiedContent\u003cText, _PaddingLayout>) còn nơi gọi chỉ thấy \"một thứ là View\". Nhờ giữ nguyên thông tin kiểu mà SwiftUI so sánh và cập nhật cây view hiệu quả, khác với việc bọc tất cả vào AnyView (xoá kiểu, mất tối ưu). Hệ quả: mọi nhánh trong body phải ra cùng một kiểu cụ thể. if/else trong body trả về hai view khác kiểu vẫn hợp lệ vì body được gắn @ViewBuilder, nó gói hai nhánh vào một kiểu chung. Ở hàm thường thì không có sẵn điều này: hai câu return khác kiểu gây lỗi \"Function declares an opaque return type, but the return statements in its body do not have matching underlying types\", nên cần thêm @ViewBuilder hoặc bọc bằng Group."}}]}</script>
 </head>
 <body>
 <header class="topbar">

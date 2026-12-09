@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Junior: Bạn chuẩn bị build bản release đầu tiên đưa lên Google Play. Đồng nghiệp đã…</title>
+<title>Bạn chuẩn bị build bản release đầu tiên đưa lên Google Play. Đồng nghiệp đ… | Phỏng vấn Android</title>
 <meta name="description" content="Keystore là danh tính của app: ai có file cùng mật khẩu thì ký được bản cập nhật giả mạo. Vì vậy .jks và mật khẩu không bao giờ vào Git (thêm vào .gitignore)…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-jun-q47.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/junior/"},{"@type":"ListItem","position":5,"name":"Bạn chuẩn bị build bản release đầu tiên đưa lên…","item":"https://trongmobile.github.io/flutter-prep/s/and-jun-q47.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Bạn chuẩn bị build bản release đầu tiên đưa lên Google Play. Đồng nghiệp đã commit file release.jks cùng mật khẩu keystore ghi thẳng trong build.gradle.kts lên Git. Vì sao đó là vấn đề, cấu hình signing đúng thế nào, và isMinifyEnabled, isShrinkResources, Play App Signing có vai trò gì?","acceptedAnswer":{"@type":"Answer","text":"Keystore là danh tính của app: ai có file cùng mật khẩu thì ký được bản cập nhật giả mạo. Vì vậy .jks và mật khẩu không bao giờ vào Git (thêm vào .gitignore); lỡ commit rồi thì coi như đã lộ, phải đổi khoá chứ không chỉ xoá file vì lịch sử Git vẫn còn. Đọc thông tin ký từ keystore.properties nằm ngoài repo (hoặc biến môi trường và secret trên CI) trong signingConfigs. Với Play App Signing, bạn ký bằng upload key còn Google giữ khoá ký thật và ký lại bản phân phối: mất upload key vẫn xin Google đặt lại được, còn tự giữ khoá mà mất thì không cập nhật được app đã phát hành nữa. Trong build type release, isMinifyEnabled = true bật R8 (rút gọn, tối ưu, làm rối code) cùng proguardFiles(...), còn isShrinkResources = true loại resource không dùng và chỉ hoạt động khi đã minify. Bẫy: sau khi bật R8 phải chạy thử bản release vì lỗi chỉ lộ ở đó (thường do thiếu keep rule với reflection/serialization); giữ mapping.txt của từng bản (Play Console tự nhận khi upload AAB) để giải mã stack trace; versionCode phải tăng ở mỗi lần phát hành."}}]}</script>
 </head>
 <body>
 <header class="topbar">

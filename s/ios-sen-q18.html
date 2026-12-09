@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Senior: Team bảo mật yêu cầu certificate pinning cho API thanh toán. Bạn triển khai thế…</title>
+<title>Team bảo mật yêu cầu certificate pinning cho API thanh toán. Bạn triển kha… | Phỏng vấn iOS</title>
 <meta name="description" content="Tôi pin public key (hash SPKI) thay vì cả certificate, vì certificate được gia hạn định kỳ còn cặp khoá có thể giữ nguyên; và luôn có ít nhất một pin dự phòn…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-sen-q18.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Senior","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/senior/"},{"@type":"ListItem","position":5,"name":"Team bảo mật yêu cầu certificate pinning cho AP…","item":"https://trongmobile.github.io/flutter-prep/s/ios-sen-q18.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Team bảo mật yêu cầu certificate pinning cho API thanh toán. Bạn triển khai thế nào để app không 'chết' hàng loạt khi server đổi chứng chỉ?","acceptedAnswer":{"@type":"Answer","text":"Tôi pin public key (hash SPKI) thay vì cả certificate, vì certificate được gia hạn định kỳ còn cặp khoá có thể giữ nguyên; và luôn có ít nhất một pin dự phòng cho khoá sẽ xoay sang, để app đang chạy ngoài thị trường không mất kết nối. Từ iOS 14 có thể khai báo NSPinnedDomains ngay trong phần ATS của Info.plist; cần linh hoạt hơn thì tự kiểm tra trong urlSession(_:didReceive:completionHandler:): đánh giá trust chuẩn trước, rồi so hash public key trong chuỗi chứng chỉ với danh sách pin. Quy trình quan trọng không kém code: lịch xoay khoá thống nhất với backend, log lỗi pinning để phát hiện sớm, và có sẵn cơ chế buộc cập nhật. Pinning không chống được kẻ tấn công kiểm soát thiết bị (hook bằng Frida là bỏ qua được), nên nó chỉ là một lớp phòng thủ."}}]}</script>
 </head>
 <body>
 <header class="topbar">

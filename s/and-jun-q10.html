@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Junior: ViewModel đã giữ được dữ liệu khi xoay máy, vậy khi nào vẫn cần SavedStateH…</title>
+<title>ViewModel đã giữ được dữ liệu khi xoay máy, vậy khi nào vẫn cần SavedState… | Phỏng vấn Android</title>
 <meta name="description" content="ViewModel chỉ sống trong bộ nhớ của process. Khi app ở background và hệ thống kill process để lấy RAM (process death), người dùng quay lại thì Activity được…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-jun-q10.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/junior/"},{"@type":"ListItem","position":5,"name":"ViewModel đã giữ được dữ liệu khi xoay máy, vậy…","item":"https://trongmobile.github.io/flutter-prep/s/and-jun-q10.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ViewModel đã giữ được dữ liệu khi xoay máy, vậy khi nào vẫn cần SavedStateHandle hoặc onSaveInstanceState?","acceptedAnswer":{"@type":"Answer","text":"ViewModel chỉ sống trong bộ nhớ của process. Khi app ở background và hệ thống kill process để lấy RAM (process death), người dùng quay lại thì Activity được khôi phục đúng màn hình cũ nhưng ViewModel là instance mới, trống trơn. onSaveInstanceState lưu dữ liệu vào Bundle được hệ thống giữ lại qua process death; SavedStateHandle đưa cơ chế đó vào ViewModel dưới dạng key-value, đọc được dưới dạng StateFlow qua getStateFlow(). Chỉ nên lưu dữ liệu nhỏ như id, từ khoá tìm kiếm, nội dung form đang nhập; dữ liệu lớn để trong database rồi load lại theo id, vì Bundle quá lớn có thể gây TransactionTooLargeException. Có thể giả lập process death bằng adb shell am kill \u003cpackage> khi app đang ở background."}}]}</script>
 </head>
 <body>
 <header class="topbar">

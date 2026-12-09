@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Flutter Senior: Bạn phát hiện và phòng ngừa memory leak trong một app Flutter lớn như thế n…</title>
+<title>Bạn phát hiện và phòng ngừa memory leak trong một app Flutter lớn như thế… | Phỏng vấn Flutter</title>
 <meta name="description" content="Dấu hiệu thường là memory tăng dần sau mỗi lần mở/đóng cùng một màn hình; tôi lặp lại flow đó nhiều lần, chụp heap snapshot trong DevTools Memory trước và sa…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/sen-q04.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Flutter","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/"},{"@type":"ListItem","position":4,"name":"Senior","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/senior/"},{"@type":"ListItem","position":5,"name":"Bạn phát hiện và phòng ngừa memory leak trong m…","item":"https://trongmobile.github.io/flutter-prep/s/sen-q04.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Bạn phát hiện và phòng ngừa memory leak trong một app Flutter lớn như thế nào?","acceptedAnswer":{"@type":"Answer","text":"Dấu hiệu thường là memory tăng dần sau mỗi lần mở/đóng cùng một màn hình; tôi lặp lại flow đó nhiều lần, chụp heap snapshot trong DevTools Memory trước và sau rồi diff để tìm class không giảm (thường là State, controller, model lớn) và lần theo retaining path. Nguyên nhân phổ biến: không dispose AnimationController/TextEditingController/ScrollController, không cancel StreamSubscription hoặc removeListener khỏi object sống lâu, và closure giữ BuildContext hay this bị lưu vào singleton, cache static hoặc callback của SDK native. Ở quy mô team, tôi bật leak tracking cho widget test bằng leak_tracker_flutter_testing (LeakTesting.enable() trong flutter_test_config.dart) để CI bắt các object của framework không được dispose, bật thêm lint như cancel_subscriptions, và thống nhất quy tắc 'ai tạo thì người đó dispose'. Lưu ý heap snapshot chủ yếu phản ánh Dart heap; ảnh đã decode hay memory của SDK native cần xem thêm bằng Android Studio Profiler hoặc Xcode Instruments."}}]}</script>
 </head>
 <body>
 <header class="topbar">

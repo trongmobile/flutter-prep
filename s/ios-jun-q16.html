@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Junior: App thỉnh thoảng crash với lỗi Invalid update: invalid number of rows in sectio…</title>
+<title>App thỉnh thoảng crash với lỗi Invalid update: invalid number of rows in s… | Phỏng vấn iOS</title>
 <meta name="description" content="Lỗi xảy ra khi số row mà data source báo sau cập nhật không khớp với số row trước đó cộng trừ các thay đổi bạn khai báo, thường do quên cập nhật mảng hoặc cậ…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-jun-q16.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/junior/"},{"@type":"ListItem","position":5,"name":"App thỉnh thoảng crash với lỗi Invalid update:…","item":"https://trongmobile.github.io/flutter-prep/s/ios-jun-q16.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"App thỉnh thoảng crash với lỗi Invalid update: invalid number of rows in section 0 khi thêm, xoá item rồi gọi insertRows/deleteRows. Diffable data source giúp gì, dùng thế nào?","acceptedAnswer":{"@type":"Answer","text":"Lỗi xảy ra khi số row mà data source báo sau cập nhật không khớp với số row trước đó cộng trừ các thay đổi bạn khai báo, thường do quên cập nhật mảng hoặc cập nhật sai thứ tự. UITableViewDiffableDataSource thay cách làm thủ công đó: bạn dựng một NSDiffableDataSourceSnapshot mô tả toàn bộ section và item hiện tại rồi apply, nó tự tính khác biệt và chạy animation, nên không còn chuyện lệch số lượng. Item identifier phải Hashable và duy nhất trong snapshot; nên dùng id ổn định của model, vì nếu dùng cả struct làm identifier thì mỗi lần sửa nội dung sẽ bị coi là xoá rồi chèn item mới."}}]}</script>
 </head>
 <body>
 <header class="topbar">

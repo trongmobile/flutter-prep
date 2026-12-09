@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Junior: Backend đổi API: field avatar lúc bị bỏ hẳn, lúc là null, còn full_name khá…</title>
+<title>Backend đổi API: field avatar lúc bị bỏ hẳn, lúc là null, còn full_name kh… | Phỏng vấn Android</title>
 <meta name="description" content="Với kotlinx.serialization, property không có giá trị mặc định là bắt buộc: thiếu field thì MissingFieldException, gặp null cho property non-null thì Serializ…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-jun-q43.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/junior/"},{"@type":"ListItem","position":5,"name":"Backend đổi API: field avatar lúc bị bỏ hẳn, lú…","item":"https://trongmobile.github.io/flutter-prep/s/and-jun-q43.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Backend đổi API: field avatar lúc bị bỏ hẳn, lúc là null, còn full_name khác tên property fullName trong data class. Dùng Gson thì parse không báo lỗi nhưng app crash NullPointerException ở màn sau đó, còn dùng kotlinx.serialization thì crash MissingFieldException. Giải thích nguyên nhân và cách khai báo model cho đúng.","acceptedAnswer":{"@type":"Answer","text":"Với kotlinx.serialization, property không có giá trị mặc định là bắt buộc: thiếu field thì MissingFieldException, gặp null cho property non-null thì SerializationException. Gson dùng reflection nên bỏ qua null-safety và giá trị mặc định của Kotlin: field thiếu hoặc null vẫn được gán null vào property non-null (String) mà không báo lỗi, đến khi dùng mới NPE ở chỗ khác, rất khó truy. Khai báo đúng: field có thể thiếu hoặc null thì để kiểu nullable kèm mặc định val avatar: String? = null; đổi tên bằng @SerialName(\"full_name\") (kotlinx), @SerializedName (Gson) hay @Json(name = ...) (Moshi). Cấu hình Json { ignoreUnknownKeys = true } để backend thêm field mới không làm app crash (mặc định kotlinx ném lỗi khi gặp field lạ), và coerceInputValues = true để giá trị null hoặc enum lạ của property có mặc định rơi về mặc định. Nên tách DTO (khớp JSON) khỏi domain model rồi map bằng toDomain(), để chỗ xử lý dữ liệu server \"bẩn\" nằm ở một nơi, thay vì rải !! khắp app."}}]}</script>
 </head>
 <body>
 <header class="topbar">

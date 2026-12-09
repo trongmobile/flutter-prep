@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn React Native Fresher: Button, TouchableOpacity và Pressable khác nhau thế nào? Làm nút bấm…</title>
+<title>Button, TouchableOpacity và Pressable khác nhau thế nào? Làm nút bấm theo… | Phỏng vấn React Native</title>
 <meta name="description" content="Button của core rất đơn giản: chỉ có title, color, disabled…, giao diện theo nền tảng và không nhận prop style, nên hiếm khi khớp thiết kế. TouchableOpacity…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/rn-fre-q18.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"React Native","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/fresher/"},{"@type":"ListItem","position":5,"name":"Button, TouchableOpacity và Pressable khác nhau…","item":"https://trongmobile.github.io/flutter-prep/s/rn-fre-q18.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Button, TouchableOpacity và Pressable khác nhau thế nào? Làm nút bấm theo thiết kế riêng thì dùng gì?","acceptedAnswer":{"@type":"Answer","text":"Button của core rất đơn giản: chỉ có title, color, disabled…, giao diện theo nền tảng và không nhận prop style, nên hiếm khi khớp thiết kế. TouchableOpacity tự mờ đi khi nhấn, là API cũ nhưng vẫn chạy tốt. Pressable là API mới được khuyến nghị: có onPress, onPressIn, onPressOut, onLongPress, cho style và children là hàm nhận { pressed } để tự đổi giao diện khi nhấn, có hitSlop để mở rộng vùng chạm và android_ripple cho hiệu ứng gợn sóng. Nút theo thiết kế riêng thường dựng bằng Pressable + Text; nhớ giữ vùng chạm đủ lớn (khoảng 44pt trên iOS, 48dp trên Android) và disabled khi đang gửi request để tránh bấm hai lần."}}]}</script>
 </head>
 <body>
 <header class="topbar">

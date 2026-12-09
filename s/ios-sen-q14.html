@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Senior: App chính, widget và Notification Service Extension cần dùng chung trạng thái đ…</title>
+<title>App chính, widget và Notification Service Extension cần dùng chung trạng t… | Phỏng vấn iOS</title>
 <meta name="description" content="Extension là process riêng với sandbox riêng, nên các target phải bật cùng một App Group: file và database đặt trong container của group, cấu hình nhỏ dùng U…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-sen-q14.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Senior","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/senior/"},{"@type":"ListItem","position":5,"name":"App chính, widget và Notification Service Exten…","item":"https://trongmobile.github.io/flutter-prep/s/ios-sen-q14.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"App chính, widget và Notification Service Extension cần dùng chung trạng thái đăng nhập và database. Bạn tổ chức thế nào, cần lưu ý gì?","acceptedAnswer":{"@type":"Answer","text":"Extension là process riêng với sandbox riêng, nên các target phải bật cùng một App Group: file và database đặt trong container của group, cấu hình nhỏ dùng UserDefaults(suiteName:), còn token để trong Keychain với access group dùng chung. Hai process có thể ghi cùng lúc nên cần cơ chế phối hợp: SQLite chạy WAL, Core Data bật persistent history tracking để app thấy thay đổi do extension ghi, và báo widget vẽ lại bằng WidgetCenter. Extension có giới hạn memory chặt hơn app nhiều, nên đừng khởi tạo cả dependency graph của app bên trong. Bẫy nặng nhất là crash 0xdead10cc: process bị suspend khi đang giữ file lock hoặc transaction SQLite trong shared container sẽ bị hệ thống kill, vì vậy phải ghi xong trước khi vào background hoặc bọc thao tác ghi bằng background task."}}]}</script>
 </head>
 <body>
 <header class="topbar">

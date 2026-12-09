@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Middle: Swift Testing (@Test, #expect) khác XCTest ở những điểm nào? Dự án đang có vài…</title>
+<title>Swift Testing (@Test, #expect) khác XCTest ở những điểm nào? Dự án đang có… | Phỏng vấn iOS</title>
 <meta name="description" content="Swift Testing dùng macro thay cho quy ước đặt tên: hàm gắn @Test là một test, không cần kế thừa XCTestCase, suite có thể là struct và mỗi test chạy trên một…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-mid-q24.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Middle","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/middle/"},{"@type":"ListItem","position":5,"name":"Swift Testing (@Test, #expect) khác XCTest ở nh…","item":"https://trongmobile.github.io/flutter-prep/s/ios-mid-q24.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Swift Testing (@Test, #expect) khác XCTest ở những điểm nào? Dự án đang có vài trăm test XCTest thì có nên chuyển hết không?","acceptedAnswer":{"@type":"Answer","text":"Swift Testing dùng macro thay cho quy ước đặt tên: hàm gắn @Test là một test, không cần kế thừa XCTestCase, suite có thể là struct và mỗi test chạy trên một instance mới. #expect(a == b) thay cho cả họ XCTAssert... và khi fail hiển thị rõ giá trị từng vế; #require thì dừng test ngay khi điều kiện sai, hay dùng để unwrap optional. Có sẵn test tham số hoá @Test(arguments:), trait như .tags, .disabled, và mặc định chạy song song nên test dùng chung state toàn cục dễ flaky. Hai framework chạy chung được trong cùng target, nên không cần chuyển hết: viết test mới bằng Swift Testing, chuyển dần khi động vào test cũ. UI test và performance test (XCUIApplication, measure) hiện vẫn viết bằng XCTest."}}]}</script>
 </head>
 <body>
 <header class="topbar">

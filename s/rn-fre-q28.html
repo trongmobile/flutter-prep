@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn React Native Fresher: Vì sao nên dùng TypeScript trong React Native? Khai báo kiểu cho useS…</title>
+<title>Vì sao nên dùng TypeScript trong React Native? Khai báo kiểu cho useState… | Phỏng vấn React Native</title>
 <meta name="description" content="TypeScript bắt lỗi sai kiểu, sai tên prop hay thiếu tham số ngay trong editor trước khi chạy app và cho gợi ý code tốt hơn; template của React Native hiện cũ…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/rn-fre-q28.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"React Native","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/fresher/"},{"@type":"ListItem","position":5,"name":"Vì sao nên dùng TypeScript trong React Native?…","item":"https://trongmobile.github.io/flutter-prep/s/rn-fre-q28.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Vì sao nên dùng TypeScript trong React Native? Khai báo kiểu cho useState và dữ liệu API thế nào, và any khác unknown ra sao?","acceptedAnswer":{"@type":"Answer","text":"TypeScript bắt lỗi sai kiểu, sai tên prop hay thiếu tham số ngay trong editor trước khi chạy app và cho gợi ý code tốt hơn; template của React Native hiện cũng mặc định dùng TS. Nó chỉ kiểm tra lúc phát triển, lúc chạy vẫn là JavaScript thuần. useState suy luận kiểu từ giá trị khởi tạo, nên khi khởi tạo bằng null hoặc mảng rỗng bạn phải chỉ rõ bằng generic, như useState\u003cUser | null>(null). Dữ liệu API chỉ là kiểu bạn \"hứa\" với compiler (as User), TS không kiểm tra response thật, nên nếu server không đáng tin hãy kiểm tra thêm bằng thư viện như Zod. any tắt hoàn toàn việc kiểm tra kiểu cho giá trị đó, dùng nhiều thì mất ý nghĩa của TS; unknown an toàn hơn: nhận mọi giá trị nhưng phải thu hẹp kiểu (typeof, instanceof) rồi mới dùng được, hợp cho lỗi trong catch hay JSON chưa rõ cấu trúc. Union literal như 'idle' | 'loading' | 'error' mô tả trạng thái chặt hơn nhiều so với string."}}]}</script>
 </head>
 <body>
 <header class="topbar">

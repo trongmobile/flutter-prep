@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Flutter Senior: Thiết kế một worker isolate sống lâu để xử lý tác vụ nặng liên tục (mã hoá…</title>
+<title>Thiết kế một worker isolate sống lâu để xử lý tác vụ nặng liên tục (mã hoá… | Phỏng vấn Flutter</title>
 <meta name="description" content="Với tác vụ lẻ tẻ thì Isolate.run là đủ, nhưng khi xử lý liên tục thì spawn mỗi lần vừa tốn chi phí vừa mất state đã khởi tạo, nên tôi spawn một worker bằng I…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/sen-q06.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Flutter","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/"},{"@type":"ListItem","position":4,"name":"Senior","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/senior/"},{"@type":"ListItem","position":5,"name":"Thiết kế một worker isolate sống lâu để xử lý t…","item":"https://trongmobile.github.io/flutter-prep/s/sen-q06.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Thiết kế một worker isolate sống lâu để xử lý tác vụ nặng liên tục (mã hoá file, xử lý ảnh). Bạn lưu ý gì về giao tiếp và truyền dữ liệu lớn?","acceptedAnswer":{"@type":"Answer","text":"Với tác vụ lẻ tẻ thì Isolate.run là đủ, nhưng khi xử lý liên tục thì spawn mỗi lần vừa tốn chi phí vừa mất state đã khởi tạo, nên tôi spawn một worker bằng Isolate.spawn, bắt tay để trao đổi SendPort hai chiều, gắn mỗi request một id ánh xạ tới Completer, có timeout, theo dõi lỗi/thoát qua onError/onExit và kill khi không còn dùng. Message giữa các isolate mặc định bị copy, nên với buffer vài chục MB tôi dùng TransferableTypedData: chỉ tốn một lần copy lúc tạo, gửi qua port trong thời gian hằng số, và bên nhận chỉ được materialize() đúng một lần; kết quả cuối của một isolate sắp kết thúc có thể trả bằng Isolate.exit để VM chuyển giao object mà không phải copy. Isolate tạo bằng Isolate.spawn cùng isolate group với isolate gốc nên spawn nhanh và gửi được cả closure, khác với Isolate.spawnUri. Nếu worker cần gọi plugin thì phải truyền RootIsolateToken và gọi BackgroundIsolateBinaryMessenger.ensureInitialized, đồng thời nhớ rằng isolate nền không nhận được message do phía native chủ động gửi."}}]}</script>
 </head>
 <body>
 <header class="topbar">

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn React Native Middle: Sếp hỏi: &#39;Đã có EAS Update rồi thì sao không sửa mọi lỗi qua OTA cho n…</title>
+<title>Sếp hỏi: &#39;Đã có EAS Update rồi thì sao không sửa mọi lỗi qua OTA cho nhanh… | Phỏng vấn React Native</title>
 <meta name="description" content="OTA chỉ thay được JS bundle và asset đi kèm (ảnh, font). Mọi thứ thuộc binary native như thêm hay nâng thư viện có native code, nâng React Native/Expo SDK, đ…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/rn-mid-q22.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"React Native","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/"},{"@type":"ListItem","position":4,"name":"Middle","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/middle/"},{"@type":"ListItem","position":5,"name":"Sếp hỏi: 'Đã có EAS Update rồi thì sao không sử…","item":"https://trongmobile.github.io/flutter-prep/s/rn-mid-q22.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Sếp hỏi: 'Đã có EAS Update rồi thì sao không sửa mọi lỗi qua OTA cho nhanh?'. Bạn giải thích giới hạn của OTA update thế nào?","acceptedAnswer":{"@type":"Answer","text":"OTA chỉ thay được JS bundle và asset đi kèm (ảnh, font). Mọi thứ thuộc binary native như thêm hay nâng thư viện có native code, nâng React Native/Expo SDK, đổi quyền trong Info.plist/AndroidManifest, icon, splash đều cần build mới và nộp store. runtimeVersion đánh dấu bản JS tương thích với binary nào: nếu đẩy JS gọi một native module mà binary cũ không có, app sẽ crash, nên phải đổi runtimeVersion (ví dụ dùng policy fingerprint) mỗi khi phần native thay đổi. Mặc định update được tải khi mở app và chỉ áp dụng ở lần khởi động sau, trừ khi tự gọi fetchUpdateAsync rồi reloadAsync, nên không phải người dùng nào cũng nhận ngay. Chính sách store cũng chỉ chấp nhận OTA cho sửa lỗi và thay đổi nhỏ, không được đổi bản chất của app."}}]}</script>
 </head>
 <body>
 <header class="topbar">

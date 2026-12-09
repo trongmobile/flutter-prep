@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Middle: Test ViewModel có val state = repo.items.map { ... }.stateIn(viewModelScope…</title>
+<title>Test ViewModel có val state = repo.items.map { ... }.stateIn(viewModelScop… | Phỏng vấn Android</title>
 <meta name="description" content="Với WhileSubscribed, upstream chỉ chạy khi có collector; test chỉ đọc vm.state.value mà không ai collect thì stateIn không bắt đầu, nên giá trị mãi là giá tr…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-mid-q33.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Middle","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/middle/"},{"@type":"ListItem","position":5,"name":"Test ViewModel có val state = repo.items.map {…","item":"https://trongmobile.github.io/flutter-prep/s/and-mid-q33.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Test ViewModel có val state = repo.items.map { ... }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), Loading): assertEquals(Success(...), vm.state.value) luôn fail vì state vẫn là Loading. Vì sao, và bạn test Flow, StateFlow với Turbine và runTest thế nào?","acceptedAnswer":{"@type":"Answer","text":"Với WhileSubscribed, upstream chỉ chạy khi có collector; test chỉ đọc vm.state.value mà không ai collect thì stateIn không bắt đầu, nên giá trị mãi là giá trị khởi tạo. Cách xử lý: trong test tạo một collector chạy nền như backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { vm.state.collect {} } rồi mới assert vm.state.value; backgroundScope của runTest tự bị huỷ khi test kết thúc nên không làm test treo. Muốn kiểm tra chuỗi giá trị phát ra thì dùng Turbine: flow.test { assertEquals(Loading, awaitItem()); ...; cancelAndIgnoreRemainingEvents() }, trong đó awaitItem() suspend tới khi có giá trị (có timeout), expectNoEvents() để chắc không phát thêm gì và awaitError() cho trường hợp lỗi. StateFlow có conflation nên có thể không thấy các giá trị trung gian nếu collector không kịp chạy, hãy dùng UnconfinedTestDispatcher cho collector hoặc gọi runCurrent(). Đừng dùng delay hay Thread.sleep để chờ, hãy dùng thời gian ảo (advanceTimeBy, advanceUntilIdle), inject dispatcher vào ViewModel, và gọi Dispatchers.setMain để viewModelScope chạy trên test scheduler."}}]}</script>
 </head>
 <body>
 <header class="topbar">

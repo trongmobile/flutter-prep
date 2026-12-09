@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Senior: Thiết kế sync engine cho app ghi chú offline-first: user sửa trên nhiều thi…</title>
+<title>Thiết kế sync engine cho app ghi chú offline-first: user sửa trên nhiều th… | Phỏng vấn Android</title>
 <meta name="description" content="Mỗi bản ghi có id do client sinh (UUID), version do server cấp, cờ dirty và xoá mềm (tombstone) để đồng bộ được cả thao tác xoá. Mọi thay đổi ghi vào DB loca…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-sen-q23.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Senior","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/senior/"},{"@type":"ListItem","position":5,"name":"Thiết kế sync engine cho app ghi chú offline-fi…","item":"https://trongmobile.github.io/flutter-prep/s/and-sen-q23.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Thiết kế sync engine cho app ghi chú offline-first: user sửa trên nhiều thiết bị, kể cả khi offline. Bạn đồng bộ và xử lý xung đột thế nào?","acceptedAnswer":{"@type":"Answer","text":"Mỗi bản ghi có id do client sinh (UUID), version do server cấp, cờ dirty và xoá mềm (tombstone) để đồng bộ được cả thao tác xoá. Mọi thay đổi ghi vào DB local trước (UI chỉ đọc từ DB), đồng thời thêm vào outbox; một unique work của WorkManager với constraint mạng đẩy outbox lên (push), rồi kéo thay đổi về (pull) theo cursor thay vì tải lại toàn bộ. Xung đột được phát hiện khi server so baseVersion client gửi lên với version hiện tại; khi lệch phải chọn chiến lược: last-write-wins (đơn giản nhưng có thể mất dữ liệu), merge theo từng field, hoặc giữ cả hai bản cho user chọn; văn bản cộng tác thời gian thực mới cần đến CRDT/OT. Đừng lấy giờ máy client làm căn cứ vì có thể lệch. Mọi thao tác phải idempotent để retry an toàn. Sync được kích hoạt khi mở app, khi nhận push báo có thay đổi, và periodic work làm lưới an toàn."}}]}</script>
 </head>
 <body>
 <header class="topbar">

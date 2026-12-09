@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Flutter Middle: Một widget chỉ hiển thị tên người dùng nhưng bị rebuild mỗi khi bất kỳ fiel…</title>
+<title>Một widget chỉ hiển thị tên người dùng nhưng bị rebuild mỗi khi bất kỳ fie… | Phỏng vấn Flutter</title>
 <meta name="description" content="ref.watch(userProvider) làm widget rebuild mỗi khi provider phát giá trị mới (khác theo ==), kể cả khi phần widget dùng không đổi. ref.watch(userProvider.sel…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/mid-q36.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Flutter","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/"},{"@type":"ListItem","position":4,"name":"Middle","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/middle/"},{"@type":"ListItem","position":5,"name":"Một widget chỉ hiển thị tên người dùng nhưng bị…","item":"https://trongmobile.github.io/flutter-prep/s/mid-q36.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Một widget chỉ hiển thị tên người dùng nhưng bị rebuild mỗi khi bất kỳ field nào của User đổi (như điểm thưởng cập nhật liên tục). Bạn dùng ref.watch(provider.select(...)) của Riverpod thế nào, và khi nào select không giúp được?","acceptedAnswer":{"@type":"Answer","text":"ref.watch(userProvider) làm widget rebuild mỗi khi provider phát giá trị mới (khác theo ==), kể cả khi phần widget dùng không đổi. ref.watch(userProvider.select((u) => u.name)) chỉ rebuild khi giá trị mà select trả về đổi (so bằng ==), nên hợp để theo dõi một field của model lớn hay một thuộc tính dẫn xuất (select((s) => s.items.length)). Với AsyncValue, lấy field từ giá trị đã có bằng select((a) => a.asData?.value.name). select cũng dùng được với ref.listen để phản ứng với thay đổi một phần (hiện SnackBar khi riêng error đổi) mà không chạy callback cho các thay đổi khác. Lưu ý: hàm select phải trả về giá trị so sánh được; trả về list hay object mới mỗi lần (.where(...), .toList()) thì luôn khác nên vẫn rebuild liên tục, cần model có == đúng (freezed, Equatable) hoặc trả về kiểu nguyên thuỷ. select chỉ giảm rebuild của widget phía người dùng, còn provider vẫn tính lại bình thường, nên tính toán nặng cần tách thành provider riêng. Chia nhỏ provider theo mối quan tâm (một provider cho profile, một cho điểm thưởng) là cách tối ưu căn bản hơn; đừng rải select khắp nơi để chữa thiết kế state quá to."}}]}</script>
 </head>
 <body>
 <header class="topbar">

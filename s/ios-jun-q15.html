@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Junior: Cell có label mô tả nhiều dòng nhưng chiều cao cell vẫn cố định, chữ bị cắt. Cầ…</title>
+<title>Cell có label mô tả nhiều dòng nhưng chiều cao cell vẫn cố định, chữ bị cắ… | Phỏng vấn iOS</title>
 <meta name="description" content="Đặt tableView.rowHeight = UITableView.automaticDimension cùng một estimatedRowHeight hợp lý, và label phải có numberOfLines = 0. Quan trọng nhất là constrain…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-jun-q15.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/junior/"},{"@type":"ListItem","position":5,"name":"Cell có label mô tả nhiều dòng nhưng chiều cao…","item":"https://trongmobile.github.io/flutter-prep/s/ios-jun-q15.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Cell có label mô tả nhiều dòng nhưng chiều cao cell vẫn cố định, chữ bị cắt. Cần làm gì để self-sizing cell hoạt động?","acceptedAnswer":{"@type":"Answer","text":"Đặt tableView.rowHeight = UITableView.automaticDimension cùng một estimatedRowHeight hợp lý, và label phải có numberOfLines = 0. Quan trọng nhất là constraint bên trong contentView phải tạo thành một chuỗi liên tục từ top tới bottom để Auto Layout tính ra được chiều cao; thiếu constraint bottom, hoặc add subview vào chính cell thay vì contentView, là lý do phổ biến khiến cell không giãn. Ngoài ra kiểm tra xem có ai implement tableView(_:heightForRowAt:) trả về số cố định không, vì nó ghi đè cơ chế tự tính chiều cao."}}]}</script>
 </head>
 <body>
 <header class="topbar">

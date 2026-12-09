@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn React Native Junior: Khi người dùng bật dark mode, nền một số màn vẫn trắng nhưng chữ của T…</title>
+<title>Khi người dùng bật dark mode, nền một số màn vẫn trắng nhưng chữ của TextI… | Phỏng vấn React Native</title>
 <meta name="description" content="useColorScheme() của react-native trả về &#39;light&#39;, &#39;dark&#39; (hoặc null) và làm component render lại khi người dùng đổi chế độ hệ thống. Gọi nó ở một nơi duy nhấ…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/rn-jun-q42.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"React Native","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/junior/"},{"@type":"ListItem","position":5,"name":"Khi người dùng bật dark mode, nền một số màn vẫ…","item":"https://trongmobile.github.io/flutter-prep/s/rn-jun-q42.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Khi người dùng bật dark mode, nền một số màn vẫn trắng nhưng chữ của TextInput và thư viện bên thứ ba lại chuyển sang trắng nên không đọc được; đổi chế độ lúc app đang chạy thì màn đổi, màn không. Bạn hỗ trợ dark mode trong React Native thế nào: useColorScheme, theme provider, StatusBar, và những bẫy nào hay gặp?","acceptedAnswer":{"@type":"Answer","text":"useColorScheme() của react-native trả về 'light', 'dark' (hoặc null) và làm component render lại khi người dùng đổi chế độ hệ thống. Gọi nó ở một nơi duy nhất, thường là ThemeProvider, để chọn bộ màu rồi phát qua Context; component lấy màu theo tên ngữ nghĩa (background, text, border) qua hook useTheme() thay vì hardcode #fff/#000. Bẫy hay gặp: StyleSheet.create ở cấp module chỉ chạy một lần nên màu trong đó không đổi theo theme, hãy tạo style theo theme (hàm makeStyles(theme) kèm useMemo) hoặc đặt màu inline; Appearance.getColorScheme() gọi một lần ở đầu file chỉ là ảnh chụp tại thời điểm đó. Đổi StatusBar theo theme, truyền theme (DefaultTheme/DarkTheme hoặc theme tuỳ chỉnh) cho NavigationContainer để header và tab bar đổi theo, kiểm tra icon và ảnh có nền trong suốt. Với Expo cần đặt userInterfaceStyle là automatic trong app config, nếu không app có thể bị khoá ở giao diện sáng. Muốn cho người dùng chọn Sáng/Tối/Theo hệ thống thì lưu lựa chọn rồi tự quản lý trong Context."}}]}</script>
 </head>
 <body>
 <header class="topbar">

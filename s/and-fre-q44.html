@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Fresher: Unit test là gì? Viết test JUnit cho một hàm tính tiền thế nào, và vì sao…</title>
+<title>Unit test là gì? Viết test JUnit cho một hàm tính tiền thế nào, và vì sao… | Phỏng vấn Android</title>
 <meta name="description" content="Unit test kiểm tra một đơn vị nhỏ (một hàm, một class) một cách tự động, chạy nhanh và độc lập. Test đặt ở src/test chạy trực tiếp trên JVM của máy dev nên k…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-fre-q44.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/fresher/"},{"@type":"ListItem","position":5,"name":"Unit test là gì? Viết test JUnit cho một hàm tí…","item":"https://trongmobile.github.io/flutter-prep/s/and-fre-q44.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Unit test là gì? Viết test JUnit cho một hàm tính tiền thế nào, và vì sao hàm thuần (pure function) dễ test hơn code gắn với Activity?","acceptedAnswer":{"@type":"Answer","text":"Unit test kiểm tra một đơn vị nhỏ (một hàm, một class) một cách tự động, chạy nhanh và độc lập. Test đặt ở src/test chạy trực tiếp trên JVM của máy dev nên không cần máy ảo; còn src/androidTest (instrumented test) chạy trên thiết bị hoặc emulator, dùng cho thứ cần Android thật như UI hay database. Với JUnit, @Test đánh dấu một test, assertEquals(expected, actual) so sánh kết quả (giá trị mong đợi đứng trước), @Before chuẩn bị dữ liệu chung. Mỗi test nên theo mẫu Arrange–Act–Assert, kiểm một điều và đặt tên mô tả hành vi, đồng thời phải thử cả trường hợp biên (rỗng, 0, giá trị âm), không chỉ đường chạy đẹp. Hàm thuần có kết quả chỉ phụ thuộc đầu vào, không đụng Context, UI, mạng hay thời gian, nên chỉ cần gọi và so sánh; logic nằm trong Activity thì phải dựng cả framework mới test được, đó là lý do nên tách logic ra class riêng. Bẫy: test JVM mà gọi Log.d hay API của framework thường lỗi Method ... not mocked."}}]}</script>
 </head>
 <body>
 <header class="topbar">

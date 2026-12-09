@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Flutter Senior: Bản release mới đang staged rollout 10% thì crash-free rate tụt mạnh. Với v…</title>
+<title>Bản release mới đang staged rollout 10% thì crash-free rate tụt mạnh. Với… | Phỏng vấn Flutter</title>
 <meta name="description" content="Việc đầu tiên là cầm máu: tạm dừng staged rollout trên Play Console hoặc phased release trên App Store, và nếu lỗi nằm sau feature flag thì tắt flag từ xa —…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/sen-q15.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Flutter","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/"},{"@type":"ListItem","position":4,"name":"Senior","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/senior/"},{"@type":"ListItem","position":5,"name":"Bản release mới đang staged rollout 10% thì cra…","item":"https://trongmobile.github.io/flutter-prep/s/sen-q15.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Bản release mới đang staged rollout 10% thì crash-free rate tụt mạnh. Với vai trò senior/tech lead, bạn xử lý sự cố này thế nào?","acceptedAnswer":{"@type":"Answer","text":"Việc đầu tiên là cầm máu: tạm dừng staged rollout trên Play Console hoặc phased release trên App Store, và nếu lỗi nằm sau feature flag thì tắt flag từ xa — thường nhanh hơn mọi bản hotfix. Sau đó chỉ định rõ một người điều phối, một kênh liên lạc duy nhất, cập nhật trạng thái định kỳ cho PM và support, trong khi nhóm kỹ thuật dùng stack trace đã symbolicate, breadcrumb và phân bố theo thiết bị/OS để khoanh vùng. Vì store không cho rollback binary trên máy user, cách sửa là hotfix với build number cao hơn (hoặc code push cho lỗi thuần Dart nếu quy trình cho phép), kiểm thử có chủ đích trên đúng nhóm thiết bị lỗi rồi rollout lại từ từ. Kết thúc bằng postmortem không đổ lỗi: timeline, root cause, vì sao test và staged rollout chưa chặn sớm hơn, cùng action item cụ thể có người chịu trách nhiệm."}}]}</script>
 </head>
 <body>
 <header class="topbar">

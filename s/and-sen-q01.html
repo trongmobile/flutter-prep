@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Senior: App có cold start khoảng 2,5 giây trên máy tầm trung, trong Application.onC…</title>
+<title>App có cold start khoảng 2,5 giây trên máy tầm trung, trong Application.on… | Phỏng vấn Android</title>
 <meta name="description" content="Trước hết phải đo đúng: dùng Macrobenchmark với StartupTimingMetric trên máy thật, bản release (R8 bật, không debuggable), và gọi reportFullyDrawn() để có cả…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-sen-q01.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Senior","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/senior/"},{"@type":"ListItem","position":5,"name":"App có cold start khoảng 2,5 giây trên máy tầm…","item":"https://trongmobile.github.io/flutter-prep/s/and-sen-q01.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"App có cold start khoảng 2,5 giây trên máy tầm trung, trong Application.onCreate đang khởi tạo cả chục SDK. Bạn đo và tối ưu thế nào?","acceptedAnswer":{"@type":"Answer","text":"Trước hết phải đo đúng: dùng Macrobenchmark với StartupTimingMetric trên máy thật, bản release (R8 bật, không debuggable), và gọi reportFullyDrawn() để có cả TTFD chứ không chỉ TTID; mở Perfetto/System Trace để xem main thread bận gì trong bindApplication và activityStart. Tối ưu theo thứ tự: SDK nào chưa cần cho frame đầu thì init lazy hoặc dời ra sau first frame; gom các ContentProvider tự khởi tạo của thư viện bằng App Startup (có thể tắt auto-init rồi gọi khi cần); đưa I/O ra khỏi main thread và tránh khởi tạo eager các object nặng trong DI graph. Sau đó thêm Baseline Profile để ART AOT-compile sẵn đường code startup ngay khi cài, cùng Startup Profile để R8 xếp các class startup vào DEX chính. Cuối cùng đưa benchmark vào CI để bắt regression thay vì đo một lần rồi thôi."}}]}</script>
 </head>
 <body>
 <header class="topbar">

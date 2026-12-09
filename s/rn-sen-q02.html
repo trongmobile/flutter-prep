@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn React Native Senior: Fabric thay renderer cũ như thế nào? Những lợi ích nào của Fabric mà u…</title>
+<title>Fabric thay renderer cũ như thế nào? Những lợi ích nào của Fabric mà user… | Phỏng vấn React Native</title>
 <meta name="description" content="Fabric đưa lõi renderer về C++ dùng chung cho iOS và Android. Mỗi lần React render, Fabric tạo shadow tree bất biến (immutable) trong C++, tính layout bằng Y…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/rn-sen-q02.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"React Native","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/"},{"@type":"ListItem","position":4,"name":"Senior","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/senior/"},{"@type":"ListItem","position":5,"name":"Fabric thay renderer cũ như thế nào? Những lợi…","item":"https://trongmobile.github.io/flutter-prep/s/rn-sen-q02.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Fabric thay renderer cũ như thế nào? Những lợi ích nào của Fabric mà user và dev thực sự cảm nhận được?","acceptedAnswer":{"@type":"Answer","text":"Fabric đưa lõi renderer về C++ dùng chung cho iOS và Android. Mỗi lần React render, Fabric tạo shadow tree bất biến (immutable) trong C++, tính layout bằng Yoga, rồi commit cây mới và mount các thay đổi lên view native trên UI thread. Vì shadow tree bất biến và đọc được an toàn từ nhiều thread, renderer hỗ trợ concurrent features của React 18 như startTransition, Suspense, automatic batching — điều kiến trúc cũ không làm được. Fabric cũng cho phép đọc layout đồng bộ: đo vị trí trong useLayoutEffect rồi cập nhật ngay trong cùng frame, nên hết cảnh tooltip hay popover nháy sai vị trí một frame. Với dev, một implementation chung giúp giảm khác biệt hành vi giữa hai nền tảng. Khi migrate cần chú ý: native component cũ dùng requireNativeComponent chỉ chạy được nhờ interop layer, và code dựa vào API nội bộ của UIManager cũ có thể đổi hành vi."}}]}</script>
 </head>
 <body>
 <header class="topbar">

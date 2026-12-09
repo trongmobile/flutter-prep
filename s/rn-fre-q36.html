@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn React Native Fresher: Server chạy ở localhost:3000 trên máy dev nhưng app báo Network reque…</title>
+<title>Server chạy ở localhost:3000 trên máy dev nhưng app báo Network request fa… | Phỏng vấn React Native</title>
 <meta name="description" content="localhost luôn là chính thiết bị đang chạy app. iOS Simulator dùng chung mạng với máy Mac nên http://localhost:3000 thường chạy được. Android Emulator là máy…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/rn-fre-q36.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"React Native","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/fresher/"},{"@type":"ListItem","position":5,"name":"Server chạy ở localhost:3000 trên máy dev nhưng…","item":"https://trongmobile.github.io/flutter-prep/s/rn-fre-q36.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Server chạy ở localhost:3000 trên máy dev nhưng app báo Network request failed. Nguyên nhân thường gặp và cách xử lý trên iOS Simulator, Android Emulator và máy thật?","acceptedAnswer":{"@type":"Answer","text":"localhost luôn là chính thiết bị đang chạy app. iOS Simulator dùng chung mạng với máy Mac nên http://localhost:3000 thường chạy được. Android Emulator là máy ảo riêng, localhost trỏ vào chính emulator; địa chỉ của máy dev là 10.0.2.2 (hoặc chạy adb reverse tcp:3000 tcp:3000 để dùng localhost). Máy thật phải cùng mạng Wi-Fi và dùng IP LAN của máy dev (như 192.168.1.10), đồng thời server phải lắng nghe trên 0.0.0.0 chứ không chỉ 127.0.0.1, và firewall phải cho phép cổng đó. Còn có hai rào cản về HTTP không mã hoá: iOS có App Transport Security, template React Native đã mở cho mạng cục bộ nhưng nếu gọi IP LAN thì vẫn phải khai báo ngoại lệ trong Info.plist; Android 9 trở lên chặn cleartext, template chỉ bật usesCleartextTraffic ở bản debug. Nên đặt base URL theo môi trường thay vì ghi cứng khắp nơi, và dùng HTTPS cho production."}}]}</script>
 </head>
 <body>
 <header class="topbar">

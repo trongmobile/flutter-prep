@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Senior: Làm sao tái hiện và xử lý process death một cách có hệ thống trong app lớn?…</title>
+<title>Làm sao tái hiện và xử lý process death một cách có hệ thống trong app lớn… | Phỏng vấn Android</title>
 <meta name="description" content="Khi app ở background, hệ thống có thể kill process để lấy bộ nhớ. Lúc user quay lại, Android tạo process mới, khôi phục back stack Activity/Fragment (kể cả b…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-sen-q13.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Senior","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/senior/"},{"@type":"ListItem","position":5,"name":"Làm sao tái hiện và xử lý process death một các…","item":"https://trongmobile.github.io/flutter-prep/s/and-sen-q13.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Làm sao tái hiện và xử lý process death một cách có hệ thống trong app lớn? Sau khi process bị kill, state nào mất và state nào được khôi phục?","acceptedAnswer":{"@type":"Answer","text":"Khi app ở background, hệ thống có thể kill process để lấy bộ nhớ. Lúc user quay lại, Android tạo process mới, khôi phục back stack Activity/Fragment (kể cả back stack của Navigation) cùng các Bundle đã lưu, nhưng mọi thứ chỉ nằm trong memory đều mất: singleton, cache, biến static, instance ViewModel cũ. Tái hiện: đưa app xuống background rồi chạy adb shell am kill \u003cpackage>; khác với tuỳ chọn 'Don't keep activities' chỉ destroy Activity còn process vẫn sống. Xử lý: state UI tối thiểu (id, query, tab đang chọn, input của form) lưu bằng SavedStateHandle/rememberSaveable; dữ liệu lớn để trong DB rồi load lại theo id; không giả định singleton đã được màn hình trước khởi tạo, vì màn hình sâu có thể là màn hình đầu tiên chạy trong process mới. Đừng nhét list lớn vào Bundle vì giới hạn Binder transaction (khoảng 1MB) dễ gây TransactionTooLargeException."}}]}</script>
 </head>
 <body>
 <header class="topbar">

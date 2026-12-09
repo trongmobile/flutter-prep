@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Fresher: SwiftUI khác UIKit ở điểm cơ bản nào? Vì sao view trong SwiftUI là struct chứ…</title>
+<title>SwiftUI khác UIKit ở điểm cơ bản nào? Vì sao view trong SwiftUI là struct… | Phỏng vấn iOS</title>
 <meta name="description" content="UIKit theo kiểu imperative: bạn tạo view object rồi tự cập nhật nó khi dữ liệu đổi (label.text = ...). SwiftUI theo kiểu declarative: bạn mô tả UI như một hà…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-fre-q15.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/fresher/"},{"@type":"ListItem","position":5,"name":"SwiftUI khác UIKit ở điểm cơ bản nào? Vì sao vi…","item":"https://trongmobile.github.io/flutter-prep/s/ios-fre-q15.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"SwiftUI khác UIKit ở điểm cơ bản nào? Vì sao view trong SwiftUI là struct chứ không phải class?","acceptedAnswer":{"@type":"Answer","text":"UIKit theo kiểu imperative: bạn tạo view object rồi tự cập nhật nó khi dữ liệu đổi (label.text = ...). SwiftUI theo kiểu declarative: bạn mô tả UI như một hàm của state trong body, khi state đổi SwiftUI tự tính lại body và cập nhật phần khác biệt lên màn hình. View trong SwiftUI là struct nhẹ, chỉ là bản mô tả và được tạo lại liên tục với chi phí thấp, nên đừng lưu dữ liệu cần giữ lâu trong property thường của view. Hai bên dùng chung được: UIHostingController nhúng SwiftUI vào UIKit, còn UIViewRepresentable đưa view UIKit vào SwiftUI."}}]}</script>
 </head>
 <body>
 <header class="topbar">

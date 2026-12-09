@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Flutter Senior: Bật --obfuscate --split-debug-info có bảo vệ được API key và logic nhạy cảm…</title>
+<title>Bật --obfuscate --split-debug-info có bảo vệ được API key và logic nhạy cả… | Phỏng vấn Flutter</title>
 <meta name="description" content="Không đủ: obfuscation chỉ đổi tên class/hàm trong bản AOT cho khó đọc, không mã hoá string hay asset, nên key nhét qua --dart-define hoặc hằng số vẫn trích x…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/sen-q11.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Flutter","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/"},{"@type":"ListItem","position":4,"name":"Senior","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/senior/"},{"@type":"ListItem","position":5,"name":"Bật --obfuscate --split-debug-info có bảo vệ đư…","item":"https://trongmobile.github.io/flutter-prep/s/sen-q11.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Bật --obfuscate --split-debug-info có bảo vệ được API key và logic nhạy cảm trong app không? Bạn xử lý secrets thế nào?","acceptedAnswer":{"@type":"Answer","text":"Không đủ: obfuscation chỉ đổi tên class/hàm trong bản AOT cho khó đọc, không mã hoá string hay asset, nên key nhét qua --dart-define hoặc hằng số vẫn trích xuất được bằng công cụ reverse engineering, và traffic vẫn có thể bị quan sát trên thiết bị do kẻ tấn công kiểm soát. Nguyên tắc là coi mọi thứ trong binary là public: secret thật (key thanh toán, key dịch vụ AI, key quản trị) phải ở backend; app chỉ giữ token ngắn hạn theo user, cất trong Keychain/Keystore qua flutter_secure_storage, và backend có thể xác thực app bằng Play Integrity/App Attest (ví dụ qua Firebase App Check). Key buộc phải nằm ở client như key của Maps SDK thì giới hạn bằng restriction theo package name/bundle id/chữ ký và quota. Về vận hành, --split-debug-info tách symbol ra file riêng: phải lưu trữ và upload đúng file của từng build lên Crashlytics/Sentry, nếu không stack trace production sẽ không đọc được."}}]}</script>
 </head>
 <body>
 <header class="topbar">

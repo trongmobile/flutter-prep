@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Middle: Màn hình Compose cần: tải lại dữ liệu mỗi khi userId đổi, cuộn danh sách lê…</title>
+<title>Màn hình Compose cần: tải lại dữ liệu mỗi khi userId đổi, cuộn danh sách l… | Phỏng vấn Android</title>
 <meta name="description" content="Tải dữ liệu theo userId dùng LaunchedEffect(userId): coroutine chạy khi vào composition, bị huỷ và chạy lại mỗi khi key đổi. Cuộn khi bấm nút là việc do sự k…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-mid-q09.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Middle","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/middle/"},{"@type":"ListItem","position":5,"name":"Màn hình Compose cần: tải lại dữ liệu mỗi khi u…","item":"https://trongmobile.github.io/flutter-prep/s/and-mid-q09.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Màn hình Compose cần: tải lại dữ liệu mỗi khi userId đổi, cuộn danh sách lên đầu khi bấm nút, và đăng ký/huỷ listener của một SDK chat. Mỗi việc dùng side-effect API nào?","acceptedAnswer":{"@type":"Answer","text":"Tải dữ liệu theo userId dùng LaunchedEffect(userId): coroutine chạy khi vào composition, bị huỷ và chạy lại mỗi khi key đổi. Cuộn khi bấm nút là việc do sự kiện kích hoạt chứ không phải do composition, nên lấy scope từ rememberCoroutineScope() rồi launch trong onClick. Listener cần dọn dẹp thì dùng DisposableEffect(key) với onDispose { ... } để huỷ đăng ký khi rời composition hoặc key đổi. Ngoài ra SideEffect chạy sau mỗi lần recompose thành công, hợp để đồng bộ state Compose sang object bên ngoài như analytics. Bẫy hay gặp: gọi launch hoặc logic nặng thẳng trong body composable, và dùng LaunchedEffect(Unit) trong khi effect phụ thuộc giá trị có thể đổi."}}]}</script>
 </head>
 <body>
 <header class="topbar">

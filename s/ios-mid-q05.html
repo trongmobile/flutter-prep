@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Middle: Team còn dùng một SDK cũ chỉ có API dạng callback. Bạn bọc nó thành hàm async t…</title>
+<title>Team còn dùng một SDK cũ chỉ có API dạng callback. Bạn bọc nó thành hàm as… | Phỏng vấn iOS</title>
 <meta name="description" content="Dùng withCheckedThrowingContinuation: bên trong gọi API cũ, khi callback trả về thì resume(returning:) hoặc resume(throwing:) (có sẵn Result thì dùng resume(…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-mid-q05.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Middle","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/middle/"},{"@type":"ListItem","position":5,"name":"Team còn dùng một SDK cũ chỉ có API dạng callba…","item":"https://trongmobile.github.io/flutter-prep/s/ios-mid-q05.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Team còn dùng một SDK cũ chỉ có API dạng callback. Bạn bọc nó thành hàm async thế nào, và bẫy nào có thể khiến app crash hoặc treo?","acceptedAnswer":{"@type":"Answer","text":"Dùng withCheckedThrowingContinuation: bên trong gọi API cũ, khi callback trả về thì resume(returning:) hoặc resume(throwing:) (có sẵn Result thì dùng resume(with:)). Luật bắt buộc là resume đúng một lần trên mọi nhánh: resume hai lần sẽ crash, quên resume thì task treo mãi và bản checked chỉ log cảnh báo continuation bị leak. withUnsafeContinuation bỏ các kiểm tra này để nhanh hơn một chút, chỉ nên dùng khi đã chắc chắn code đúng. Nếu callback được gọi nhiều lần (delegate vị trí, tiến trình download) thì continuation không phù hợp, hãy dùng AsyncStream với continuation.yield và onTermination để dọn dẹp."}}]}</script>
 </head>
 <body>
 <header class="topbar">

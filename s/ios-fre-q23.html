@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Fresher: AppDelegate và SceneDelegate khác nhau thế nào? Vì sao từ iOS 13 lại có thêm S…</title>
+<title>AppDelegate và SceneDelegate khác nhau thế nào? Vì sao từ iOS 13 lại có th… | Phỏng vấn iOS</title>
 <meta name="description" content="AppDelegate xử lý sự kiện ở mức cả tiến trình app: khởi động (application(_:didFinishLaunchingWithOptions:)), cấu hình thư viện bên thứ ba, đăng ký push noti…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/ios-fre-q23.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/ios/fresher/"},{"@type":"ListItem","position":5,"name":"AppDelegate và SceneDelegate khác nhau thế nào?…","item":"https://trongmobile.github.io/flutter-prep/s/ios-fre-q23.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"AppDelegate và SceneDelegate khác nhau thế nào? Vì sao từ iOS 13 lại có thêm SceneDelegate?","acceptedAnswer":{"@type":"Answer","text":"AppDelegate xử lý sự kiện ở mức cả tiến trình app: khởi động (application(_:didFinishLaunchingWithOptions:)), cấu hình thư viện bên thứ ba, đăng ký push notification. Từ iOS 13, phần giao diện được tách sang SceneDelegate vì một app (nhất là trên iPad) có thể mở nhiều cửa sổ cùng lúc, mỗi scene có UIWindow và vòng đời riêng: scene(_:willConnectTo:options:) để tạo window, sceneDidBecomeActive, sceneDidEnterBackground… Khi app dùng scene, các callback như applicationDidEnterBackground của AppDelegate không còn được gọi. App SwiftUI dùng @main struct MyApp: App thì không cần hai file này, vẫn gắn được AppDelegate qua @UIApplicationDelegateAdaptor."}}]}</script>
 </head>
 <body>
 <header class="topbar">

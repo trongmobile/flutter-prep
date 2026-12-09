@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Flutter Junior: MediaQuery.sizeOf(context) và LayoutBuilder khác nhau thế nào khi làm giao…</title>
+<title>MediaQuery.sizeOf(context) và LayoutBuilder khác nhau thế nào khi làm giao… | Phỏng vấn Flutter</title>
 <meta name="description" content="MediaQuery.sizeOf trả về kích thước của cả cửa sổ ứng dụng, hợp với quyết định ở cấp màn hình như hiện NavigationRail hay NavigationBar. LayoutBuilder đưa ra…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/jun-q16.html">
 <meta name="theme-color" content="#0b1220">
@@ -25,6 +25,7 @@
 <script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
 <script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Flutter","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/"},{"@type":"ListItem","position":4,"name":"Junior","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/junior/"},{"@type":"ListItem","position":5,"name":"MediaQuery.sizeOf(context) và LayoutBuilder khá…","item":"https://trongmobile.github.io/flutter-prep/s/jun-q16.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"MediaQuery.sizeOf(context) và LayoutBuilder khác nhau thế nào khi làm giao diện responsive?","acceptedAnswer":{"@type":"Answer","text":"MediaQuery.sizeOf trả về kích thước của cả cửa sổ ứng dụng, hợp với quyết định ở cấp màn hình như hiện NavigationRail hay NavigationBar. LayoutBuilder đưa ra constraints mà widget cha thực sự cấp cho widget đó, nên hợp với component tái sử dụng (một card đặt trong cột hẹp hay full màn hình đều tự đổi bố cục). Nên dùng MediaQuery.sizeOf(context) thay vì MediaQuery.of(context).size vì nó chỉ rebuild khi kích thước đổi, không rebuild khi các giá trị khác như viewInsets lúc bật bàn phím thay đổi."}}]}</script>
 </head>
 <body>
 <header class="topbar">
