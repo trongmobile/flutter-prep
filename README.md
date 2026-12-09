@@ -10,6 +10,7 @@ Website **Mobile Interview**: ôn phỏng vấn mobile theo nền tảng (**Flut
 - **Ôn hôm nay**: ôn tập ngắt quãng (hộp Leitner 1 → 3 → 7 → 14 → 30 → 60 ngày). Mỗi ngày gồm các câu đến hạn + vài câu mới; tự chấm _Quên / Khó / Nhớ_. Số câu cần ôn hiện trên menu.
 - **Phỏng vấn thử**: bốc câu ngẫu nhiên theo rank (xen kẽ chủ đề), đếm giờ, ghi âm câu trả lời ngay trên trình duyệt để nghe lại, tự chấm; câu chưa tốt tự vào lịch ôn.
 - **Ôn theo JD** (`#/<track>/jd`, không có tab riêng: nằm trong mục Phỏng vấn thử, mở từ thẻ ở Trang chủ, ô JD của Phỏng vấn thử, thẻ Quiz theo JD ở trang Quiz và trang Việc làm): dán mô tả công việc hoặc bấm chọn stack (Bloc, Riverpod, Clean Architecture, MethodChannel, CI/CD, Unit Test...). Site nhận ra kỹ năng và rank (theo chức danh hoặc số năm kinh nghiệm), rồi gom câu hỏi phỏng vấn và câu quiz sát nhất thành một danh sách ôn riêng, lưu trên trình duyệt. Câu nhắc trực tiếp kỹ năng của JD đứng đầu, kỹ năng càng đặc thù (Riverpod so với API) càng được ưu tiên; sau đó là câu cùng chủ đề. Mỗi danh sách (`#/<track>/jd/<id>`) có độ sẵn sàng theo từng kỹ năng (cách tính như bản đồ lỗ hổng), ôn từng câu, **Quiz theo JD** 10 câu (`#/<track>/quiz?jd=<id>`) và **Phỏng vấn thử theo JD** (`#/<track>/interview?jd=<id>`), rải đều các kỹ năng và ưu tiên câu đang sai hoặc chưa làm. Kỹ năng không có câu nào hiện nút góp câu hỏi. JD dán nhầm nền tảng thì site gợi ý chuyển sang nền tảng phù hợp.
+- **Cấp tốc trước buổi phỏng vấn** (`#/<track>/cram/<rank>`, không có tab riêng: mở từ thẻ ⚡ ở Trang chủ và dòng gợi ý ở Phỏng vấn thử): khi chỉ còn 24–48 giờ. Chọn rank để có 15–20 **câu tủ** (xếp theo mức hay được hỏi), mỗi câu kèm 2–4 **ý chính phải nhắc** khi trả lời trong 30 giây. **Luyện 30 giây**: đọc câu, trả lời thành tiếng khi đồng hồ chạy, rồi tick những ý chính đã nhắc; đủ mọi ý thì câu tính là _nói được_, thiếu thì _chưa chắc_ (có nút luyện lại / thêm vào Ôn hôm nay). Đặt **giờ phỏng vấn** để xem đếm ngược và việc nên làm theo thời gian còn lại; thẻ ở Trang chủ được đưa lên đầu khi buổi phỏng vấn còn dưới 3 ngày. **Checklist trước giờ G**: câu chuyện bản thân, tình huống dễ bị khớp (giải thích trade-off kiến trúc kèm ví dụ theo nền tảng, câu hỏi "mình chưa làm sâu phần này", bí câu hỏi, bị phản biện...) có câu mẫu, và phần hậu cần.
 - **Lộ trình 35 ngày** (chỉ Flutter): lộ trình ~5 phút/ngày từ phiên bản đầu tiên. Tiến độ cũ vẫn được giữ.
 - **Tiến độ**: chuỗi ngày học, mức độ thuộc bài theo rank, lịch sử quiz, sao lưu/khôi phục JSON.
 - **Bản đồ lỗ hổng kiến thức** (trang Tiến độ): mỗi chủ đề một ô màu _Hổng / Chưa vững / Vững_, gộp kết quả quiz và phần tự chấm khi ôn (Ôn luyện, Ôn hôm nay, Phỏng vấn thử), ưu tiên lần làm gần nhất; ô ít dữ liệu có viền nét đứt. Nút **Luyện riêng phần hay sai** (trang Tiến độ, Quiz, Trang chủ, `#/<track>/quiz?drill=1`) tạo bài 10 câu _Luyện tập_ tập trung vào tối đa 3 chủ đề yếu nhất, hỏi lại câu đang sai trước rồi tới câu mới cùng chủ đề; kết quả hiện độ vững từng chủ đề trước → sau bài luyện.
@@ -46,8 +47,8 @@ js/mastery.js           độ vững theo chủ đề (bản đồ lỗ hổng) 
 js/jd.js                Ôn theo JD: nhận diện kỹ năng / rank / nền tảng trong JD, chấm độ liên quan từng câu, chọn câu cho quiz và phỏng vấn thử
 js/utils.js             escape HTML, tô màu code (Dart, Kotlin, Java, Swift, TS/JSX, XML), helpers
 js/views/               home, study, review (Ôn hôm nay), quiz (gồm cả phòng thách đấu #/<track>/challenge/<mã>),
-                        leaderboard (Bảng xếp hạng), interview (Phỏng vấn thử), jd (Ôn theo JD), roadmap, progress,
-                        jobs (Việc làm), community, question (#/q/<id>)
+                        leaderboard (Bảng xếp hạng), interview (Phỏng vấn thử), jd (Ôn theo JD), cram (Cấp tốc),
+                        roadmap, progress, jobs (Việc làm), community, question (#/q/<id>)
 js/pwa.js, sw.js        đăng ký service worker, cài app, cache offline (network-first)
 manifest.webmanifest    thông tin PWA (tên, icon, shortcut)
 assets/                 icon app, og.png (preview trang chủ), og-<track>.png (preview trang chia sẻ)
@@ -73,6 +74,8 @@ data/index.js           tải dữ liệu từng track khi cần (dynamic import
 data/<track>/index.js   gom dữ liệu của track (flutter, android, ios, react-native)
 data/<track>/questions/<rank>.js  câu hỏi phỏng vấn theo rank
 data/<track>/quiz/<rank>.js       câu quiz trắc nghiệm theo rank
+data/<track>/cram.js    câu tủ của chế độ Cấp tốc: 15–20 câu mỗi rank + ý chính (tải riêng khi mở trang Cấp tốc)
+data/checklist.js       checklist trước giờ G của chế độ Cấp tốc (dùng chung mọi track, có ví dụ riêng từng track)
 data/flutter/roadmap.js lộ trình 35 ngày của Flutter (mỗi câu có rank + topic)
 scripts/validate.mjs    kiểm tra schema dữ liệu, danh sách cache offline, trang chia sẻ
 scripts/generate.mjs    sinh thêm câu hỏi/quiz bằng Gemini API (workflow generate-questions.yml chạy mỗi thứ Bảy)
@@ -237,6 +240,22 @@ Câu quiz (`data/<track>/quiz/<rank>.js`):
 ```
 
 App tự xáo trộn thứ tự đáp án, nên **không** viết đáp án kiểu "Cả A và B" hay "Tất cả các đáp án trên".
+
+Câu tủ của chế độ Cấp tốc (`data/<track>/cram.js`) trỏ tới câu hỏi phỏng vấn có sẵn, mỗi rank 15–20 câu, câu hay được hỏi nhất đứng đầu:
+
+```js
+junior: [
+  {
+    id: "jun-q01", // câu hỏi phỏng vấn của đúng rank đó (Flutter: kể cả câu lộ trình có rank tương ứng)
+    keys: [        // 2–4 ý, mỗi ý ≤ 160 ký tự, tổng ≤ 400 ký tự (~30 giây nói); ý đầu là câu trả lời cốt lõi
+      "Type promotion chỉ áp dụng khi compiler chắc giá trị không đổi: biến local, hoặc field private + `final`",
+      "Cách xử lý: copy ra biến local hoặc `if (user.name case final name?)`, tránh rải `!`",
+    ],
+  },
+],
+```
+
+Xoá hoặc đổi id một câu hỏi thì nhớ sửa `cram.js` theo (validator báo nếu id không còn).
 
 Sau khi thêm/sửa câu hỏi, tạo lại trang tĩnh rồi chạy kiểm tra (cần Node 18+):
 

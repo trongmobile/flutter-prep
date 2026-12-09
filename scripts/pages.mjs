@@ -492,6 +492,7 @@ function privacyPage() {
     <li>Câu hỏi bạn đánh dấu <em>Đã thuộc</em> / <em>Cần ôn lại</em> và lịch ôn tập ngắt quãng.</li>
     <li>Lịch sử quiz và phỏng vấn thử, các ngày bạn đã học (để tính chuỗi ngày), các ngày đã hoàn thành trong lộ trình.</li>
     <li>Danh sách <em>Ôn theo JD</em>: tên danh sách, kỹ năng và rank bạn chọn, cùng nội dung JD bạn dán vào. JD chỉ được phân tích ngay trên trình duyệt, không gửi lên máy chủ nào. Nút <em>Xoá toàn bộ tiến độ</em> không xoá các danh sách này; xoá từng danh sách trong trang Ôn theo JD.</li>
+    <li>Chế độ <em>Cấp tốc</em>: giờ phỏng vấn bạn nhập, câu tủ bạn đánh dấu <em>nói được</em> / <em>chưa chắc</em> và các mục checklist đã tick.</li>
     <li>Tuỳ chọn giao diện (sáng/tối, nền tảng đang chọn).</li>
     <li>Mã người chơi (chuỗi ngẫu nhiên do trình duyệt tự sinh), biệt danh nếu bạn từng đặt cho bảng xếp hạng, và tên bạn dùng lần gần nhất trong phòng thách đấu.</li>
     <li>Bản lưu tạm dữ liệu trang Cộng đồng và Việc làm đọc từ GitHub, để tải nhanh hơn.</li>

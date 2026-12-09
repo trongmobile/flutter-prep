@@ -10,6 +10,12 @@ import { PREFIX, CROSS_REF, norm } from "./schema.mjs";
 const QUESTION_KEYS = new Set(["id", "topic", "q", "a", "code", "lang", "doc", "by", "issue"]);
 const QUIZ_KEYS = new Set(["id", "topic", "q", "code", "lang", "options", "answer", "explain", "doc", "by", "issue"]);
 const GITHUB_LOGIN = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$/;
+// Bộ câu tủ của chế độ Cấp tốc (data/<track>/cram.js): số câu mỗi rank, số ý chính mỗi câu và độ dài
+// (ý chính phải đọc to được trong khoảng 30 giây).
+const CRAM_COUNT = [15, 20];
+const CRAM_KEYS = [2, 4];
+const CRAM_KEY_MAX = 160;
+const CRAM_TOTAL_MAX = 400;
 
 const args = process.argv.slice(2);
 const onlyTrack = getTrack(args[0]) ? args[0] : RANKS.some((r) => r.id === args[0]) ? "flutter" : null;
@@ -108,12 +114,17 @@ for (const track of TRACKS) {
       seenText.set(norm(q.q), `roadmap ${q.id}`);
     }
   }
+  const rankQuestionIds = {}; // rank -> Set id câu hỏi phỏng vấn (kể cả câu lộ trình gắn rank đó), cho câu tủ bên dưới
   for (const rank of RANKS) {
     if (onlyRank && onlyRank !== rank.id) continue;
     const prefix = (track.idPrefix ? track.idPrefix + "-" : "") + PREFIX[rank.id];
     const dir = `data/${track.id}`;
 
     const questions = (await import(`../${dir}/questions/${rank.id}.js`)).default;
+    rankQuestionIds[rank.id] = new Set([
+      ...(Array.isArray(questions) ? questions.map((q) => q && q.id) : []),
+      ...roadmapDays.flatMap((d) => d.questions).filter((q) => q.rank === rank.id).map((q) => q.id),
+    ]);
     if (!Array.isArray(questions)) {
       errors.push(`${dir}/questions/${rank.id}.js: default export must be an array`);
     } else {
@@ -170,10 +181,90 @@ for (const track of TRACKS) {
       warnings.push(`${dir}/quiz/${rank.id}.js: answer index distribution ${answerDist.join("/")} is uneven (aim for equal counts)`);
     }
   }
+  await checkCram(track, rankQuestionIds);
+}
+
+// Câu tủ (chế độ Cấp tốc): mỗi rank 15–20 câu hỏi phỏng vấn của chính rank đó, mỗi câu 2–4 ý chính ngắn.
+async function checkCram(track, rankQuestionIds) {
+  const file = `data/${track.id}/cram.js`;
+  let cram;
+  try {
+    cram = (await import(`../${file}`)).default;
+  } catch (e) {
+    errors.push(`${file}: missing or failed to load (${e.message})`);
+    return;
+  }
+  if (!cram || typeof cram !== "object" || Array.isArray(cram)) {
+    errors.push(`${file}: default export must be an object { fresher: [...], junior: [...], ... }`);
+    return;
+  }
+  for (const key of Object.keys(cram)) if (!RANKS.some((r) => r.id === key)) errors.push(`${file}: unknown rank "${key}"`);
+  const seen = new Set();
+  const counts = [];
+  for (const rank of RANKS) {
+    if (!rankQuestionIds[rank.id]) continue; // rank không được kiểm tra trong lần chạy này
+    const list = cram[rank.id];
+    if (!Array.isArray(list)) {
+      errors.push(`${file}: ${rank.id} must be an array`);
+      continue;
+    }
+    counts.push(`${rank.id}=${list.length}`);
+    if (list.length < CRAM_COUNT[0] || list.length > CRAM_COUNT[1]) errors.push(`${file}: ${rank.id} has ${list.length} questions (need ${CRAM_COUNT[0]}–${CRAM_COUNT[1]})`);
+    list.forEach((item, i) => {
+      const where = `${file}: ${rank.id}[${i}]${item && item.id ? " " + item.id : ""}`;
+      if (!item || typeof item !== "object") return errors.push(`${where}: must be an object { id, keys }`);
+      for (const k of Object.keys(item)) if (k !== "id" && k !== "keys") errors.push(`${where}: unknown key "${k}"`);
+      if (!isStr(item.id)) errors.push(`${where}: missing id`);
+      else if (!rankQuestionIds[rank.id].has(item.id)) errors.push(`${where}: not an interview question of rank ${rank.id}`);
+      else if (seen.has(item.id)) errors.push(`${where}: duplicate id`);
+      else seen.add(item.id);
+      const keys = item.keys;
+      if (!Array.isArray(keys) || keys.length < CRAM_KEYS[0] || keys.length > CRAM_KEYS[1] || !keys.every(isStr)) {
+        return errors.push(`${where}: keys must be ${CRAM_KEYS[0]}–${CRAM_KEYS[1]} non-empty strings`);
+      }
+      for (const k of keys) {
+        if (k.length > CRAM_KEY_MAX) errors.push(`${where}: key longer than ${CRAM_KEY_MAX} chars: "${k.slice(0, 40)}…"`);
+        if ((k.match(/`/g) || []).length % 2) errors.push(`${where}: unbalanced backticks in "${k.slice(0, 40)}…"`);
+        if (/[.。]$/.test(k.trim()) && !/\.\.\.$|…$/.test(k.trim())) warnings.push(`${where}: key ends with a period: "${k.slice(-30)}"`);
+      }
+      const total = keys.join(" ").length;
+      if (total > CRAM_TOTAL_MAX) warnings.push(`${where}: keys total ${total} chars (aim ≤ ${CRAM_TOTAL_MAX} to say in ~30 s)`);
+    });
+  }
+  if (counts.length) console.log(`Cram     ${counts.join(", ")}`);
 }
 
 // ---- Toàn site (bỏ qua khi chỉ kiểm tra một rank) ----
 if (!args.length) {
+  // Checklist trước giờ G (data/checklist.js): id không trùng (dùng làm key lưu trạng thái), rank / track hợp lệ.
+  const { CHECKLIST } = await import("../data/checklist.js");
+  const checkIds = new Set();
+  const CHECK_KEYS = new Set(["id", "text", "say", "tip", "examples", "ranks"]);
+  for (const [gi, g] of CHECKLIST.entries()) {
+    const gWhere = `data/checklist.js[${gi}]${g && g.id ? " " + g.id : ""}`;
+    if (!isStr(g.id) || !isStr(g.title) || !isStr(g.desc)) errors.push(`${gWhere}: group needs id, title, desc`);
+    if (!Array.isArray(g.items) || !g.items.length) {
+      errors.push(`${gWhere}: items must be a non-empty array`);
+      continue;
+    }
+    for (const [i, it] of g.items.entries()) {
+      const where = `${gWhere}.items[${i}]${it && it.id ? " " + it.id : ""}`;
+      for (const k of Object.keys(it)) if (!CHECK_KEYS.has(k)) errors.push(`${where}: unknown key "${k}"`);
+      if (!isStr(it.id)) errors.push(`${where}: missing id`);
+      else if (checkIds.has(it.id)) errors.push(`${where}: duplicate id`);
+      else checkIds.add(it.id);
+      if (!isStr(it.text)) errors.push(`${where}: missing text`);
+      for (const k of ["say", "tip"]) if (it[k] !== undefined && !isStr(it[k])) errors.push(`${where}: ${k} must be a non-empty string`);
+      if (it.ranks !== undefined && !(Array.isArray(it.ranks) && it.ranks.length && it.ranks.every((r) => RANKS.some((x) => x.id === r)))) {
+        errors.push(`${where}: ranks must be a non-empty array of rank ids`);
+      }
+      for (const [t, text] of Object.entries(it.examples || {})) {
+        if (!getTrack(t)) errors.push(`${where}: examples has unknown track "${t}"`);
+        if (!isStr(text)) errors.push(`${where}: examples.${t} must be a non-empty string`);
+      }
+    }
+  }
+
   const fs = await import("node:fs");
   const path = await import("node:path");
   const { fileURLToPath } = await import("node:url");

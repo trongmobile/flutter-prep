@@ -1,6 +1,6 @@
 import { RANKS, TRACKS, allQuestions, allQuiz, questionsFor, quizFor, roadmap as roadmapData, currentTrack, rankDesc } from "../../data/index.js";
-import { study, quiz, roadmap, activity, prefs, jdLists } from "../store.js";
-import { escapeHtml, percent, stackedBar } from "../utils.js";
+import { study, quiz, roadmap, activity, prefs, jdLists, cram } from "../store.js";
+import { escapeHtml, percent, stackedBar, formatTimeLeft } from "../utils.js";
 import { reviewQueue } from "./review.js";
 import { drillFocus } from "../mastery.js";
 import { isStandalone, isIos, canPromptInstall, promptInstall } from "../pwa.js";
@@ -20,6 +20,25 @@ export function mount(el) {
   const doneDays = plan ? roadmap.completed(plan.DAYS.length) : new Set();
   const nextDay = plan && plan.DAYS.find((d) => !doneDays.has(d.day));
   const jdSaved = jdLists.all(track.id);
+  // Chế độ Cấp tốc: buổi phỏng vấn đã đặt giờ trong 3 ngày tới thì đưa thẻ lên đầu trang.
+  const cramAt = cram.when();
+  const cramLeft = cramAt ? cramAt - Date.now() : null;
+  const cramSoon = cramLeft !== null && cramLeft > -3 * 3600e3 && cramLeft < 72 * 3600e3;
+  const cramBanner = `
+    <a class="card cram-banner${cramSoon ? " soon" : ""}" href="#/cram">
+      <span class="cram-bolt" aria-hidden="true">⚡</span>
+      <span class="cram-banner-text">
+        <strong>${
+          cramSoon ? (cramLeft > 0 ? `Còn ${formatTimeLeft(cramLeft)} tới buổi phỏng vấn` : "Đến giờ phỏng vấn rồi — chúc bạn may mắn!") : "Sắp phỏng vấn trong 1–2 ngày?"
+        }</strong>
+        <span class="muted">${
+          cramSoon
+            ? "Ôn nốt câu tủ, luyện nói 30 giây và rà checklist trước giờ G."
+            : "Chế độ Cấp tốc: 15–20 câu tủ theo rank, ý chính phải nói trong 30 giây và checklist trước giờ G."
+        }</span>
+      </span>
+      <span class="today-cta">${cramSoon ? "Tiếp tục cấp tốc →" : "Vào chế độ cấp tốc →"}</span>
+    </a>`;
 
   const rankCards = RANKS.map((r) => {
     const qs = questionsFor(r.id);
@@ -87,6 +106,8 @@ export function mount(el) {
       </div>
     </header>
 
+    ${cramSoon ? cramBanner : ""}
+
     <section class="today-grid">
       <a class="card today-card${todayTotal ? " has-due" : ""}" href="#/review">
         <span class="eyebrow">mỗi ngày · ~${Math.max(1, Math.round(todayTotal * 0.5))} phút</span>
@@ -113,6 +134,8 @@ export function mount(el) {
         <span class="today-cta">${jdSaved.length ? "Mở danh sách →" : "Tạo danh sách →"}</span>
       </a>
     </section>
+
+    ${cramSoon ? "" : cramBanner}
 
     <div data-slot="install"></div>
 

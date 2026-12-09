@@ -138,6 +138,17 @@ export function formatDuration(totalSeconds) {
   return `${m}:${String(s % 60).padStart(2, "0")}`;
 }
 
+// Thời gian còn lại tới một mốc (ms > 0): "45 phút", "5 giờ 20 phút", "31 giờ", "3 ngày 4 giờ".
+export function formatTimeLeft(ms) {
+  const min = Math.max(1, Math.round(ms / 60000));
+  if (min < 60) return `${min} phút`;
+  const h = Math.floor(min / 60);
+  if (h < 6 && min % 60) return `${h} giờ ${min % 60} phút`;
+  if (h <= 48) return `${h} giờ`;
+  const d = Math.floor(h / 24);
+  return `${d} ngày${h % 24 ? ` ${h % 24} giờ` : ""}`;
+}
+
 export function formatDate(ts) {
   const d = new Date(ts);
   const dd = String(d.getDate()).padStart(2, "0");

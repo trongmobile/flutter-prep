@@ -11,6 +11,7 @@ export const KEYS = {
   prefs: "fip.prefs.v1",
   player: "fip.player.v1",
   jd: "fip.jd.v1",
+  cram: "fip.cram.v1",
 };
 
 const cache = {};
@@ -371,6 +372,51 @@ export const jdLists = {
   },
   newId() {
     return Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  },
+};
+
+// ---- Cấp tốc trước buổi phỏng vấn ----
+// { at: "YYYY-MM-DDTHH:mm" giờ phỏng vấn theo giờ máy ("" = chưa đặt),
+//   marks: { [id câu hỏi]: "ok" (nói đủ ý chính) | "shaky" (chưa chắc) }, checks: { [id mục checklist]: 1 } }
+// id câu hỏi có tiền tố track nên marks dùng chung cho mọi track; checklist cũng dùng chung.
+export const cram = {
+  data() {
+    const d = read(KEYS.cram, null);
+    const obj = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v : {});
+    return { at: d && typeof d.at === "string" ? d.at : "", marks: obj(d && d.marks), checks: obj(d && d.checks) };
+  },
+  // Giờ phỏng vấn dạng Date, null nếu chưa đặt hoặc sai định dạng.
+  when() {
+    const at = cram.data().at;
+    const date = at ? new Date(at) : null;
+    return date && !isNaN(date) ? date : null;
+  },
+  setAt(at) {
+    write(KEYS.cram, { ...cram.data(), at: String(at || "") });
+  },
+  mark(id, status) {
+    const d = cram.data();
+    const marks = { ...d.marks };
+    if (status === "ok" || status === "shaky") marks[id] = status;
+    else delete marks[id];
+    write(KEYS.cram, { ...d, marks });
+    if (status) activity.touch();
+  },
+  clearMarks(ids) {
+    const d = cram.data();
+    const marks = { ...d.marks };
+    for (const id of ids) delete marks[id];
+    write(KEYS.cram, { ...d, marks });
+  },
+  setCheck(id, on) {
+    const d = cram.data();
+    const checks = { ...d.checks };
+    if (on) checks[id] = 1;
+    else delete checks[id];
+    write(KEYS.cram, { ...d, checks });
+  },
+  clearChecks() {
+    write(KEYS.cram, { ...cram.data(), checks: {} });
   },
 };
 

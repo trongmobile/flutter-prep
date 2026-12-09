@@ -53,6 +53,31 @@ export function loadTrack(id) {
   return pending.get(track.id);
 }
 
+// Câu tủ của chế độ Cấp tốc (data/<track>/cram.js), chỉ tải khi mở trang Cấp tốc.
+// Trả về { [rankId]: [câu hỏi phỏng vấn + keys] } theo thứ tự ưu tiên; id không còn trong ngân hàng câu hỏi thì bỏ qua.
+const cramPending = new Map();
+
+export function loadCram(id) {
+  const track = getTrack(id) || getTrack(DEFAULT_TRACK);
+  if (!cramPending.has(track.id)) {
+    const p = Promise.all([loadTrack(track.id), import(`./${track.id}/cram.js`)]).then(([data, mod]) => {
+      const out = {};
+      for (const r of RANKS) {
+        out[r.id] = (mod.default[r.id] || [])
+          .map((c) => {
+            const q = data.byId.get(c.id);
+            return q && !data.quizIds.has(c.id) ? { ...q, keys: c.keys } : null;
+          })
+          .filter(Boolean);
+      }
+      return out;
+    });
+    p.catch(() => cramPending.delete(track.id)); // lỗi mạng: lần sau tải lại
+    cramPending.set(track.id, p);
+  }
+  return cramPending.get(track.id);
+}
+
 export function loadAllTracks() {
   return Promise.all(TRACKS.map((t) => loadTrack(t.id)));
 }

@@ -77,6 +77,7 @@ export function mount(el, _params, query = {}) {
         <div class="eyebrow">phỏng vấn thử · ${escapeHtml(currentTrack().name)}</div>
         <h1>Phỏng vấn thử ${escapeHtml(currentTrack().name)}</h1>
         <p class="subtitle">Câu hỏi được bốc ngẫu nhiên theo rank, hoặc theo chủ đề và mô tả công việc (JD) bạn nhắm tới. Bạn trả lời thành tiếng trong thời gian giới hạn, rồi so với đáp án mẫu và tự chấm điểm.</p>
+        <p class="muted small">⚡ Chỉ còn 1–2 ngày? Thử <a href="#/${currentTrack().id}/cram">chế độ Cấp tốc</a>: câu tủ theo rank, ý chính phải nói trong 30 giây và checklist trước giờ G.</p>
       </header>
       ${note ? `<div class="notice">${escapeHtml(note)}</div>` : ""}
       <div class="card setup">
