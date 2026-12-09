@@ -22,6 +22,7 @@ const PRECACHE = [
   "js/jobs.js",
   "js/leaderboard.js",
   "js/main.js",
+  "js/mastery.js",
   "js/pwa.js",
   "js/sharecard.js",
   "js/store.js",

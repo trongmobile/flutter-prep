@@ -21,6 +21,7 @@ import {
 } from "../challenge.js";
 import { openShareSheet, cmp } from "../sharecard.js";
 import { trackEvent } from "../analytics.js";
+import { DRILL_SIZE, weakDrill, drillFocus, trackMastery, masteryPct } from "../mastery.js";
 
 const COUNTS = [10, 20, 30, 0]; // 0 = tất cả
 const SECONDS_PER_QUESTION = 45; // bảng xếp hạng kiểm tra thời gian theo số này (lb_submit)
@@ -60,6 +61,7 @@ export function mount(el, _params, query) {
     for (const t of [...setup.topics]) if (!topicsAvailable.includes(t)) setup.topics.delete(t);
     const available = pool().length;
     const wrong = wrongPool().length;
+    const focus = drillFocus();
     const take = setup.count ? Math.min(setup.count, available) : available;
     const ranked = isRankedRun({ mode: setup.mode, kind: "normal", topicCount: setup.topics.size, total: take });
     const canRank = leaderboardEnabled() && base.length >= RANKED_COUNT;
@@ -147,6 +149,18 @@ export function mount(el, _params, query) {
       }
 
       ${
+        focus.length
+          ? `<div class="card drill-cta">
+              <div><strong>🎯 Luyện riêng phần hay sai</strong>
+              <p class="muted">${DRILL_SIZE} câu tập trung vào chủ đề bạn sai nhiều nhất, ưu tiên câu đang sai.
+                <a href="#/${currentTrack().id}/progress">Xem bản đồ lỗ hổng</a></p>
+              <div class="drill-topics">${focus.map((m) => `<span class="drill-topic lv-${m.level}">${escapeHtml(topics()[m.topic])} · ${masteryPct(m.score)}</span>`).join("")}</div></div>
+              <button type="button" class="btn btn-ghost" data-action="start-drill">Luyện ${DRILL_SIZE} câu</button>
+            </div>`
+          : ""
+      }
+
+      ${
         wrong
           ? `<div class="card wrong-card">
               <div><strong>${wrong} câu bạn trả lời sai ở lần gần nhất</strong>
@@ -169,11 +183,14 @@ export function mount(el, _params, query) {
   // opts.challenge: { code, name, replay } khi làm bài trong một phòng thách đấu (kind "challenge").
   function start(questions, kind, opts = {}) {
     if (!questions.length) return;
-    const mode = opts.mode || (kind === "retry" ? "practice" : setup.mode);
+    const mixed = kind === "retry" || kind === "drill";
+    const mode = opts.mode || (mixed ? "practice" : setup.mode);
     session = {
-      kind, // "normal" | "retry" | "challenge"
+      kind, // "normal" | "retry" | "drill" (luyện phần hay sai) | "challenge"
       track: currentTrack().id,
-      rank: kind === "retry" ? "mixed" : kind === "challenge" ? challenge.room.rank : setup.rank,
+      rank: mixed ? "mixed" : kind === "challenge" ? challenge.room.rank : setup.rank,
+      // Bài luyện phần hay sai: chụp độ vững từng chủ đề lúc bắt đầu để so với sau khi nộp.
+      before: kind === "drill" ? masteryByTopic() : null,
       mode,
       makeChallenge: Boolean(opts.makeChallenge),
       challenge: opts.challenge || null,
@@ -196,6 +213,18 @@ export function mount(el, _params, query) {
   function startFromSetup() {
     const list = shuffle(pool());
     start(setup.count ? list.slice(0, setup.count) : list, "normal");
+  }
+
+  // Luyện riêng phần hay sai: 10 câu chọn theo bản đồ lỗ hổng (js/mastery.js), chế độ Luyện tập.
+  function startDrill() {
+    const drill = weakDrill();
+    if (!drill) return renderSetup();
+    trackEvent("drill/start", "Luyện phần hay sai");
+    start(drill.questions, "drill");
+  }
+
+  function masteryByTopic() {
+    return new Map(trackMastery().map((m) => [m.topic, m.score]));
   }
 
   // Đề thách đấu: 10 câu Thi thử theo rank/chủ đề đang chọn, làm xong tạo phòng.
@@ -239,6 +268,7 @@ export function mount(el, _params, query) {
 
     const ok = chosen === q.correctIndex;
     el.innerHTML = `
+      ${s.kind === "drill" ? `<p class="drill-playing">🎯 Luyện riêng phần hay sai · tập trung vào chủ đề bạn còn yếu</p>` : ""}
       ${s.challenge ? `<p class="ch-playing">⚔️ Thách đấu · phòng <strong>${escapeHtml(s.challenge.code)}</strong>${s.challenge.replay ? " · làm lại để luyện, không tính điểm" : ""}</p>` : ""}
       <div class="quiz-top">
         <button type="button" class="link-btn" data-action="quit">✕ Thoát</button>
@@ -321,6 +351,7 @@ export function mount(el, _params, query) {
       { ts: Date.now(), track: s.track, rank: s.rank, mode: s.mode, kind: s.kind, total: items.length, correct, duration },
       items.map((x) => ({ id: x.q.id, correct: x.correct })),
     );
+    if (s.before) result.after = masteryByTopic();
     session = null;
     reviewFilter = "all";
     renderResult();
@@ -850,9 +881,20 @@ export function mount(el, _params, query) {
       t.n++;
       if (x.correct) t.c++;
     }
-    const rankLabel = r.rank === "all" ? "Tổng hợp" : r.rank === "mixed" ? "Làm lại câu sai" : getRank(r.rank).name;
+    const rankLabel =
+      r.kind === "drill" ? "Luyện phần hay sai" : r.rank === "all" ? "Tổng hợp" : r.rank === "mixed" ? "Làm lại câu sai" : getRank(r.rank).name;
     const studyRank = r.rank === "all" || r.rank === "mixed" ? prefs.get("lastRank", "fresher") : r.rank;
     const shown = reviewFilter === "wrong" ? wrongItems : r.items;
+    const canDrill = drillFocus().length > 0;
+    // Bài luyện phần hay sai: độ vững của chủ đề trước → sau bài làm.
+    const delta = (t) => {
+      if (!r.before) return "";
+      const a = r.before.get(t) ?? null;
+      const b = r.after.get(t) ?? null;
+      const diff = Math.round(((b ?? 0) - (a ?? 0)) * 100);
+      const cls = a === null || diff > 0 ? "up" : diff < 0 ? "down" : "";
+      return `<span class="mastery-delta ${cls}" title="Độ vững của chủ đề trước → sau bài luyện">${masteryPct(a)} → ${masteryPct(b)}</span>`;
+    };
 
     el.innerHTML = `
       <section class="card result-hero">
@@ -867,7 +909,7 @@ export function mount(el, _params, query) {
             ${wrongItems.length ? `<button type="button" class="btn btn-primary" data-action="retry">Làm lại ${wrongItems.length} câu sai</button>` : ""}
             <button type="button" class="btn ${wrongItems.length ? "btn-ghost" : "btn-primary"}" data-action="again">Quiz mới</button>
             <a class="btn btn-ghost" href="#/study/${studyRank}">Ôn lý thuyết</a>
-            ${r.kind !== "retry" ? `<button type="button" class="btn btn-ghost" data-action="share-result">↗ Chia sẻ kết quả</button>` : ""}
+            ${r.kind !== "retry" && r.kind !== "drill" ? `<button type="button" class="btn btn-ghost" data-action="share-result">↗ Chia sẻ kết quả</button>` : ""}
           </div>
         </div>
       </section>
@@ -881,7 +923,18 @@ export function mount(el, _params, query) {
       }
 
       <section>
-        <div class="section-head"><h2>Theo chủ đề</h2></div>
+        <div class="section-head">
+          <h2>Theo chủ đề</h2>
+          ${
+            canDrill
+              ? `<span class="section-sub">${r.before ? "Độ vững trước → sau bài luyện · " : ""}<button type="button" class="link-btn" data-action="start-drill">🎯 ${
+                  r.kind === "drill" ? "Luyện tiếp" : "Luyện"
+                } ${DRILL_SIZE} câu phần hay sai →</button></span>`
+              : r.before
+                ? `<span class="section-sub">Độ vững trước → sau bài luyện</span>`
+                : ""
+          }
+        </div>
         <div class="card topic-breakdown">
           ${Object.entries(byTopic)
             .sort((a, b) => a[1].c / a[1].n - b[1].c / b[1].n)
@@ -891,6 +944,7 @@ export function mount(el, _params, query) {
                 <span class="topic-name">${escapeHtml(topics()[t])}</span>
                 <div class="progress-track slim"><div class="progress-fill ${v.c / v.n < 0.5 ? "low" : ""}" style="width:${percent(v.c, v.n)}%"></div></div>
                 <span class="topic-score">${v.c}/${v.n}</span>
+                ${delta(t)}
               </div>`,
             )
             .join("")}
@@ -1006,6 +1060,8 @@ export function mount(el, _params, query) {
         return sendChallenge();
       case "start-wrong":
         return start(shuffle(wrongPool()), "retry");
+      case "start-drill":
+        return startDrill();
       case "check":
         return check();
       case "next":
@@ -1079,6 +1135,7 @@ export function mount(el, _params, query) {
   // Link "start=1" (vd. từ trang chủ) bắt đầu ngay.
   if (query.challenge !== undefined) openChallenge(query.challenge);
   else if (query.wrong === "1" && wrongPool().length) start(shuffle(wrongPool()), "retry");
+  else if (query.drill === "1") startDrill(); // từ trang Tiến độ / Trang chủ; chưa có chủ đề yếu thì về màn thiết lập
   else if (query.ranked === "1" && leaderboardEnabled() && quizFor(setup.rank).length >= RANKED_COUNT) {
     // Nút "Thi ngay" ở trang Bảng xếp hạng: vào thẳng đề chuẩn (không đổi tuỳ chọn đã lưu).
     setup.mode = "exam";

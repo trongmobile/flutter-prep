@@ -10,7 +10,8 @@ Website **Mobile Interview**: ôn phỏng vấn mobile theo nền tảng (**Flut
 - **Ôn hôm nay**: ôn tập ngắt quãng (hộp Leitner 1 → 3 → 7 → 14 → 30 → 60 ngày). Mỗi ngày gồm các câu đến hạn + vài câu mới; tự chấm _Quên / Khó / Nhớ_. Số câu cần ôn hiện trên menu.
 - **Phỏng vấn thử**: bốc câu ngẫu nhiên theo rank (xen kẽ chủ đề), đếm giờ, ghi âm câu trả lời ngay trên trình duyệt để nghe lại, tự chấm; câu chưa tốt tự vào lịch ôn.
 - **Lộ trình 35 ngày** (chỉ Flutter): lộ trình ~5 phút/ngày từ phiên bản đầu tiên. Tiến độ cũ vẫn được giữ.
-- **Tiến độ**: chuỗi ngày học, mức độ thuộc bài theo rank, chủ đề hay sai, lịch sử quiz, sao lưu/khôi phục JSON.
+- **Tiến độ**: chuỗi ngày học, mức độ thuộc bài theo rank, lịch sử quiz, sao lưu/khôi phục JSON.
+- **Bản đồ lỗ hổng kiến thức** (trang Tiến độ): mỗi chủ đề một ô màu _Hổng / Chưa vững / Vững_, gộp kết quả quiz và phần tự chấm khi ôn (Ôn luyện, Ôn hôm nay, Phỏng vấn thử), ưu tiên lần làm gần nhất; ô ít dữ liệu có viền nét đứt. Nút **Luyện riêng phần hay sai** (trang Tiến độ, Quiz, Trang chủ, `#/<track>/quiz?drill=1`) tạo bài 10 câu _Luyện tập_ tập trung vào tối đa 3 chủ đề yếu nhất, hỏi lại câu đang sai trước rồi tới câu mới cùng chủ đề; kết quả hiện độ vững từng chủ đề trước → sau bài luyện.
 - **Cộng đồng**: người dùng đóng góp câu hỏi, đề xuất tính năng, góp ý nội dung, báo lỗi, hỏi đáp; có Roadmap và trạng thái xử lý từng yêu cầu (dữ liệu lấy từ GitHub Issues). Câu hỏi được duyệt hiển thị tên người đóng góp.
 - **Việc làm**: theo từng nền tảng, có lối tắt sang trang tìm kiếm đã lọc sẵn (chọn được Toàn quốc / Hà Nội / TP.HCM / Đà Nẵng) trên ITviec, TopDev, TopCV, VietnamWorks, CareerViet, LinkedIn, kèm tin tuyển dụng do cộng đồng đăng (GitHub Issues).
 - **Chia sẻ**: mỗi câu có trang riêng `#/q/<id>` và link chia sẻ `s/<id>.html` với ảnh/tiêu đề preview riêng khi đăng lên Facebook, Zalo. Link thách đấu và link kèm ảnh kết quả đi qua `thach-dau/` (ảnh preview `assets/og-challenge.png`) rồi chuyển vào app.
@@ -40,6 +41,7 @@ css/styles.css          giao diện (dark/light)
 js/main.js              router dạng hash theo track (#/android/study/junior, #/ios/quiz, ...);
                         link không có track (#/study/junior) tự chuyển sang track đang chọn
 js/store.js             lưu tiến độ trong localStorage
+js/mastery.js           độ vững theo chủ đề (bản đồ lỗ hổng) + chọn câu cho bài Luyện phần hay sai
 js/utils.js             escape HTML, tô màu code (Dart, Kotlin, Java, Swift, TS/JSX, XML), helpers
 js/views/               home, study, review (Ôn hôm nay), quiz (gồm cả phòng thách đấu #/<track>/challenge/<mã>),
                         leaderboard (Bảng xếp hạng), interview (Phỏng vấn thử), roadmap, progress, jobs (Việc làm),

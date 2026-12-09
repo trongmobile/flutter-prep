@@ -2,6 +2,7 @@ import { RANKS, getRank, questionsFor, allQuestions, allQuiz, topics, roadmap as
 import { study, quiz, roadmap, activity, srs, interview, SRS_INTERVALS, exportAll, importAll, resetAll, todayKey } from "../store.js";
 import { escapeHtml, percent, stackedBar, formatDate, formatDuration, confirmClick, interviewScope } from "../utils.js";
 import { shareStreak } from "../sharecard.js";
+import { trackMastery, focusTopics, masteryPct, LEVELS, DRILL_SIZE } from "../mastery.js";
 
 const STREAK_SHARE_MIN = 3; // chuỗi từ 3 ngày mới hiện nút chia sẻ
 
@@ -19,20 +20,11 @@ export function mount(el) {
 
     let attempts = 0;
     let correct = 0;
-    const byTopic = {};
     for (const [id, s] of Object.entries(stats)) {
-      const q = quizById.get(id);
-      if (!q) continue;
+      if (!quizById.has(id)) continue;
       attempts += s.c + s.w;
       correct += s.c;
-      const t = (byTopic[q.topic] = byTopic[q.topic] || { c: 0, n: 0 });
-      t.c += s.c;
-      t.n += s.c + s.w;
     }
-    const weakTopics = Object.entries(byTopic)
-      .filter(([, v]) => v.n >= 3)
-      .sort((a, b) => a[1].c / a[1].n - b[1].c / b[1].n)
-      .slice(0, 6);
 
     const rankRows = RANKS.map((r) => {
       const qs = questionsFor(r.id);
@@ -100,25 +92,10 @@ export function mount(el) {
 
       <section>
         <div class="section-head">
-          <h2>Chủ đề cần cải thiện</h2>
-          <span class="section-sub">Dựa trên toàn bộ câu quiz đã làm (chủ đề có ≥ 3 lượt trả lời)</span>
+          <h2>Bản đồ lỗ hổng kiến thức</h2>
+          <span class="section-sub">Gộp kết quả quiz và phần tự chấm khi ôn, ưu tiên lần làm gần nhất</span>
         </div>
-        ${
-          weakTopics.length
-            ? `<div class="card topic-breakdown">${weakTopics
-                .map(([t, v]) => {
-                  const p = percent(v.c, v.n);
-                  return `
-                  <div class="topic-row">
-                    <span class="topic-name">${escapeHtml(topics()[t])}</span>
-                    <div class="progress-track slim"><div class="progress-fill ${p < 50 ? "low" : ""}" style="width:${p}%"></div></div>
-                    <span class="topic-score">${p}%</span>
-                    <a class="link-btn" href="#/quiz?topic=${t}">Luyện</a>
-                  </div>`;
-                })
-                .join("")}</div>`
-            : `<div class="empty"><p>Làm vài bài quiz để xem chủ đề nào bạn còn yếu.</p><a class="btn btn-primary" href="#/quiz">Làm quiz</a></div>`
-        }
+        ${gapMapHtml()}
       </section>
 
       <section>
@@ -130,11 +107,11 @@ export function mount(el) {
                 <tbody>${recent
                   .map((h) => {
                     const p = percent(h.correct, h.total);
-                    const rank = h.rank === "all" ? "Tổng hợp" : h.rank === "mixed" ? "Câu sai" : getRank(h.rank)?.name || h.rank;
+                    const rank = h.rank === "all" ? "Tổng hợp" : h.rank === "mixed" ? (h.kind === "drill" ? "Phần hay sai" : "Câu sai") : getRank(h.rank)?.name || h.rank;
                     return `<tr>
                       <td>${formatDate(h.ts)}</td>
                       <td>${escapeHtml(rank)}</td>
-                      <td>${h.kind === "retry" ? "Làm lại" : h.kind === "challenge" ? "Thách đấu" : h.mode === "exam" ? "Thi thử" : "Luyện tập"}</td>
+                      <td>${h.kind === "retry" ? "Làm lại" : h.kind === "drill" ? "Luyện phần yếu" : h.kind === "challenge" ? "Thách đấu" : h.mode === "exam" ? "Thi thử" : "Luyện tập"}</td>
                       <td><span class="score-pill ${p >= 70 ? "good" : p >= 50 ? "mid" : "low"}">${h.correct}/${h.total} · ${p}%</span></td>
                       <td>${formatDuration(h.duration)}</td>
                     </tr>`;
@@ -163,6 +140,49 @@ export function mount(el) {
         </div>
       </section>
     `;
+  }
+
+  // Mỗi chủ đề một ô, giữ thứ tự chủ đề của track để dễ so sánh qua các lần xem; màu theo mức độ vững.
+  function gapMapHtml() {
+    const mastery = trackMastery();
+    if (!mastery.some((m) => m.weight > 0)) {
+      return `<div class="empty"><p>Làm vài bài quiz hoặc ôn câu hỏi để hệ thống nhận diện chủ đề bạn còn hổng.</p>
+        <div class="btn-row center"><a class="btn btn-primary" href="#/${track.id}/quiz">Làm quiz</a><a class="btn btn-ghost" href="#/${track.id}/review">Ôn hôm nay</a></div></div>`;
+    }
+    const focus = focusTopics(mastery);
+    const name = (t) => escapeHtml(topics()[t]);
+    const drill = focus.length
+      ? `<div class="card drill-cta">
+          <div><strong>🎯 Luyện riêng phần hay sai</strong>
+          <p class="muted">${DRILL_SIZE} câu quiz tập trung vào chủ đề bạn sai nhiều nhất. Câu đang sai được hỏi lại trước, sau đó tới câu mới cùng chủ đề.</p>
+          <div class="drill-topics">${focus.map((m) => `<span class="drill-topic lv-${m.level}">${name(m.topic)} · ${masteryPct(m.score)}</span>`).join("")}</div></div>
+          <a class="btn btn-primary" href="#/${track.id}/quiz?drill=1">Luyện ${DRILL_SIZE} câu →</a>
+        </div>`
+      : `<p class="gap-note muted small">Chưa thấy chủ đề nào hổng rõ rệt 👏 Làm thêm quiz ở các ô chưa có dữ liệu để bản đồ đầy đủ hơn.</p>`;
+    const cells = mastery
+      .map((m) => {
+        const parts = [];
+        if (m.quizN) parts.push(`${m.quizN} quiz${m.quizWrong ? ` (${m.quizWrong} sai)` : ""}`);
+        if (m.theoryN) parts.push(`${m.theoryN} tự chấm`);
+        if (m.few) parts.push("ít dữ liệu");
+        const meta = parts.length ? parts.join(" · ") : "Bấm để làm quiz chủ đề này";
+        const pct = m.score === null ? 0 : Math.round(m.score * 100);
+        const tip = `${topics()[m.topic]}: ${m.score === null ? "chưa có dữ liệu" : `${pct}% · ${LEVELS[m.level].label}`}. Bấm để làm quiz chủ đề này.`;
+        return `<a class="gap-cell lv-${m.level}${m.few ? " few" : ""}" href="#/${track.id}/quiz?topic=${m.topic}" title="${escapeHtml(tip)}">
+            <span class="gap-name">${name(m.topic)}</span>
+            <span class="gap-score">${masteryPct(m.score)}<small>${LEVELS[m.level].label}</small></span>
+            <span class="gap-meta">${escapeHtml(meta)}</span>
+            <span class="gap-bar" aria-hidden="true"><span style="width:${pct}%"></span></span>
+          </a>`;
+      })
+      .join("");
+    const count = (lv) => mastery.filter((m) => m.level === lv).length;
+    const legend = ["weak", "shaky", "solid", "none"]
+      .map((lv) => `<span><i class="gap-swatch lv-${lv}"></i>${LEVELS[lv].label}${LEVELS[lv].range ? ` (${LEVELS[lv].range})` : ""} · ${count(lv)}</span>`)
+      .join("");
+    return `${drill}
+      <div class="gap-map">${cells}</div>
+      <div class="gap-legend">${legend}<span class="muted">Viền nét đứt: ít dữ liệu, kết quả còn dao động</span></div>`;
   }
 
   function srsHtml() {

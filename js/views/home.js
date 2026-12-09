@@ -2,6 +2,7 @@ import { RANKS, TRACKS, allQuestions, allQuiz, questionsFor, quizFor, roadmap as
 import { study, quiz, roadmap, activity, prefs } from "../store.js";
 import { escapeHtml, percent, stackedBar } from "../utils.js";
 import { reviewQueue } from "./review.js";
+import { drillFocus } from "../mastery.js";
 import { isStandalone, isIos, canPromptInstall, promptInstall } from "../pwa.js";
 
 export function mount(el) {
@@ -11,6 +12,7 @@ export function mount(el) {
   const marks = study.all();
   const quizIds = new Set(allQuiz().map((q) => q.id));
   const wrongCount = quiz.wrongIds().filter((id) => quizIds.has(id)).length;
+  const canDrill = drillFocus().length > 0;
   const knownTotal = allQuestions().filter((q) => marks[q.id] === "known").length;
   const quizCount = quiz.data(track.id).history.length;
   const streak = activity.streak();
@@ -79,6 +81,7 @@ export function mount(el) {
             ? `<a class="btn btn-ghost" href="#/quiz?wrong=1&start=1">Làm lại ${wrongCount} câu sai</a>`
             : ""
         }
+        ${canDrill ? `<a class="btn btn-ghost" href="#/quiz?drill=1">🎯 Luyện phần hay sai</a>` : ""}
         <a class="btn btn-ghost" href="${escapeHtml(track.docs)}" target="_blank" rel="noopener">Document ${escapeHtml(track.name)} ↗</a>
       </div>
     </header>
