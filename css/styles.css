@@ -1768,6 +1768,7 @@ a.hub-card:hover { border-color: var(--rank, var(--accent-blue)); }
   box-shadow: inset 4px 0 0 var(--accent-blue);
 }
 .jd-cta.lead { margin: 0 0 18px; }
+.job-sites-section + .jd-cta.lead { margin-top: 20px; }
 .jd-saved { align-items: center; }
 .jd-playing { color: var(--accent-blue); }
 .jd-back { display: inline-block; margin-bottom: 12px; font-size: 13.5px; }
