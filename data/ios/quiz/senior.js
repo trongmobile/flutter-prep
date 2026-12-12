@@ -943,4 +943,43 @@ export default [
     answer: 2,
     explain: "`UIHostingConfiguration` (iOS 16) là một content configuration: UIKit tự quản lý phần SwiftUI nằm trong cell, nên giữ nguyên cell reuse và self-sizing mà không cần quản lý view controller con (thêm `.margins(.all, 0)` nếu muốn bỏ margin mặc định). Tạo hosting controller cho từng cell tốn kém và phải tự xử lý containment lẫn vòng đời, thêm thẳng view của một controller không `addChild` khiến appearance và vòng đời sai, còn `ImageRenderer` chỉ ra ảnh tĩnh nên mất tương tác.",
   },
+  {
+    id: "ios-sen-m71",
+    topic: "swift",
+    q: "App đọc một file log nặng 20MB vào `rawLog: String`, gọi `rawLog.split(separator: \"|\").first` để lấy đoạn tiêu đề kiểu `Substring`, lưu giá trị `Substring` đó vào cache sống suốt phiên làm việc rồi cho `rawLog` ra khỏi scope. Điều gì xảy ra với bộ nhớ?",
+    options: [
+      "`Substring` vẫn giữ tham chiếu tới buffer 20MB của `rawLog`, khiến toàn bộ vùng nhớ này không được giải phóng trừ khi chuyển thành `String(...)`",
+      "`Substring` tự động copy phần ký tự được cắt sang một buffer riêng ngay khi `rawLog` ra khỏi scope, nên cache chỉ giữ vài chục byte",
+      "Vì `String` và `Substring` đều là value type (`struct`), bộ nhớ của `rawLog` luôn được giải phóng ngay khi hàm đọc file kết thúc",
+      "Hàm `split` luôn cấp phát chuỗi độc lập cho từng phần tử cắt ra, nên buffer 20MB được thu hồi ngay sau khi lấy phần tử `.first`",
+    ],
+    answer: 0,
+    explain: "Trong Swift, `Substring` được thiết kế để cắt chuỗi với chi phí O(1) bằng cách chia sẻ chung buffer lưu trữ với `String` gốc. Vì vậy, giữ một `Substring` dài hạn trong cache sẽ gián tiếp giữ luôn toàn bộ buffer 20MB của `rawLog`, dù biến `rawLog` ban đầu đã hết scope; muốn giải phóng phần bộ nhớ thừa thì cần tạo chuỗi độc lập bằng `String(substring)`. Các lựa chọn sai nhầm rằng `split` hay `Substring` tự sao chép buffer khi biến gốc mất, hoặc nhầm rằng value type không thể giữ tham chiếu tới heap buffer bên trong.",
+  },
+  {
+    id: "ios-sen-m72",
+    topic: "arch",
+    q: "Trong kiến trúc DI theo phạm vi vòng đời (scope), `AppContainer` sống suốt vòng đời app tạo `APIClient` (app-scoped), còn `UserSessionContainer` tạo mới mỗi lần đăng nhập và chứa `UserCartStore` (session-scoped). Nếu `APIClient.init` nhận trực tiếp `UserCartStore` ở lần đăng nhập đầu, vấn đề kiến trúc nào xảy ra?",
+    options: [
+      "Xảy ra phụ thuộc vòng (circular dependency) ở thời điểm biên dịch khiến `AppContainer` và `UserSessionContainer` không thể build cùng nhau",
+      "Swift sẽ tự động huỷ `UserCartStore` khi `UserSessionContainer` bị giải phóng, khiến `APIClient` crash do truy cập con trỏ bị treo trong bộ nhớ",
+      "Instance `APIClient` tự động bị reset mỗi khi `UserSessionContainer` khởi tạo lại, làm mất toàn bộ cấu hình mạng và hàng đợi request đang chạy",
+      "Xảy ra captive dependency: `APIClient` giữ chặt instance `UserCartStore` cũ qua các lần đăng xuất và đăng nhập lại, làm lẫn dữ liệu giữa các phiên",
+    ],
+    answer: 3,
+    explain: "Đây là lỗi captive dependency (một đối tượng có vòng đời dài hơn lại giữ trực tiếp đối tượng có vòng đời ngắn hơn): vì `APIClient` tồn tại suốt đời app và giữ strong reference tới `UserCartStore` của phiên đầu tiên, nên khi người dùng đăng xuất và tạo `UserSessionContainer` mới cho tài khoản khác, `APIClient` vẫn đọc và ghi vào `UserCartStore` cũ. Quan hệ này chỉ một chiều nên không tạo phụ thuộc vòng lúc compile, ARC cũng không giải phóng object đang bị `APIClient` giữ strong, và `APIClient` ở `AppContainer` không tự reset. Hướng đúng là đưa phần API cần ngữ cảnh người dùng vào `UserSessionContainer`, hoặc tiêm một provider trừu tượng truy vấn theo phiên đang hoạt động.",
+  },
+  {
+    id: "ios-sen-m73",
+    topic: "swiftui",
+    q: "Một màn hình phân tích âm thanh trong SwiftUI cần vẽ 3.000 thanh tần số cập nhật liên tục 60 lần mỗi giây. Nếu dùng `ForEach` tạo 3.000 `Rectangle` trong `HStack` thì CPU tăng vọt và rớt khung hình. Hướng xử lý nào giải quyết đúng bản chất trong SwiftUI?",
+    options: [
+      "Dùng `Canvas` kết hợp `TimelineView(.animation)` để vẽ trực tiếp toàn bộ 3.000 thanh lên `GraphicsContext` trong một view duy nhất",
+      "Bọc `HStack` chứa 3.000 `Rectangle` bằng `.drawingGroup()` để SwiftUI bỏ qua hoàn toàn bước tính layout và diff cây view mỗi frame",
+      "Giữ `ForEach` nhưng thay `Rectangle` bằng `Path` riêng lẻ và gắn `.animation(nil, value: samples)` để giảm tải dựng cây view",
+      "Gói mỗi `Rectangle` trong `AnyView` và đổi `.id(UUID())` mỗi khung hình để SwiftUI vẽ lại thẳng từ đầu mà không cần so sánh",
+    ],
+    answer: 0,
+    explain: "`Canvas` cho phép vẽ kiểu immediate-mode trực tiếp lên `GraphicsContext` trong một view duy nhất, giúp loại bỏ chi phí khởi tạo, quản lý và diff 3.000 view con trong cây SwiftUI 60 lần mỗi giây; kết hợp `TimelineView(.animation)` giúp đồng bộ nhịp vẽ theo tốc độ làm tươi màn hình. `.drawingGroup()` chỉ render cây view sang texture Metal offscreen chứ SwiftUI vẫn phải diff 3.000 node và re-rasterize liên tục khi dữ liệu đổi từng frame. Thay `Rectangle` bằng 3.000 `Path` vẫn giữ nguyên số lượng view node lớn, còn `AnyView` kèm `.id(UUID())` ép SwiftUI huỷ và dựng lại toàn bộ cây view ở mỗi khung hình nên càng chậm hơn.",
+  },
 ];

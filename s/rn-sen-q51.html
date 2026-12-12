@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App RN production của bạn có luồng nhiều bước phức tạp; khi người dùng chu… | Phỏng vấn React Native</title>
+<meta name="description" content="Trên Android, khi hệ điều hành kill process lúc app ở nền rồi khởi động lại Activity, Android truyền savedInstanceState vào onCreate khiến react-native-scree…">
+<link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/rn-sen-q51.html">
+<meta name="theme-color" content="#0b1220">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mobile Interview">
+<meta property="og:title" content="Câu hỏi phỏng vấn React Native Senior: App RN production của bạn có luồng nhiều bước phức tạp; khi người dùng…">
+<meta property="og:description" content="Bạn trả lời được câu này không? Tự trả lời rồi xem đáp án mẫu, ôn thêm câu hỏi phỏng vấn React Native theo rank.">
+<meta property="og:url" content="https://trongmobile.github.io/flutter-prep/s/rn-sen-q51.html">
+<meta property="og:image" content="https://trongmobile.github.io/flutter-prep/assets/og-react-native.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="vi_VN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 3h10a5 5 0 0 1 5 5v5a5 5 0 0 1-5 5h-7l-4.2 3.4a.6.6 0 0 1-1-.47V17.6A5 5 0 0 1 2 13V8a5 5 0 0 1 5-5z' fill='%233fb8d6'/%3E%3Cpath d='M7.5 8l3 2.5-3 2.5M12.5 13h4' fill='none' stroke='%230b1220' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/styles.css">
+<script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
+<script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"React Native","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/"},{"@type":"ListItem","position":4,"name":"Senior","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/senior/"},{"@type":"ListItem","position":5,"name":"App RN production của bạn có luồng nhiều bước p…","item":"https://trongmobile.github.io/flutter-prep/s/rn-sen-q51.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"App RN production của bạn có luồng nhiều bước phức tạp; khi người dùng chuyển sang app ngân hàng để lấy OTP rồi quay lại, Android thỉnh thoảng kill process ở nền làm mất sạch màn hình đang làm dở. Bạn thiết kế lưu và khôi phục navigation state thế nào để an toàn khi nâng cấp app hoặc mở từ deep link?","acceptedAnswer":{"@type":"Answer","text":"Trên Android, khi hệ điều hành kill process lúc app ở nền rồi khởi động lại Activity, Android truyền savedInstanceState vào onCreate khiến react-native-screens cố khôi phục native Fragment trước khi JS kịp dựng lại cây điều hướng và gây crash. Vì vậy bước đầu tiên là sửa MainActivity gọi super.onCreate(null) để tắt khôi phục Fragment tự động của Android và giao toàn quyền khôi phục cho phía JS. Ở tầng JS, bạn gắn onStateChange trên NavigationContainer để lưu cây state vào storage nhanh và đồng bộ như MMKV (có debounce để tránh ghi quá dày khi chuyển màn liên tục), rồi truyền lại qua initialState lúc khởi động sau, đồng thời giữ splash screen cho tới khi đọc xong để không bị chớp màn hình. Để tránh crash hoặc kẹt luồng sau khi nâng cấp app hay OTA, state lưu lại phải gắn kèm số phiên bản schema điều hướng (NAV_STATE_VERSION) và xoá bỏ nếu lệch phiên bản hoặc khi user đăng xuất. Ngoài ra cần lọc bỏ các màn tạm thời hoặc nhạy cảm (như màn OTP, modal xác nhận) trước khi lưu hoặc lúc khôi phục, và kiểm tra Linking.getInitialURL() hay notification intent trước: nếu app được mở từ deep link hoặc push notification thì bỏ qua initialState để không ghi đè đích đến của link. Cuối cùng cần nhớ initialState chỉ khôi phục ngăn xếp màn hình và params, nên dữ liệu form đang nhập dở vẫn phải lưu riêng (ví dụ draft theo id trong MMKV hoặc store) để màn hình đọc lại sau khi dựng lên."}}]}</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path class="brand-mark-bubble" d="M7 3h10a5 5 0 0 1 5 5v5a5 5 0 0 1-5 5h-7l-4.2 3.4a.6.6 0 0 1-1-.47V17.6A5 5 0 0 1 2 13V8a5 5 0 0 1 5-5z"/><path class="brand-mark-prompt" d="M7.5 8l3 2.5-3 2.5M12.5 13h4"/></svg>Interview</a>
+    <nav class="nav" aria-label="Câu hỏi phỏng vấn theo nền tảng">
+      <a href="../phong-van/flutter/">Flutter</a>
+      <a href="../phong-van/android/">Android</a>
+      <a href="../phong-van/ios/">iOS</a>
+      <a href="../phong-van/react-native/" class="active" aria-current="page">React Native</a>
+    </nav>
+    <div class="topbar-actions"><a class="btn btn-primary static-cta" href="../#/react-native">Mở app ôn luyện</a></div>
+  </div>
+</header>
+<main class="page static-page">
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="../">Trang chủ</a> <span class="crumb-sep">›</span> <a href="../phong-van/">Câu hỏi phỏng vấn</a> <span class="crumb-sep">›</span> <a href="../phong-van/react-native/">React Native</a> <span class="crumb-sep">›</span> <a href="../phong-van/react-native/senior/">Senior</a> <span class="crumb-sep">›</span> <span aria-current="page">App RN production của bạn có luồng nhiều bước p…</span>
+</nav>
+
+<article class="card question-page rank-purple">
+  <div class="quiz-tags"><span class="tag">React Native</span><span class="rank-tag rank-purple">Senior</span><a class="tag" href="../phong-van/react-native/chu-de/navigation/">Navigation</a><span class="tag">Câu hỏi phỏng vấn</span></div>
+  <h1 class="question-title">App RN production của bạn có luồng nhiều bước phức tạp; khi người dùng chuyển sang app ngân hàng để lấy OTP rồi quay lại, Android thỉnh thoảng kill process ở nền làm mất sạch màn hình đang làm dở. Bạn thiết kế lưu và khôi phục navigation state thế nào để an toàn khi nâng cấp app hoặc mở từ deep link?</h1>
+  <p class="muted">Tự trả lời thành tiếng trước, rồi mới xem đáp án mẫu nhé.</p>
+  <details class="reveal">
+      <summary>Xem đáp án mẫu</summary>
+      <div class="model-answer">
+        <div class="answer-text">Trên Android, khi hệ điều hành kill process lúc app ở nền rồi khởi động lại <code>Activity</code>, Android truyền <code>savedInstanceState</code> vào <code>onCreate</code> khiến <code>react-native-screens</code> cố khôi phục native Fragment trước khi JS kịp dựng lại cây điều hướng và gây crash. Vì vậy bước đầu tiên là sửa <code>MainActivity</code> gọi <code>super.onCreate(null)</code> để tắt khôi phục Fragment tự động của Android và giao toàn quyền khôi phục cho phía JS. Ở tầng JS, bạn gắn <code>onStateChange</code> trên <code>NavigationContainer</code> để lưu cây state vào storage nhanh và đồng bộ như MMKV (có debounce để tránh ghi quá dày khi chuyển màn liên tục), rồi truyền lại qua <code>initialState</code> lúc khởi động sau, đồng thời giữ splash screen cho tới khi đọc xong để không bị chớp màn hình. Để tránh crash hoặc kẹt luồng sau khi nâng cấp app hay OTA, state lưu lại phải gắn kèm số phiên bản schema điều hướng (<code>NAV_STATE_VERSION</code>) và xoá bỏ nếu lệch phiên bản hoặc khi user đăng xuất. Ngoài ra cần lọc bỏ các màn tạm thời hoặc nhạy cảm (như màn OTP, modal xác nhận) trước khi lưu hoặc lúc khôi phục, và kiểm tra <code>Linking.getInitialURL()</code> hay notification intent trước: nếu app được mở từ deep link hoặc push notification thì bỏ qua <code>initialState</code> để không ghi đè đích đến của link. Cuối cùng cần nhớ <code>initialState</code> chỉ khôi phục ngăn xếp màn hình và <code>params</code>, nên dữ liệu form đang nhập dở vẫn phải lưu riêng (ví dụ draft theo <code>id</code> trong MMKV hoặc store) để màn hình đọc lại sau khi dựng lên.</div>
+        <pre class="code-block"><code><span class="tk-kw">const</span> <span class="tk-type">NAV_STATE_KEY</span> = <span class="tk-str">&#39;nav_state_v3&#39;</span>;
+
+<span class="tk-kw">export</span> <span class="tk-kw">function</span> <span class="tk-type">App</span>() {
+  <span class="tk-kw">const</span> [isReady, setIsReady] = useState(<span class="tk-kw">false</span>);
+  <span class="tk-kw">const</span> [initialState, setInitialState] = useState&lt;<span class="tk-type">InitialState</span>&gt;();
+
+  useEffect(() =&gt; {
+    <span class="tk-kw">const</span> restore = <span class="tk-kw">async</span> () =&gt; {
+      <span class="tk-kw">try</span> {
+        <span class="tk-kw">const</span> initialUrl = <span class="tk-kw">await</span> <span class="tk-type">Linking</span>.getInitialURL();
+        <span class="tk-kw">if</span> (<span class="tk-type">Platform</span>.<span class="tk-type">OS</span> !== <span class="tk-str">&#39;web&#39;</span> &amp;&amp; initialUrl == <span class="tk-kw">null</span> &amp;&amp; isLoggedIn()) {
+          <span class="tk-kw">const</span> raw = storage.getString(<span class="tk-type">NAV_STATE_KEY</span>);
+          <span class="tk-kw">if</span> (raw) setInitialState(<span class="tk-type">JSON</span>.parse(raw));
+        }
+      } <span class="tk-kw">finally</span> {
+        setIsReady(<span class="tk-kw">true</span>);
+      }
+    };
+    restore();
+  }, []);
+
+  <span class="tk-kw">if</span> (!isReady) <span class="tk-kw">return</span> <span class="tk-kw">null</span>;
+  <span class="tk-kw">return</span> (
+    &lt;<span class="tk-type">NavigationContainer</span>
+      initialState={initialState}
+      onStateChange={(state) =&gt; {
+        <span class="tk-kw">if</span> (state) storage.<span class="tk-kw">set</span>(<span class="tk-type">NAV_STATE_KEY</span>, <span class="tk-type">JSON</span>.stringify(state));
+      }}
+    /&gt;
+  );
+}</code></pre>
+        <p class="doc-link"><a href="https://reactnavigation.org/docs/state-persistence" target="_blank" rel="noopener">Đọc thêm trong tài liệu · reactnavigation.org ↗</a></p>
+      </div>
+    </details>
+  <div class="btn-row"><a class="btn btn-primary" href="../#/q/rn-sen-q51">Luyện câu này trong app</a></div>
+</article>
+<nav class="pager" aria-label="Câu trước, câu sau">
+  <a href="../s/rn-sen-q50.html"><span class="muted small">← Câu trước</span><span>Giữa dự án 3 tháng (app RN cho một chiến dịch marketing), bạn nhận ra tiến độ c…</span></a>
+  <a class="pager-next" href="../s/rn-sen-q52.html"><span class="muted small">Câu sau →</span><span>Luồng eKYC hoặc thanh toán 3DS trong app có nhiều bước bất đồng bộ (xin quyền c…</span></a>
+</nav>
+<section class="card next-steps">
+  <h2>Ôn tiếp React Native Senior</h2>
+  <div class="btn-row">
+    <a class="btn btn-rank rank-purple" href="../phong-van/react-native/senior/">Tất cả câu hỏi React Native Senior</a>
+    <a class="btn btn-ghost" href="../#/react-native/quiz?rank=senior&amp;start=1">Quiz Senior 10 câu</a>
+    <a class="btn btn-ghost" href="../#/react-native/interview">Phỏng vấn thử</a>
+  </div>
+</section>
+<section>
+  <div class="section-head"><h2>Cùng chủ đề Navigation</h2><a class="section-sub" href="../phong-van/react-native/chu-de/navigation/">Xem tất cả →</a></div>
+  <ul class="link-list">
+    <li><a href="../s/rn-sen-q30.html">App RN dùng React Navigation, link shop://order/123 (hoặc universal link) cần mở màn chi tiết đơn khi app đang tắt, và nếu user chưa đăng nhập thì phải đăng nhập xong mới vào đúng màn đó. Bạn cấu hình deep link, luồng đăng nhập và back stack thế nào, và các bẫy chính là gì?</a> <span class="rank-tag rank-purple">Senior</span></li>
+    <li><a href="../s/rn-sen-m42.html">Luồng đặt xe đẩy dần 12 màn vào cùng một stack navigator; vài màn giữ bản đồ, video hoặc kết nối socket. Máy tầm thấp hết memory và nóng dù user chỉ đi tiến. Nguyên nhân chính và hướng xử lý hợp lý nhất là gì?</a> <span class="rank-tag rank-purple">Senior</span> <span class="tag">Quiz</span></li>
+    <li><a href="../s/rn-fre-q20.html">Trong stack navigator của React Navigation, navigate, push, goBack và popToTop khác nhau thế nào?</a> <span class="rank-tag rank-green">Fresher</span></li>
+    <li><a href="../s/rn-fre-q21.html">Truyền dữ liệu sang màn hình khác bằng params thế nào? Nên truyền cả object sản phẩm hay chỉ truyền id?</a> <span class="rank-tag rank-green">Fresher</span></li>
+    <li><a href="../s/rn-fre-q35.html">Cài React Navigation cần những gì? NavigationContainer, navigator và screen liên hệ thế nào, khi nào dùng Stack, Tab, Drawer?</a> <span class="rank-tag rank-green">Fresher</span></li>
+    <li><a href="../s/rn-fre-q43.html">Màn Chi tiết cần hiện tên sản phẩm làm tiêu đề (chỉ biết sau khi gọi API) và một nút &quot;Chia sẻ&quot; ở bên phải header. Tuỳ biến header với React Navigation thế nào, options khác navigation.setOptions ra sao, và khi nào dùng useNavigation, useRoute?</a> <span class="rank-tag rank-green">Fresher</span></li>
+  </ul>
+</section>
+</main>
+<footer class="footer">
+  <p>Flutter · Android · iOS · React Native — câu hỏi phỏng vấn, flashcard, quiz &amp; phỏng vấn thử theo rank</p>
+  <p><a href="../phong-van/">Câu hỏi phỏng vấn</a> · <a href="../#/">Ôn luyện miễn phí</a> · <a href="../#/community">Cộng đồng &amp; góp ý</a> · <a href="../quyen-rieng-tu/">Quyền riêng tư</a></p>
+</footer>
+</body>
+</html>

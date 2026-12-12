@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Android Senior (50 câu có đáp án) — Mobile Interview</title>
-<meta name="description" content="50 câu hỏi phỏng vấn Android Senior kèm đáp án mẫu và 70 câu quiz trắc nghiệm: Performance, memory leak, Gradle &amp; modularization, JVM/ART, kiến trúc lớn, sys…">
+<title>Câu hỏi phỏng vấn Android Senior (53 câu có đáp án) — Mobile Interview</title>
+<meta name="description" content="53 câu hỏi phỏng vấn Android Senior kèm đáp án mẫu và 73 câu quiz trắc nghiệm: Performance, memory leak, Gradle &amp; modularization, JVM/ART, kiến trúc lớn, sys…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/phong-van/android/senior/">
 <meta name="theme-color" content="#0b1220">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mobile Interview">
-<meta property="og:title" content="Câu hỏi phỏng vấn Android Senior (50 câu có đáp án) — Mobile Interview">
-<meta property="og:description" content="50 câu hỏi phỏng vấn Android Senior kèm đáp án mẫu và 70 câu quiz trắc nghiệm: Performance, memory leak, Gradle &amp; modularization, JVM/ART, kiến trúc lớn, sys…">
+<meta property="og:title" content="Câu hỏi phỏng vấn Android Senior (53 câu có đáp án) — Mobile Interview">
+<meta property="og:description" content="53 câu hỏi phỏng vấn Android Senior kèm đáp án mẫu và 73 câu quiz trắc nghiệm: Performance, memory leak, Gradle &amp; modularization, JVM/ART, kiến trúc lớn, sys…">
 <meta property="og:url" content="https://trongmobile.github.io/flutter-prep/phong-van/android/senior/">
 <meta property="og:image" content="https://trongmobile.github.io/flutter-prep/assets/og-android.png">
 <meta property="og:image:width" content="1200">
@@ -47,7 +47,7 @@
 <header class="view-head rank-purple">
   <div class="eyebrow">phỏng vấn · android · senior (4+ năm)</div>
   <h1>Câu hỏi phỏng vấn Android Senior</h1>
-  <p class="subtitle">Performance, memory leak, Gradle &amp; modularization, JVM/ART, kiến trúc lớn, system design, leadership. Gồm 50 câu hỏi kèm đáp án mẫu và 70 câu quiz trắc nghiệm.</p>
+  <p class="subtitle">Performance, memory leak, Gradle &amp; modularization, JVM/ART, kiến trúc lớn, system design, leadership. Gồm 53 câu hỏi kèm đáp án mẫu và 73 câu quiz trắc nghiệm.</p>
   <div class="btn-row">
     <a class="btn btn-rank rank-purple" href="../../../#/android/study/senior">Ôn bằng flashcard</a>
     <a class="btn btn-ghost" href="../../../#/android/quiz?rank=senior&amp;start=1">Làm quiz Senior</a>
@@ -62,14 +62,14 @@
 <nav class="toc" aria-label="Mục lục">
   <h2 class="side-title">Mục lục</h2>
   <ul>
-    <li><a href="#kotlin">Kotlin</a> <span class="count">2</span></li>
+    <li><a href="#kotlin">Kotlin</a> <span class="count">3</span></li>
     <li><a href="#java">Java &amp; JVM</a> <span class="count">4</span></li>
     <li><a href="#coroutines">Coroutines &amp; Flow</a> <span class="count">4</span></li>
     <li><a href="#components">Activity, Fragment &amp; Lifecycle</a> <span class="count">3</span></li>
     <li><a href="#ui">Jetpack Compose &amp; View</a> <span class="count">3</span></li>
-    <li><a href="#navigation">Navigation</a> <span class="count">2</span></li>
+    <li><a href="#navigation">Navigation</a> <span class="count">3</span></li>
     <li><a href="#arch">Kiến trúc &amp; DI</a> <span class="count">3</span></li>
-    <li><a href="#data">Networking &amp; Storage</a> <span class="count">2</span></li>
+    <li><a href="#data">Networking &amp; Storage</a> <span class="count">3</span></li>
     <li><a href="#background">Background &amp; Service</a> <span class="count">1</span></li>
     <li><a href="#build">Gradle &amp; Build</a> <span class="count">5</span></li>
     <li><a href="#perf">Performance</a> <span class="count">7</span></li>
@@ -77,7 +77,7 @@
     <li><a href="#security">Security</a> <span class="count">4</span></li>
     <li><a href="#design">System Design</a> <span class="count">4</span></li>
     <li><a href="#soft">Behavioral</a> <span class="count">4</span></li>
-    <li><a href="#quiz">Quiz trắc nghiệm</a> <span class="count">70</span></li>
+    <li><a href="#quiz">Quiz trắc nghiệm</a> <span class="count">73</span></li>
   </ul>
 </nav>
 <section id="kotlin">
@@ -127,6 +127,35 @@
 }
 <span class="tk-com">// Kiểm tra: Tools &gt; Kotlin &gt; Show Kotlin Bytecode &gt; Decompile, tìm new, Integer.valueOf, iterator()</span></code></pre>
         <p class="doc-link"><a href="https://kotlinlang.org/docs/inline-classes.html" target="_blank" rel="noopener">Đọc thêm trong tài liệu · kotlinlang.org ↗</a></p>
+      </div>
+    </details>
+    </li>
+    <li class="qa-item">
+      <h3 class="qa-q"><a href="../../../s/and-sen-q52.html">Team tách phần core và model dùng chung thành các thư viện AAR nội bộ phát hành qua Maven. Sau một bản cập nhật thư viện (chưa build lại app tiêu thụ), app gặp crash <code>NoSuchMethodError</code> ở một <code>data class</code> mới thêm field có giá trị mặc định, một hàm thêm tham số mặc định, và một hàm <code>inline</code> bị sửa vẫn chạy logic cũ. Giải thích nguyên nhân ở mức bytecode JVM và cách bạn giữ binary compatibility cho thư viện Kotlin?</a></h3>
+      <details class="reveal">
+      <summary>Xem đáp án mẫu</summary>
+      <div class="model-answer">
+        <div class="answer-text">Với <code>data class</code>, trình biên dịch sinh constructor chính, <code>copy()</code> và <code>copy$default()</code> khớp chính xác danh sách property, nên thêm một field mới dù có giá trị mặc định vẫn làm thay đổi chữ ký bytecode của constructor và <code>copy$default</code>; module app biên dịch theo bản AAR cũ gọi chữ ký cũ sẽ ném <code>NoSuchMethodError</code>. Tương tự, một hàm có tham số mặc định được Kotlin biên dịch thành phương thức tổng hợp <code>foo$default(..., int mask, Object handler)</code> có số tham số và bitmask cố định theo lúc biên dịch, nên thêm tham số mặc định mới cũng làm đổi chữ ký <code>foo$default</code> và phá vỡ ABI của caller cũ. Còn hàm <code>inline</code> được nhúng thẳng bytecode vào từng vị trí gọi ở phía caller tại thời điểm biên dịch, vì vậy cập nhật AAR không làm caller chạy logic mới cho tới khi caller được build lại, thậm chí nếu bản mới đổi hoặc xoá helper <code>@PublishedApi internal</code> thì caller cũ còn lỗi <code>NoSuchMethodError</code> hay <code>IllegalAccessError</code>. Để giữ binary compatibility, ở các API công khai giữa các repo tách rời nên tránh <code>data class</code> mà dùng class thường với constructor ẩn, builder hoặc factory và tự viết <code>equals</code>/<code>hashCode</code>/<code>toString</code>; khi mở rộng hàm, hãy thêm overload mới giữ nguyên overload cũ hoặc giữ lại bản cũ bằng <code>@Deprecated(level = DeprecationLevel.HIDDEN)</code> để caller cũ vẫn link được lúc chạy mà code mới không gọi nhầm; hạn chế <code>inline</code> trong hợp đồng nhị phân công khai, bật <code>explicitApi()</code> để kiểm soát chặt visibility, và tích hợp Kotlin Binary Compatibility Validator trong CI để chặn mọi thay đổi ABI ngoài ý muốn trước khi phát hành.</div>
+        <pre class="code-block"><code><span class="tk-com">// Tránh thêm tham số mặc định trực tiếp vào API đã xuất bản:</span>
+<span class="tk-com">// fun track(event: String, urgent: Boolean = false) -&gt; ĐỔI chữ ký track$default!</span>
+
+<span class="tk-com">// Giữ tương thích nhị phân bằng overload + @Deprecated(HIDDEN):</span>
+<span class="tk-ann">@Deprecated</span>(level = <span class="tk-type">DeprecationLevel</span>.<span class="tk-type">HIDDEN</span>, message = <span class="tk-str">&quot;Binary compat&quot;</span>)
+<span class="tk-kw">fun</span> track(event: <span class="tk-type">String</span>) = track(event = event, urgent = <span class="tk-kw">false</span>)
+
+<span class="tk-kw">fun</span> track(event: <span class="tk-type">String</span>, urgent: <span class="tk-type">Boolean</span> = <span class="tk-kw">false</span>) {
+  <span class="tk-com">// triển khai mới</span>
+}
+
+<span class="tk-com">// Model public ổn định ABI: tránh data class, dùng class thường + factory</span>
+<span class="tk-kw">class</span> <span class="tk-type">Money</span> <span class="tk-kw">private</span> <span class="tk-kw">constructor</span>(<span class="tk-kw">val</span> amount: <span class="tk-type">Long</span>, <span class="tk-kw">val</span> currency: <span class="tk-type">String</span>) {
+  <span class="tk-kw">companion</span> <span class="tk-kw">object</span> {
+    <span class="tk-kw">fun</span> of(amount: <span class="tk-type">Long</span>, currency: <span class="tk-type">String</span>) = <span class="tk-type">Money</span>(amount, currency)
+  }
+  <span class="tk-kw">override</span> <span class="tk-kw">fun</span> equals(other: <span class="tk-type">Any</span>?) = other <span class="tk-kw">is</span> <span class="tk-type">Money</span> &amp;&amp; amount == other.amount &amp;&amp; currency == other.currency
+  <span class="tk-kw">override</span> <span class="tk-kw">fun</span> hashCode() = <span class="tk-num">31</span> * amount.hashCode() + currency.hashCode()
+}</code></pre>
+        
       </div>
     </details>
     </li>
@@ -621,6 +650,41 @@ composable&lt;<span class="tk-type">CheckoutRoute</span>&gt; { entry -&gt;
       </div>
     </details>
     </li>
+    <li class="qa-item">
+      <h3 class="qa-q"><a href="../../../s/and-sen-q51.html">App dùng Navigation Compose có màn đăng nhập, màn khoá PIN/sinh trắc học và nhiều deep link từ notification (<code>https://shop.vn/orders/123</code>). Nếu kiểm tra điều hướng ở root không khéo, app dễ bị nháy màn chính trước khi đá sang Login, mất đích deep link sau khi đăng nhập, hoặc kẹt vòng lặp nút Back. Bạn thiết kế conditional navigation và luồng deep link này thế nào?</a></h3>
+      <details class="reveal">
+      <summary>Xem đáp án mẫu</summary>
+      <div class="model-answer">
+        <div class="answer-text">Trước tiên phải phân biệt hai cơ chế khác nhau: xác thực phiên đăng nhập thuộc về luồng điều hướng, còn khoá PIN/sinh trắc học khi đã có phiên hợp lệ nên là một lớp phủ (gate overlay) đặt phía trên <code>NavHost</code> thay vì <code>navigate</code> sang một màn khác trong <code>NavController</code>, nhờ vậy toàn bộ back stack và trạng thái cuộn bên dưới không bị xáo trộn khi người dùng mở khoá. Để tránh nháy màn chính lúc cold start, hãy giữ splash screen bằng <code>SplashScreen.setKeepOnScreenCondition</code> cho tới khi trạng thái phiên ban đầu chuyển từ <code>Loading</code> sang <code>Authenticated</code> hoặc <code>Unauthenticated</code>, rồi mới chọn <code>startDestination</code> hoặc dựng cây điều hướng tương ứng ở khung hình đầu tiên. Khi một deep link đi tới lúc chưa đăng nhập, đừng xoá intent đó; hãy parse và xác thực tuyến đích thành một pending destination lưu trong <code>SavedStateHandle</code> hoặc holder sống sót qua process death, điều hướng tới màn Login, và ngay sau khi đăng nhập thành công thì mở màn đích kèm dựng back stack tổng hợp từ <code>Home</code> tới <code>OrderDetail</code> rồi <code>popUpTo</code> luồng Auth với <code>inclusive = true</code> để bấm Back ở chi tiết đơn sẽ về <code>Home</code> thay vì thoát app hay quay lại Login. Với trường hợp app đang chạy nền nhận deep link mới qua <code>onNewIntent</code>, cần cập nhật intent mới và chỉ giao cho <code>navController.handleDeepLink(intent)</code> sau khi qua kiểm tra xác thực, đồng thời luôn có đường fallback về <code>Home</code> nếu tham số URI không hợp lệ hoặc bản ghi không tồn tại.</div>
+        <pre class="code-block"><code><span class="tk-ann">@Composable</span>
+<span class="tk-kw">fun</span> <span class="tk-type">AppRoot</span>(sessionViewModel: <span class="tk-type">SessionViewModel</span>, navController: <span class="tk-type">NavHostController</span>) {
+  <span class="tk-kw">val</span> sessionState <span class="tk-kw">by</span> sessionViewModel.state.collectAsStateWithLifecycle()
+
+  <span class="tk-kw">when</span> (<span class="tk-kw">val</span> state = sessionState) {
+    <span class="tk-type">SessionState</span>.<span class="tk-type">Loading</span> -&gt; <span class="tk-type">Unit</span> <span class="tk-com">// giữ splash screen qua setKeepOnScreenCondition</span>
+    <span class="tk-kw">is</span> <span class="tk-type">SessionState</span>.<span class="tk-type">Ready</span> -&gt; {
+      <span class="tk-type">Box</span>(<span class="tk-type">Modifier</span>.fillMaxSize()) {
+        <span class="tk-type">AppNavHost</span>(
+          navController = navController,
+          startRoute = <span class="tk-kw">if</span> (state.isLoggedIn) <span class="tk-type">HomeRoute</span> <span class="tk-kw">else</span> <span class="tk-type">LoginRoute</span>,
+          onLoginSuccess = {
+            <span class="tk-kw">val</span> target = sessionViewModel.consumePendingDeepLink()
+            navController.navigate(<span class="tk-type">HomeRoute</span>) {
+              popUpTo(<span class="tk-type">LoginRoute</span>) { inclusive = <span class="tk-kw">true</span> }
+            }
+            <span class="tk-kw">if</span> (target != <span class="tk-kw">null</span>) navController.navigate(target)
+          }
+        )
+        <span class="tk-com">// Khoá PIN/sinh trắc học phủ trên NavHost để giữ nguyên back stack bên dưới</span>
+        <span class="tk-kw">if</span> (state.isLocked) <span class="tk-type">PinLockOverlay</span>(onUnlocked = sessionViewModel::unlock)
+      }
+    }
+  }
+}</code></pre>
+        
+      </div>
+    </details>
+    </li>
   </ol>
 </section>
 <section id="arch">
@@ -769,6 +833,29 @@ composable&lt;<span class="tk-type">CheckoutRoute</span>&gt; { entry -&gt;
 
 <span class="tk-com">// Client chịu được server thêm trường mới mà không cần phát hành lại app</span>
 <span class="tk-kw">val</span> json = <span class="tk-type">Json</span> { ignoreUnknownKeys = <span class="tk-kw">true</span> }</code></pre>
+        
+      </div>
+    </details>
+    </li>
+    <li class="qa-item">
+      <h3 class="qa-q"><a href="../../../s/and-sen-q53.html">App offline-first dùng Room để đồng bộ danh mục 30.000 sản phẩm trong nền trong khi người dùng vẫn cuộn danh sách và bấm Yêu thích. Thực tế xảy ra hiện tượng bấm Yêu thích bị khựng vài giây hoặc lỗi <code>SQLiteDatabaseLockedException</code>, và một số dòng chứa chuỗi JSON dài làm app crash <code>SQLiteBlobTooBigException</code> khi đọc. Phân tích nguyên nhân từ kiến trúc SQLite/Room và cách bạn thiết kế lại?</a></h3>
+      <details class="reveal">
+      <summary>Xem đáp án mẫu</summary>
+      <div class="model-answer">
+        <div class="answer-text">Dù Room mặc định bật chế độ Write-Ahead Logging (WAL) trên các bản Android hiện đại giúp nhiều luồng đọc chạy song song với một luồng ghi, SQLite vẫn chỉ cho phép duy nhất một transaction ghi tại một thời điểm. Việc gom toàn bộ 30.000 lệnh upsert vào một <code>@Transaction</code> khổng lồ sẽ giữ khoá ghi độc quyền suốt vài giây, khiến thao tác ghi của người dùng như bấm Yêu thích phải xếp hàng chờ đến khi hết timeout rồi ném <code>SQLiteDatabaseLockedException</code>, đồng thời trì hoãn việc phát lại <code>Flow</code> tới khi commit. Để xử lý, cần chia nhỏ đợt đồng bộ thành các batch khoảng 200 đến 500 bản ghi mỗi transaction và nhả quyền giữa các batch để các thao tác tương tác của người dùng chen vào gần như tức thì, kết hợp tránh ghi lại những dòng không đổi và giới hạn kích thước mảng tham số khi truy vấn <code>IN</code> theo lô nhỏ. Còn lỗi <code>SQLiteBlobTooBigException</code> xuất phát từ giới hạn bộ đệm <code>CursorWindow</code> của Android (khoảng 2MB cho mỗi cửa sổ đọc): khi một dòng chứa chuỗi JSON hay blob quá lớn vượt ngưỡng này, quá trình đọc cursor sẽ crash. Giải pháp là không lưu payload JSON hoặc dữ liệu nhị phân kích thước lớn vào bảng chính; hãy ghi nội dung nặng ra file rồi chỉ lưu đường dẫn trong Room, hoặc tách phần chi tiết ít dùng sang bảng riêng và dùng projection (<code>SELECT</code> đúng các cột cần thiết) cho màn danh sách.</div>
+        <pre class="code-block"><code><span class="tk-com">// Chia nhỏ transaction khi sync để không khoá thao tác ghi của người dùng</span>
+<span class="tk-kw">suspend</span> <span class="tk-kw">fun</span> upsertCatalogInBatches(items: <span class="tk-type">List</span>&lt;<span class="tk-type">ProductEntity</span>&gt;, batchSize: <span class="tk-type">Int</span> = <span class="tk-num">300</span>) {
+  items.chunked(batchSize).forEach { chunk -&gt;
+    database.withTransaction {
+      productDao.upsertAll(chunk)
+    }
+    yield() <span class="tk-com">// nhường cơ hội cho write tương tác (vd. Yêu thích)</span>
+  }
+}
+
+<span class="tk-com">// Projection nhẹ cho màn danh sách, tránh đọc cột nặng vào CursorWindow</span>
+<span class="tk-ann">@Query</span>(<span class="tk-str">&quot;SELECT id, name, price, isFavorite FROM products ORDER BY name&quot;</span>)
+<span class="tk-kw">fun</span> observeCatalogSummaries(): <span class="tk-type">Flow</span>&lt;<span class="tk-type">List</span>&lt;<span class="tk-type">ProductSummary</span>&gt;&gt;</code></pre>
         
       </div>
     </details>
@@ -1426,6 +1513,9 @@ dependencies {
     <li><a href="../../../s/and-sen-m68.html">Bạn thiết kế SDK analytics nhận event từ app. Yêu cầu: không mất event khi process bị kill hoặc mất mạng, và không đánh thức radio liên tục. Thiết kế nào hợp lý nhất?</a> <span class="tag">Quiz</span></li>
     <li><a href="../../../s/and-sen-m69.html">Pool dưới đây có corePoolSize = 2, maximumPoolSize = 8 và hàng đợi không giới hạn. Gửi 20 task chạy lâu cùng lúc. Pool tạo tối đa bao nhiêu thread worker?</a> <span class="tag">Quiz</span></li>
     <li><a href="../../../s/and-sen-m70.html">Test của TokenManager thỉnh thoảng fail vì phụ thuộc đồng hồ hệ thống. Cách thiết kế nào giúp test chạy ổn định mà không cần Thread.sleep?</a> <span class="tag">Quiz</span></li>
+    <li><a href="../../../s/and-sen-m71.html">App có targetSdk = 34, Manifest khai báo &lt;uses-permission android:name=&quot;android.permission.SCHEDULE_EXACT_ALARM&quot; /&gt; (không dùng USE_EXACT_ALARM). Người dùng cài mới app trên máy Android 14 rồi bấm đặt lịch nhắc giờ, app gọi thẳng đoạn code dưới đây mà không kiểm tra canScheduleExactAlarms(). Chuyện gì xảy ra?</a> <span class="tag">Quiz</span></li>
+    <li><a href="../../../s/and-sen-m72.html">Hàm syncProfile dưới đây nhận viewModelScope từ một màn hình. Người dùng mở màn hình rồi thoát ngay sau 1 giây (khi uploadProfile() vẫn đang chạy và cần 10 giây), khiến viewModelScope bị huỷ. Điều gì xảy ra với uploadProfile()?</a> <span class="tag">Quiz</span></li>
+    <li><a href="../../../s/and-sen-m73.html">Một module thanh toán cũ viết từ 4 năm trước có code rối và thiếu test, mỗi lần thêm tính năng liên quan hay phát sinh bug. Một senior mới đề xuất dừng toàn bộ tính năng mới trong 6 tuần để viết lại hoàn toàn module này bằng kiến trúc mới. Là tech lead, hướng xử lý nào hợp lý nhất?</a> <span class="tag">Quiz</span></li>
   </ul>
 </section>
 </main>

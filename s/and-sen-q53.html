@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App offline-first dùng Room để đồng bộ danh mục 30.000 sản phẩm trong nền… | Phỏng vấn Android</title>
+<meta name="description" content="Dù Room mặc định bật chế độ Write-Ahead Logging (WAL) trên các bản Android hiện đại giúp nhiều luồng đọc chạy song song với một luồng ghi, SQLite vẫn chỉ cho…">
+<link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/and-sen-q53.html">
+<meta name="theme-color" content="#0b1220">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mobile Interview">
+<meta property="og:title" content="Câu hỏi phỏng vấn Android Senior: App offline-first dùng Room để đồng bộ danh mục 30.000 sản phẩm trong nền t…">
+<meta property="og:description" content="Bạn trả lời được câu này không? Tự trả lời rồi xem đáp án mẫu, ôn thêm câu hỏi phỏng vấn Android theo rank.">
+<meta property="og:url" content="https://trongmobile.github.io/flutter-prep/s/and-sen-q53.html">
+<meta property="og:image" content="https://trongmobile.github.io/flutter-prep/assets/og-android.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="vi_VN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 3h10a5 5 0 0 1 5 5v5a5 5 0 0 1-5 5h-7l-4.2 3.4a.6.6 0 0 1-1-.47V17.6A5 5 0 0 1 2 13V8a5 5 0 0 1 5-5z' fill='%233fb8d6'/%3E%3Cpath d='M7.5 8l3 2.5-3 2.5M12.5 13h4' fill='none' stroke='%230b1220' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/styles.css">
+<script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
+<script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Android","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/"},{"@type":"ListItem","position":4,"name":"Senior","item":"https://trongmobile.github.io/flutter-prep/phong-van/android/senior/"},{"@type":"ListItem","position":5,"name":"App offline-first dùng Room để đồng bộ danh mục…","item":"https://trongmobile.github.io/flutter-prep/s/and-sen-q53.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"App offline-first dùng Room để đồng bộ danh mục 30.000 sản phẩm trong nền trong khi người dùng vẫn cuộn danh sách và bấm Yêu thích. Thực tế xảy ra hiện tượng bấm Yêu thích bị khựng vài giây hoặc lỗi SQLiteDatabaseLockedException, và một số dòng chứa chuỗi JSON dài làm app crash SQLiteBlobTooBigException khi đọc. Phân tích nguyên nhân từ kiến trúc SQLite/Room và cách bạn thiết kế lại?","acceptedAnswer":{"@type":"Answer","text":"Dù Room mặc định bật chế độ Write-Ahead Logging (WAL) trên các bản Android hiện đại giúp nhiều luồng đọc chạy song song với một luồng ghi, SQLite vẫn chỉ cho phép duy nhất một transaction ghi tại một thời điểm. Việc gom toàn bộ 30.000 lệnh upsert vào một @Transaction khổng lồ sẽ giữ khoá ghi độc quyền suốt vài giây, khiến thao tác ghi của người dùng như bấm Yêu thích phải xếp hàng chờ đến khi hết timeout rồi ném SQLiteDatabaseLockedException, đồng thời trì hoãn việc phát lại Flow tới khi commit. Để xử lý, cần chia nhỏ đợt đồng bộ thành các batch khoảng 200 đến 500 bản ghi mỗi transaction và nhả quyền giữa các batch để các thao tác tương tác của người dùng chen vào gần như tức thì, kết hợp tránh ghi lại những dòng không đổi và giới hạn kích thước mảng tham số khi truy vấn IN theo lô nhỏ. Còn lỗi SQLiteBlobTooBigException xuất phát từ giới hạn bộ đệm CursorWindow của Android (khoảng 2MB cho mỗi cửa sổ đọc): khi một dòng chứa chuỗi JSON hay blob quá lớn vượt ngưỡng này, quá trình đọc cursor sẽ crash. Giải pháp là không lưu payload JSON hoặc dữ liệu nhị phân kích thước lớn vào bảng chính; hãy ghi nội dung nặng ra file rồi chỉ lưu đường dẫn trong Room, hoặc tách phần chi tiết ít dùng sang bảng riêng và dùng projection (SELECT đúng các cột cần thiết) cho màn danh sách."}}]}</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path class="brand-mark-bubble" d="M7 3h10a5 5 0 0 1 5 5v5a5 5 0 0 1-5 5h-7l-4.2 3.4a.6.6 0 0 1-1-.47V17.6A5 5 0 0 1 2 13V8a5 5 0 0 1 5-5z"/><path class="brand-mark-prompt" d="M7.5 8l3 2.5-3 2.5M12.5 13h4"/></svg>Interview</a>
+    <nav class="nav" aria-label="Câu hỏi phỏng vấn theo nền tảng">
+      <a href="../phong-van/flutter/">Flutter</a>
+      <a href="../phong-van/android/" class="active" aria-current="page">Android</a>
+      <a href="../phong-van/ios/">iOS</a>
+      <a href="../phong-van/react-native/">React Native</a>
+    </nav>
+    <div class="topbar-actions"><a class="btn btn-primary static-cta" href="../#/android">Mở app ôn luyện</a></div>
+  </div>
+</header>
+<main class="page static-page">
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="../">Trang chủ</a> <span class="crumb-sep">›</span> <a href="../phong-van/">Câu hỏi phỏng vấn</a> <span class="crumb-sep">›</span> <a href="../phong-van/android/">Android</a> <span class="crumb-sep">›</span> <a href="../phong-van/android/senior/">Senior</a> <span class="crumb-sep">›</span> <span aria-current="page">App offline-first dùng Room để đồng bộ danh mục…</span>
+</nav>
+
+<article class="card question-page rank-purple">
+  <div class="quiz-tags"><span class="tag">Android</span><span class="rank-tag rank-purple">Senior</span><a class="tag" href="../phong-van/android/chu-de/data/">Networking &amp; Storage</a><span class="tag">Câu hỏi phỏng vấn</span></div>
+  <h1 class="question-title">App offline-first dùng Room để đồng bộ danh mục 30.000 sản phẩm trong nền trong khi người dùng vẫn cuộn danh sách và bấm Yêu thích. Thực tế xảy ra hiện tượng bấm Yêu thích bị khựng vài giây hoặc lỗi <code>SQLiteDatabaseLockedException</code>, và một số dòng chứa chuỗi JSON dài làm app crash <code>SQLiteBlobTooBigException</code> khi đọc. Phân tích nguyên nhân từ kiến trúc SQLite/Room và cách bạn thiết kế lại?</h1>
+  <p class="muted">Tự trả lời thành tiếng trước, rồi mới xem đáp án mẫu nhé.</p>
+  <details class="reveal">
+      <summary>Xem đáp án mẫu</summary>
+      <div class="model-answer">
+        <div class="answer-text">Dù Room mặc định bật chế độ Write-Ahead Logging (WAL) trên các bản Android hiện đại giúp nhiều luồng đọc chạy song song với một luồng ghi, SQLite vẫn chỉ cho phép duy nhất một transaction ghi tại một thời điểm. Việc gom toàn bộ 30.000 lệnh upsert vào một <code>@Transaction</code> khổng lồ sẽ giữ khoá ghi độc quyền suốt vài giây, khiến thao tác ghi của người dùng như bấm Yêu thích phải xếp hàng chờ đến khi hết timeout rồi ném <code>SQLiteDatabaseLockedException</code>, đồng thời trì hoãn việc phát lại <code>Flow</code> tới khi commit. Để xử lý, cần chia nhỏ đợt đồng bộ thành các batch khoảng 200 đến 500 bản ghi mỗi transaction và nhả quyền giữa các batch để các thao tác tương tác của người dùng chen vào gần như tức thì, kết hợp tránh ghi lại những dòng không đổi và giới hạn kích thước mảng tham số khi truy vấn <code>IN</code> theo lô nhỏ. Còn lỗi <code>SQLiteBlobTooBigException</code> xuất phát từ giới hạn bộ đệm <code>CursorWindow</code> của Android (khoảng 2MB cho mỗi cửa sổ đọc): khi một dòng chứa chuỗi JSON hay blob quá lớn vượt ngưỡng này, quá trình đọc cursor sẽ crash. Giải pháp là không lưu payload JSON hoặc dữ liệu nhị phân kích thước lớn vào bảng chính; hãy ghi nội dung nặng ra file rồi chỉ lưu đường dẫn trong Room, hoặc tách phần chi tiết ít dùng sang bảng riêng và dùng projection (<code>SELECT</code> đúng các cột cần thiết) cho màn danh sách.</div>
+        <pre class="code-block"><code><span class="tk-com">// Chia nhỏ transaction khi sync để không khoá thao tác ghi của người dùng</span>
+<span class="tk-kw">suspend</span> <span class="tk-kw">fun</span> upsertCatalogInBatches(items: <span class="tk-type">List</span>&lt;<span class="tk-type">ProductEntity</span>&gt;, batchSize: <span class="tk-type">Int</span> = <span class="tk-num">300</span>) {
+  items.chunked(batchSize).forEach { chunk -&gt;
+    database.withTransaction {
+      productDao.upsertAll(chunk)
+    }
+    yield() <span class="tk-com">// nhường cơ hội cho write tương tác (vd. Yêu thích)</span>
+  }
+}
+
+<span class="tk-com">// Projection nhẹ cho màn danh sách, tránh đọc cột nặng vào CursorWindow</span>
+<span class="tk-ann">@Query</span>(<span class="tk-str">&quot;SELECT id, name, price, isFavorite FROM products ORDER BY name&quot;</span>)
+<span class="tk-kw">fun</span> observeCatalogSummaries(): <span class="tk-type">Flow</span>&lt;<span class="tk-type">List</span>&lt;<span class="tk-type">ProductSummary</span>&gt;&gt;</code></pre>
+        
+      </div>
+    </details>
+  <div class="btn-row"><a class="btn btn-primary" href="../#/q/and-sen-q53">Luyện câu này trong app</a></div>
+</article>
+<nav class="pager" aria-label="Câu trước, câu sau">
+  <a href="../s/and-sen-q52.html"><span class="muted small">← Câu trước</span><span>Team tách phần core và model dùng chung thành các thư viện AAR nội bộ phát hành…</span></a>
+  
+</nav>
+<section class="card next-steps">
+  <h2>Ôn tiếp Android Senior</h2>
+  <div class="btn-row">
+    <a class="btn btn-rank rank-purple" href="../phong-van/android/senior/">Tất cả câu hỏi Android Senior</a>
+    <a class="btn btn-ghost" href="../#/android/quiz?rank=senior&amp;start=1">Quiz Senior 10 câu</a>
+    <a class="btn btn-ghost" href="../#/android/interview">Phỏng vấn thử</a>
+  </div>
+</section>
+<section>
+  <div class="section-head"><h2>Cùng chủ đề Networking &amp; Storage</h2><a class="section-sub" href="../phong-van/android/chu-de/data/">Xem tất cả →</a></div>
+  <ul class="link-list">
+    <li><a href="../s/and-sen-q34.html">Bạn cần đổi schema Room (thêm cột NOT NULL, tách dữ liệu một cột sang bảng mới) cho app có vài triệu user đang ở nhiều phiên bản cũ khác nhau. Bạn viết và kiểm thử migration thế nào, và vì sao fallbackToDestructiveMigration nguy hiểm?</a> <span class="rank-tag rank-purple">Senior</span></li>
+    <li><a href="../s/and-sen-q46.html">Màn Home của app thương mại điện tử phải gọi 6 endpoint REST (banner, giỏ hàng, gợi ý...), payload nặng, sang mạng yếu thì rất chậm và tốn pin. Backend đề xuất chuyển sang GraphQL, một team khác muốn gRPC. Dưới góc nhìn client, bạn so sánh REST, GraphQL và gRPC thế nào, và phân trang cùng versioning nên thiết kế ra sao?</a> <span class="rank-tag rank-purple">Senior</span></li>
+    <li><a href="../s/and-sen-m46.html">Màn hình mở lên bắn 8 request song song, access token vừa hết hạn nên cả 8 nhận 401. Server dùng refresh token rotation (mỗi refresh token chỉ dùng được một lần). Authenticator của OkHttp đang gọi API refresh riêng cho từng request, kết quả 7 lần lỗi và user bị đăng xuất. Cách sửa đúng là gì?</a> <span class="rank-tag rank-purple">Senior</span> <span class="tag">Quiz</span></li>
+    <li><a href="../s/and-sen-m51.html">Màn hình Home bắn 20 request song song (Retrofit suspend kết hợp async) tới cùng api.shop.vn qua HTTP/2, dùng OkHttpClient cấu hình mặc định. Network Profiler cho thấy chỉ 5 request chạy cùng lúc, các request còn lại phải chờ. Vì sao?</a> <span class="rank-tag rank-purple">Senior</span> <span class="tag">Quiz</span></li>
+    <li><a href="../s/and-sen-m52.html">Màn debug có nút &quot;Xuất database&quot; bằng cách copy file app.db sang thư mục chia sẻ. QA nhận file nhưng thiếu các dòng vừa ghi gần nhất dù app vẫn hiển thị đủ. Nguyên nhân khả dĩ nhất là gì?</a> <span class="rank-tag rank-purple">Senior</span> <span class="tag">Quiz</span></li>
+    <li><a href="../s/and-sen-m60.html">Màn tìm kiếm ghi chú offline có 300.000 dòng, dùng WHERE title LIKE &#39;%&#39; || :keyword || &#39;%&#39; và bị chậm khi gõ. Thêm @Index cho cột title vẫn không cải thiện. Hướng xử lý nào đúng?</a> <span class="rank-tag rank-purple">Senior</span> <span class="tag">Quiz</span></li>
+  </ul>
+</section>
+</main>
+<footer class="footer">
+  <p>Flutter · Android · iOS · React Native — câu hỏi phỏng vấn, flashcard, quiz &amp; phỏng vấn thử theo rank</p>
+  <p><a href="../phong-van/">Câu hỏi phỏng vấn</a> · <a href="../#/">Ôn luyện miễn phí</a> · <a href="../#/community">Cộng đồng &amp; góp ý</a> · <a href="../quyen-rieng-tu/">Quyền riêng tư</a></p>
+</footer>
+</body>
+</html>

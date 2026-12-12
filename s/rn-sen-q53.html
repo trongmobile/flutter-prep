@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khi làm ô nhập số tiền hoặc thẻ ngân hàng trong RN bằng controlled &lt;TextIn… | Phỏng vấn React Native</title>
+<meta name="description" content="Trong React Native, controlled TextInput đi qua hai luồng: khi user gõ, control native (EditText trên Android hoặc UITextField trên iOS) hiển thị ký tự ngay…">
+<link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/rn-sen-q53.html">
+<meta name="theme-color" content="#0b1220">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mobile Interview">
+<meta property="og:title" content="Câu hỏi phỏng vấn React Native Senior: Khi làm ô nhập số tiền hoặc thẻ ngân hàng trong RN bằng controlled &lt;Te…">
+<meta property="og:description" content="Bạn trả lời được câu này không? Tự trả lời rồi xem đáp án mẫu, ôn thêm câu hỏi phỏng vấn React Native theo rank.">
+<meta property="og:url" content="https://trongmobile.github.io/flutter-prep/s/rn-sen-q53.html">
+<meta property="og:image" content="https://trongmobile.github.io/flutter-prep/assets/og-react-native.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="vi_VN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 3h10a5 5 0 0 1 5 5v5a5 5 0 0 1-5 5h-7l-4.2 3.4a.6.6 0 0 1-1-.47V17.6A5 5 0 0 1 2 13V8a5 5 0 0 1 5-5z' fill='%233fb8d6'/%3E%3Cpath d='M7.5 8l3 2.5-3 2.5M12.5 13h4' fill='none' stroke='%230b1220' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/styles.css">
+<script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
+<script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"React Native","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/"},{"@type":"ListItem","position":4,"name":"Senior","item":"https://trongmobile.github.io/flutter-prep/phong-van/react-native/senior/"},{"@type":"ListItem","position":5,"name":"Khi làm ô nhập số tiền hoặc thẻ ngân hàng trong…","item":"https://trongmobile.github.io/flutter-prep/s/rn-sen-q53.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Khi làm ô nhập số tiền hoặc thẻ ngân hàng trong RN bằng controlled \u003cTextInput value={formatted} onChangeText={...} />, gõ nhanh hay bị nhảy con trỏ về cuối hoặc mất ký tự, nhất là trên Android tầm thấp. Vì sao cơ chế của RN gây ra hiện tượng này, và bạn giải quyết thế nào cho mượt ở production?","acceptedAnswer":{"@type":"Answer","text":"Trong React Native, controlled TextInput đi qua hai luồng: khi user gõ, control native (EditText trên Android hoặc UITextField trên iOS) hiển thị ký tự ngay trên UI thread rồi mới gửi sự kiện sang JS; JS xử lý onChangeText, định dạng lại chuỗi, set state và gửi ngược value về native. Nếu JS thread đang bận re-render hoặc user gõ nhanh hơn một vòng khứ hồi JS-Native, giá trị cũ từ JS có thể ghi đè lên ký tự mới bên native gây nháy hoặc mất chữ; dù New Architecture (Fabric) đã dùng mostRecentEventCount để chặn các cập nhật lỗi thời ghi đè văn bản thuần, việc format hay mask chuỗi ở JS làm thay đổi độ dài văn bản vẫn khiến native mất vị trí con trỏ và đẩy về cuối. Ở production, trước hết với các ô nhập thông thường không cần mask theo từng phím, nên dùng kiểu uncontrolled (defaultValue kèm ref hoặc React Hook Form ở chế độ uncontrolled) và cô lập component nhập liệu để mỗi phím gõ không làm re-render cả màn hình cha. Khi bắt buộc phải format theo thời gian thực (tiền tệ, số thẻ, ngày tháng), giải pháp mượt nhất là xử lý ngay trên UI thread phía native bằng TextWatcher (Android) và UITextFieldDelegate (iOS) thông qua thư viện native mask hoặc một Fabric component mỏng, giúp đổi chuỗi và tính lại vị trí con trỏ trong cùng một frame. Trường hợp buộc phải format ở JS, cần giữ state cục bộ ngay trong input, tính và truyền kèm prop selection tương ứng với số ký tự vừa chèn hoặc xoá, đồng thời đẩy các tác vụ nặng như tìm kiếm hay validate toàn form sang debounce hoặc useDeferredValue."}}]}</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path class="brand-mark-bubble" d="M7 3h10a5 5 0 0 1 5 5v5a5 5 0 0 1-5 5h-7l-4.2 3.4a.6.6 0 0 1-1-.47V17.6A5 5 0 0 1 2 13V8a5 5 0 0 1 5-5z"/><path class="brand-mark-prompt" d="M7.5 8l3 2.5-3 2.5M12.5 13h4"/></svg>Interview</a>
+    <nav class="nav" aria-label="Câu hỏi phỏng vấn theo nền tảng">
+      <a href="../phong-van/flutter/">Flutter</a>
+      <a href="../phong-van/android/">Android</a>
+      <a href="../phong-van/ios/">iOS</a>
+      <a href="../phong-van/react-native/" class="active" aria-current="page">React Native</a>
+    </nav>
+    <div class="topbar-actions"><a class="btn btn-primary static-cta" href="../#/react-native">Mở app ôn luyện</a></div>
+  </div>
+</header>
+<main class="page static-page">
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="../">Trang chủ</a> <span class="crumb-sep">›</span> <a href="../phong-van/">Câu hỏi phỏng vấn</a> <span class="crumb-sep">›</span> <a href="../phong-van/react-native/">React Native</a> <span class="crumb-sep">›</span> <a href="../phong-van/react-native/senior/">Senior</a> <span class="crumb-sep">›</span> <span aria-current="page">Khi làm ô nhập số tiền hoặc thẻ ngân hàng trong…</span>
+</nav>
+
+<article class="card question-page rank-purple">
+  <div class="quiz-tags"><span class="tag">React Native</span><span class="rank-tag rank-purple">Senior</span><a class="tag" href="../phong-van/react-native/chu-de/components/">Component &amp; Styling</a><span class="tag">Câu hỏi phỏng vấn</span></div>
+  <h1 class="question-title">Khi làm ô nhập số tiền hoặc thẻ ngân hàng trong RN bằng controlled <code>&lt;TextInput value={formatted} onChangeText={...} /&gt;</code>, gõ nhanh hay bị nhảy con trỏ về cuối hoặc mất ký tự, nhất là trên Android tầm thấp. Vì sao cơ chế của RN gây ra hiện tượng này, và bạn giải quyết thế nào cho mượt ở production?</h1>
+  <p class="muted">Tự trả lời thành tiếng trước, rồi mới xem đáp án mẫu nhé.</p>
+  <details class="reveal">
+      <summary>Xem đáp án mẫu</summary>
+      <div class="model-answer">
+        <div class="answer-text">Trong React Native, controlled <code>TextInput</code> đi qua hai luồng: khi user gõ, control native (<code>EditText</code> trên Android hoặc <code>UITextField</code> trên iOS) hiển thị ký tự ngay trên UI thread rồi mới gửi sự kiện sang JS; JS xử lý <code>onChangeText</code>, định dạng lại chuỗi, set state và gửi ngược <code>value</code> về native. Nếu JS thread đang bận re-render hoặc user gõ nhanh hơn một vòng khứ hồi JS-Native, giá trị cũ từ JS có thể ghi đè lên ký tự mới bên native gây nháy hoặc mất chữ; dù New Architecture (Fabric) đã dùng <code>mostRecentEventCount</code> để chặn các cập nhật lỗi thời ghi đè văn bản thuần, việc format hay mask chuỗi ở JS làm thay đổi độ dài văn bản vẫn khiến native mất vị trí con trỏ và đẩy về cuối. Ở production, trước hết với các ô nhập thông thường không cần mask theo từng phím, nên dùng kiểu uncontrolled (<code>defaultValue</code> kèm <code>ref</code> hoặc React Hook Form ở chế độ uncontrolled) và cô lập component nhập liệu để mỗi phím gõ không làm re-render cả màn hình cha. Khi bắt buộc phải format theo thời gian thực (tiền tệ, số thẻ, ngày tháng), giải pháp mượt nhất là xử lý ngay trên UI thread phía native bằng <code>TextWatcher</code> (Android) và <code>UITextFieldDelegate</code> (iOS) thông qua thư viện native mask hoặc một Fabric component mỏng, giúp đổi chuỗi và tính lại vị trí con trỏ trong cùng một frame. Trường hợp buộc phải format ở JS, cần giữ state cục bộ ngay trong input, tính và truyền kèm prop <code>selection</code> tương ứng với số ký tự vừa chèn hoặc xoá, đồng thời đẩy các tác vụ nặng như tìm kiếm hay validate toàn form sang debounce hoặc <code>useDeferredValue</code>.</div>
+        <pre class="code-block"><code><span class="tk-kw">function</span> <span class="tk-type">AmountInput</span>({ onCommit }: { onCommit: (rawDigits: <span class="tk-kw">string</span>) =&gt; <span class="tk-kw">void</span> }) {
+  <span class="tk-kw">const</span> rawRef = useRef(<span class="tk-str">&#39;&#39;</span>);
+
+  <span class="tk-kw">return</span> (
+    &lt;<span class="tk-type">TextInput</span>
+      keyboardType=<span class="tk-str">&quot;numeric&quot;</span>
+      defaultValue=<span class="tk-str">&quot;&quot;</span>
+      onChangeText={(text) =&gt; {
+        rawRef.current = text.replace(/\<span class="tk-type">D</span>/g, <span class="tk-str">&#39;&#39;</span>);
+      }}
+      onEndEditing={() =&gt; onCommit(rawRef.current)}
+    /&gt;
+  );
+}</code></pre>
+        <p class="doc-link"><a href="https://reactnative.dev/docs/textinput" target="_blank" rel="noopener">Đọc thêm trong tài liệu · reactnative.dev ↗</a></p>
+      </div>
+    </details>
+  <div class="btn-row"><a class="btn btn-primary" href="../#/q/rn-sen-q53">Luyện câu này trong app</a></div>
+</article>
+<nav class="pager" aria-label="Câu trước, câu sau">
+  <a href="../s/rn-sen-q52.html"><span class="muted small">← Câu trước</span><span>Luồng eKYC hoặc thanh toán 3DS trong app có nhiều bước bất đồng bộ (xin quyền c…</span></a>
+  
+</nav>
+<section class="card next-steps">
+  <h2>Ôn tiếp React Native Senior</h2>
+  <div class="btn-row">
+    <a class="btn btn-rank rank-purple" href="../phong-van/react-native/senior/">Tất cả câu hỏi React Native Senior</a>
+    <a class="btn btn-ghost" href="../#/react-native/quiz?rank=senior&amp;start=1">Quiz Senior 10 câu</a>
+    <a class="btn btn-ghost" href="../#/react-native/interview">Phỏng vấn thử</a>
+  </div>
+</section>
+<section>
+  <div class="section-head"><h2>Cùng chủ đề Component &amp; Styling</h2><a class="section-sub" href="../phong-van/react-native/chu-de/components/">Xem tất cả →</a></div>
+  <ul class="link-list">
+    <li><a href="../s/rn-sen-q32.html">Team chuyển danh sách từ FlatList sang FlashList để cuộn mượt hơn, nhưng sau đó có lỗi lạ: trạng thái như ô &#39;đã mở rộng&#39; hay nội dung ô nhập trong item hiện sai ở item khác sau khi cuộn nhanh. Giải thích cơ chế và cách xử lý?</a> <span class="rank-tag rank-purple">Senior</span></li>
+    <li><a href="../s/rn-sen-q45.html">Công ty có 4 team RN, mỗi team tự viết Button, Input, typography riêng nên UI lệch nhau và đổi màu thương hiệu phải sửa hàng trăm file. Bạn dựng design system cho RN thế nào, và cân bằng giữa nhất quán với tốc độ của các team ra sao?</a> <span class="rank-tag rank-purple">Senior</span></li>
+    <li><a href="../s/rn-sen-q46.html">App bị khiếu nại không dùng được với VoiceOver/TalkBack và khi chỉnh cỡ chữ lớn; đội sửa lẻ từng màn nhưng lỗi lại tái phát ở màn khác. Bạn đưa accessibility vào quy trình của một đội 30 dev thế nào?</a> <span class="rank-tag rank-purple">Senior</span></li>
+    <li><a href="../s/rn-sen-m43.html">Màn Feed dưới đây mở chậm và tốn memory dù đã dùng FlatList có sẵn cơ chế ảo hoá. Với 5000 bài, vấn đề nằm ở đâu?</a> <span class="rank-tag rank-purple">Senior</span> <span class="tag">Quiz</span></li>
+    <li><a href="../s/rn-fre-q14.html">View, Text, Image trong React Native được hiển thị ra sao trên máy? Vì sao ảnh tải từ URL không hiện dù link đúng?</a> <span class="rank-tag rank-green">Fresher</span></li>
+    <li><a href="../s/rn-fre-q15.html">ScrollView và FlatList khác nhau thế nào? Khi nào dùng cái nào?</a> <span class="rank-tag rank-green">Fresher</span></li>
+  </ul>
+</section>
+</main>
+<footer class="footer">
+  <p>Flutter · Android · iOS · React Native — câu hỏi phỏng vấn, flashcard, quiz &amp; phỏng vấn thử theo rank</p>
+  <p><a href="../phong-van/">Câu hỏi phỏng vấn</a> · <a href="../#/">Ôn luyện miễn phí</a> · <a href="../#/community">Cộng đồng &amp; góp ý</a> · <a href="../quyen-rieng-tu/">Quyền riêng tư</a></p>
+</footer>
+</body>
+</html>

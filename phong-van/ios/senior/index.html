@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn iOS Senior (50 câu có đáp án) — Mobile Interview</title>
-<meta name="description" content="50 câu hỏi phỏng vấn iOS Senior kèm đáp án mẫu và 70 câu quiz trắc nghiệm: Swift Concurrency nâng cao, performance &amp; Instruments, modularization, kiến trúc l…">
+<title>Câu hỏi phỏng vấn iOS Senior (53 câu có đáp án) — Mobile Interview</title>
+<meta name="description" content="53 câu hỏi phỏng vấn iOS Senior kèm đáp án mẫu và 73 câu quiz trắc nghiệm: Swift Concurrency nâng cao, performance &amp; Instruments, modularization, kiến trúc l…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/phong-van/ios/senior/">
 <meta name="theme-color" content="#0b1220">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mobile Interview">
-<meta property="og:title" content="Câu hỏi phỏng vấn iOS Senior (50 câu có đáp án) — Mobile Interview">
-<meta property="og:description" content="50 câu hỏi phỏng vấn iOS Senior kèm đáp án mẫu và 70 câu quiz trắc nghiệm: Swift Concurrency nâng cao, performance &amp; Instruments, modularization, kiến trúc l…">
+<meta property="og:title" content="Câu hỏi phỏng vấn iOS Senior (53 câu có đáp án) — Mobile Interview">
+<meta property="og:description" content="53 câu hỏi phỏng vấn iOS Senior kèm đáp án mẫu và 73 câu quiz trắc nghiệm: Swift Concurrency nâng cao, performance &amp; Instruments, modularization, kiến trúc l…">
 <meta property="og:url" content="https://trongmobile.github.io/flutter-prep/phong-van/ios/senior/">
 <meta property="og:image" content="https://trongmobile.github.io/flutter-prep/assets/og-ios.png">
 <meta property="og:image:width" content="1200">
@@ -47,7 +47,7 @@
 <header class="view-head rank-purple">
   <div class="eyebrow">phỏng vấn · ios · senior (4+ năm)</div>
   <h1>Câu hỏi phỏng vấn iOS Senior</h1>
-  <p class="subtitle">Swift Concurrency nâng cao, performance &amp; Instruments, modularization, kiến trúc lớn, system design, leadership. Gồm 50 câu hỏi kèm đáp án mẫu và 70 câu quiz trắc nghiệm.</p>
+  <p class="subtitle">Swift Concurrency nâng cao, performance &amp; Instruments, modularization, kiến trúc lớn, system design, leadership. Gồm 53 câu hỏi kèm đáp án mẫu và 73 câu quiz trắc nghiệm.</p>
   <div class="btn-row">
     <a class="btn btn-rank rank-purple" href="../../../#/ios/study/senior">Ôn bằng flashcard</a>
     <a class="btn btn-ghost" href="../../../#/ios/quiz?rank=senior&amp;start=1">Làm quiz Senior</a>
@@ -65,18 +65,18 @@
     <li><a href="#swift">Swift</a> <span class="count">2</span></li>
     <li><a href="#memory">Memory &amp; ARC</a> <span class="count">3</span></li>
     <li><a href="#concurrency">Concurrency</a> <span class="count">6</span></li>
-    <li><a href="#uikit">UIKit &amp; Lifecycle</a> <span class="count">2</span></li>
+    <li><a href="#uikit">UIKit &amp; Lifecycle</a> <span class="count">3</span></li>
     <li><a href="#swiftui">SwiftUI</a> <span class="count">3</span></li>
-    <li><a href="#navigation">Navigation</a> <span class="count">1</span></li>
+    <li><a href="#navigation">Navigation</a> <span class="count">2</span></li>
     <li><a href="#arch">Kiến trúc &amp; DI</a> <span class="count">4</span></li>
     <li><a href="#data">Networking &amp; Storage</a> <span class="count">3</span></li>
     <li><a href="#platform">App lifecycle &amp; Platform</a> <span class="count">5</span></li>
     <li><a href="#perf">Performance</a> <span class="count">6</span></li>
-    <li><a href="#testing">Testing &amp; CI/CD</a> <span class="count">3</span></li>
+    <li><a href="#testing">Testing &amp; CI/CD</a> <span class="count">4</span></li>
     <li><a href="#security">Security</a> <span class="count">4</span></li>
     <li><a href="#design">System Design</a> <span class="count">4</span></li>
     <li><a href="#soft">Behavioral</a> <span class="count">4</span></li>
-    <li><a href="#quiz">Quiz trắc nghiệm</a> <span class="count">70</span></li>
+    <li><a href="#quiz">Quiz trắc nghiệm</a> <span class="count">73</span></li>
   </ul>
 </nav>
 <section id="swift">
@@ -433,6 +433,17 @@ host.didMove(toParent: <span class="tk-kw">self</span>)
       </div>
     </details>
     </li>
+    <li class="qa-item">
+      <h3 class="qa-q"><a href="../../../s/ios-sen-q52.html">Khi xây dựng màn hình feed phức tạp bằng <code>UICollectionViewCompositionalLayout</code> gồm nhiều loại section (carousel cuộn ngang, lưới ảnh, bài viết nhiều dòng với ảnh có kích thước khác nhau), app bị nhảy vị trí cuộn khi ảnh tải xong, giật lúc cuộn nhanh và tính layout bị chậm. Bạn chẩn đoán và tối ưu thế nào?</a></h3>
+      <details class="reveal">
+      <summary>Xem đáp án mẫu</summary>
+      <div class="model-answer">
+        <div class="answer-text">Hiện tượng nhảy vị trí cuộn khi ảnh tải xong xảy ra vì cell ban đầu tự tính kích thước theo placeholder nhỏ rồi mới bung rộng ra khi có ảnh, làm thay đổi <code>contentSize</code> và dịch chuyển offset của các phần tử xung quanh. Cách xử lý căn bản là để API trả kèm kích thước hoặc tỉ lệ khung hình của ảnh để cell giữ đúng khung chứa trước khi tải ảnh; với các phần tử thật sự thay đổi kích thước động, cần giữ giá trị <code>estimated</code> sát với chiều cao trung bình thực tế để tránh layout liên tục hiệu chỉnh lúc đang trôi quán tính. Để giảm độ trễ tính layout khi cuộn nhanh, nên làm phẳng hệ thống constraint trong cell bằng cách bỏ các <code>UIStackView</code> lồng nhiều tầng vốn làm tăng số lần giải Auto Layout, hoặc tính sẵn frame trên background nếu text dài phức tạp và cache chiều cao theo ID item; đồng thời chỉ dùng <code>.estimated(...)</code> cho dimension thực sự co giãn, còn các thẻ cố định hoặc carousel cuộn ngang (<code>orthogonalScrollingBehavior</code>) nên dùng <code>.fractionalWidth</code>, <code>.fractionalHeight</code> hay <code>.absolute</code>. Khi cập nhật nội dung cell từ <code>DiffableDataSource</code> mà identity không đổi (như tăng lượt thích hay gán ảnh mới tải), hãy gọi <code>reconfigureItems(_:)</code> thay vì <code>reloadItems(_:)</code> để tái sử dụng nguyên cell đang hiển thị mà không tạo lại hay nhấp nháy. Cuối cùng, cài <code>UICollectionViewDataSourcePrefetching</code> để tải và downsample ảnh trước trên background queue, huỷ các tác vụ của index path đã trôi xa khỏi màn hình, rồi kiểm tra lại bằng Instruments với Time Profiler và Animation Hitches.</div>
+        
+        
+      </div>
+    </details>
+    </li>
   </ol>
 </section>
 <section id="swiftui">
@@ -629,6 +640,17 @@ layout {
   }
 }</code></pre>
         <p class="doc-link"><a href="https://developer.apple.com/documentation/xcode/supporting-associated-domains" target="_blank" rel="noopener">Đọc thêm trong tài liệu · developer.apple.com ↗</a></p>
+      </div>
+    </details>
+    </li>
+    <li class="qa-item">
+      <h3 class="qa-q"><a href="../../../s/ios-sen-q51.html">Người dùng đang điền dở một luồng modal nhiều bước (như xác thực eKYC hoặc thanh toán) thì bấm vào một thông báo đẩy nhảy tới màn chi tiết đơn hàng khác, hoặc app bị hệ thống kill ở background khi đang ở giữa luồng đó. Bạn thiết kế kiến trúc điều hướng và state restoration thế nào để không mất dữ liệu đang nhập, không vỡ chồng modal và tránh điều hướng chồng chéo?</a></h3>
+      <details class="reveal">
+      <summary>Xem đáp án mẫu</summary>
+      <div class="model-answer">
+        <div class="answer-text">Nền tảng là tách trạng thái điều hướng khỏi ViewController thông qua một Router hoặc Coordinator trung tâm đóng vai trò nguồn chân lý duy nhất, thay vì để các handler tự gọi <code>push</code> hay <code>present</code> rải rác. Khi có deep link hoặc push notification tới giữa lúc người dùng đang ở trong luồng nhạy cảm hay form chưa lưu, cần áp dụng chính sách xử lý gián đoạn rõ ràng: hoặc giữ yêu cầu điều hướng vào hàng đợi chờ sau khi luồng hiện tại kết thúc hoặc huỷ, hoặc hiện hộp thoại hỏi xác nhận trước khi bỏ dữ liệu đang nhập thay vì âm thầm <code>dismiss</code> làm mất công của người dùng. Nếu được phép chuyển luồng, mọi thay đổi trên chồng modal phải diễn ra tuần tự và dứt điểm: tránh gọi nhiều lệnh <code>present</code>/<code>dismiss</code> chồng lên nhau trong cùng run loop khi <code>transitionCoordinator</code> đang chạy; với UIKit nên gọi <code>dismiss</code> từ controller gốc đang present và chỉ bắt đầu luồng mới trong completion handler (hoặc dùng <code>setViewControllers</code> để thay cả stack một lần), còn với SwiftUI thì cập nhật trạng thái presentation một cách khai báo. Về state restoration sau khi bị hệ thống kill, không lưu instance view controller mà tuần tự hoá trạng thái lộ trình dạng <code>Codable</code> gọn nhẹ có đánh phiên bản (chẳng hạn trả <code>NSUserActivity</code> qua <code>stateRestorationActivity(for:)</code> ở <code>SceneDelegate</code>) kết hợp lưu nháp dữ liệu form xuống đĩa hoặc Keychain nếu nhạy cảm. Khi khôi phục lúc cold launch, phải kiểm tra tính hợp lệ của trạng thái đó so với phiên đăng nhập và dữ liệu thực tế trên server để rơi về màn an toàn nếu phiên đã hết hạn, đồng thời xoá state restoration nếu app liên tiếp gặp crash khi mở nhằm tránh vòng lặp crash.</div>
+        
+        
       </div>
     </details>
     </li>
@@ -1106,6 +1128,17 @@ layout {
       </div>
     </details>
     </li>
+    <li class="qa-item">
+      <h3 class="qa-q"><a href="../../../s/ios-sen-q53.html">Dự án iOS của bạn đã phình lên vài nghìn unit test và snapshot test; thời gian chạy CI cho mỗi PR vượt 25 phút và ngày càng nhiều test bị flaky liên quan tới concurrency. Bạn tái cấu trúc chiến lược chạy CI và xử lý tính ổn định của bộ test thế nào?</a></h3>
+      <details class="reveal">
+      <summary>Xem đáp án mẫu</summary>
+      <div class="model-answer">
+        <div class="answer-text">Trước tiên cần đo xem 25 phút nằm ở đâu (clean build, khởi động simulator, chạy test hay render snapshot) để tối ưu trúng chỗ thay vì đoán. Về kiến trúc CI, nên phân tầng bộ test: mỗi PR chỉ chạy unit test của các module bị ảnh hưởng dựa trên đồ thị phụ thuộc (nhờ SPM, Tuist hoặc Bazel) cùng một tập smoke test gọn, còn toàn bộ UI test, ma trận snapshot nhiều cấu hình và integration test chuyển sang merge queue hoặc chạy định kỳ ban đêm. Bật chạy test song song trên các simulator nhân bản và chia nhỏ test plan sang nhiều runner, kết hợp cache hợp lý các package và build artifact mà không làm nhiễm trạng thái giữa các lần chạy. Để triệt tiêu flaky liên quan tới concurrency, phải cô lập hoàn toàn trạng thái dùng chung để các test chạy song song không đụng <code>UserDefaults.standard</code>, singleton, file tạm hay cache tĩnh của nhau, ví dụ tiêm <code>UserDefaults(suiteName:)</code> riêng hoặc store trên bộ nhớ cho từng test, và chỉ dùng <code>.serialized</code> trong Swift Testing cho những suite bất khả kháng chạm tài nguyên hệ thống duy nhất. Đồng thời thay toàn bộ đồng bộ dựa trên thời gian thực (<code>Thread.sleep</code>, <code>Task.sleep</code>, timeout chờ ngẫu nhiên) bằng cơ chế tất định: tiêm protocol <code>Clock</code> để tua nhanh debounce hay retry backoff tức thì, và dùng <code>AsyncStream</code> continuation hoặc <code>confirmation</code> để đồng bộ đúng thời điểm sự kiện xảy ra. Với snapshot test, khoá chặt phiên bản iOS, model simulator, locale, múi giờ và tắt animation toàn cục; ngoài ra cần có bảng theo dõi test flaky để cách ly và sửa dứt điểm thay vì để dev quen tay bấm retry.</div>
+        
+        
+      </div>
+    </details>
+    </li>
   </ol>
 </section>
 <section id="security">
@@ -1424,6 +1457,9 @@ layout {
     <li><a href="../../../s/ios-sen-m68.html">Upload nền bằng background URLSession hoàn tất khi app đã bị hệ thống kill, và app được relaunch ngầm để xử lý kết quả. Cách làm đúng là gì?</a> <span class="tag">Quiz</span></li>
     <li><a href="../../../s/ios-sen-m69.html">App xử lý ảnh muốn tự giảm chất lượng khi sắp chạm giới hạn memory để tránh bị jetsam. Nguồn số liệu nào cho biết còn bao nhiêu byte trước khi tiến trình vượt giới hạn?</a> <span class="tag">Quiz</span></li>
     <li><a href="../../../s/ios-sen-m70.html">Bạn muốn dùng một view SwiftUI làm nội dung cell của UICollectionView (iOS 16 trở lên) mà vẫn giữ được cell reuse và self-sizing. Cách nào phù hợp nhất?</a> <span class="tag">Quiz</span></li>
+    <li><a href="../../../s/ios-sen-m71.html">App đọc một file log nặng 20MB vào rawLog: String, gọi rawLog.split(separator: &quot;|&quot;).first để lấy đoạn tiêu đề kiểu Substring, lưu giá trị Substring đó vào cache sống suốt phiên làm việc rồi cho rawLog ra khỏi scope. Điều gì xảy ra với bộ nhớ?</a> <span class="tag">Quiz</span></li>
+    <li><a href="../../../s/ios-sen-m72.html">Trong kiến trúc DI theo phạm vi vòng đời (scope), AppContainer sống suốt vòng đời app tạo APIClient (app-scoped), còn UserSessionContainer tạo mới mỗi lần đăng nhập và chứa UserCartStore (session-scoped). Nếu APIClient.init nhận trực tiếp UserCartStore ở lần đăng nhập đầu, vấn đề kiến trúc nào xảy ra?</a> <span class="tag">Quiz</span></li>
+    <li><a href="../../../s/ios-sen-m73.html">Một màn hình phân tích âm thanh trong SwiftUI cần vẽ 3.000 thanh tần số cập nhật liên tục 60 lần mỗi giây. Nếu dùng ForEach tạo 3.000 Rectangle trong HStack thì CPU tăng vọt và rớt khung hình. Hướng xử lý nào giải quyết đúng bản chất trong SwiftUI?</a> <span class="tag">Quiz</span></li>
   </ul>
 </section>
 </main>

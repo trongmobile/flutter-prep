@@ -935,4 +935,43 @@ export default [
     answer: 0,
     explain: "TestFlight có hai nhóm: tester nội bộ (tối đa 100 người, phải là user trong App Store Connect) nhận build ngay sau khi xử lý xong mà không qua Beta App Review; tester ngoài (tối đa 10.000, mời bằng email hoặc link công khai) cần Beta App Review cho build đầu tiên của mỗi phiên bản (thường nhanh hơn review để lên store). Vì vậy vòng kiểm thử nhanh của QA nên dùng nhóm nội bộ. TestFlight nhận build release được ký đúng cách chứ không phải bản debug.",
   },
+  {
+    id: "rn-sen-m71",
+    topic: "testing",
+    q: "Test E2E bằng Detox chạy tới màn hình Home thì treo mãi rồi timeout dù màn hình đã tải xong dữ liệu. Trên màn Home có một banner chạy `Animated.loop` vô hạn và một `setInterval` cập nhật đồng hồ đếm ngược mỗi giây. Nguyên nhân và hướng xử lý đúng là gì?",
+    options: [
+      "Detox không hỗ trợ kiểm thử màn hình có timer JS; cần chuyển đồng hồ sang native module để Detox bỏ qua",
+      "Detox chờ app rảnh nên animation lặp và timer làm app luôn bận; tắt animation lặp ở build E2E hoặc tạm tắt synchronization",
+      "Detox bị deadlock do `Animated.loop` chiếm hết UI thread; cần tăng timeout của Jest lên vài phút để test đi tiếp",
+      "Detox chỉ chạy được khi tắt Hermes; bật JS engine cũ để đồng hồ và animation không làm kẹt hàng đợi",
+    ],
+    answer: 1,
+    explain: "Detox mặc định tự động đồng bộ bằng cách theo dõi UI thread, các animation đang chạy, request mạng và timer để đợi app thật sự rảnh (idle) rồi mới chạy bước tiếp theo. Vì `Animated.loop` vô hạn và timer lặp liên tục giữ app ở trạng thái bận, Detox sẽ chờ cho tới khi timeout. Cách xử lý chuẩn là ẩn hoặc tắt các animation trang trí lặp vô hạn trong build E2E (qua biến môi trường hoặc launch argument), hoặc gọi `device.disableSynchronization()` tạm thời cho màn hình đó rồi bật lại. Tăng timeout không giải quyết được vòng lặp vô hạn; vấn đề này cũng không phụ thuộc Hermes hay việc chuyển timer sang native module.",
+  },
+  {
+    id: "rn-sen-m72",
+    topic: "animation",
+    q: "Bạn dựng bottom sheet kéo thả bằng `Gesture.Pan()` của Gesture Handler v2, bên trong chứa một `ScrollView` dài. Khi user vuốt lên xuống để cuộn nội dung trong `ScrollView`, gesture `Pan` của sheet lại cướp sự kiện hoặc chặn cuộn. Cách phối hợp đúng trong Gesture Handler v2 là gì?",
+    options: [
+      "Gọi `e.stopPropagation()` bên trong `onUpdate` của `Pan` để nhường sự kiện chạm cho `ScrollView` phía trong",
+      "Thay `GestureDetector` ngoài cùng bằng `PanResponder` của core để kiểm soát thứ tự ưu tiên theo trục dọc",
+      "Bọc `ScrollView` trong `Gesture.Exclusive` và đặt `Pan` đứng sau để `ScrollView` luôn nhận mọi thao tác vuốt",
+      "Bọc `ScrollView` bằng `GestureDetector` dùng `Gesture.Native()` và ghép với `Pan` qua `Gesture.Simultaneous`",
+    ],
+    answer: 3,
+    explain: "Trong Gesture Handler v2, để phối hợp một gesture tuỳ biến như `Gesture.Pan()` với thao tác cuộn native của `ScrollView`, cần dùng `Gesture.Native()` gắn vào `ScrollView` rồi ghép cùng `Pan` qua `Gesture.Simultaneous`, giúp cả hai cùng theo dõi thao tác chạm trên UI thread và chuyển tiếp mượt dựa trên vị trí cuộn (ví dụ chỉ kéo sheet khi `scrollY` ở đỉnh). Gesture Handler không dùng `e.stopPropagation()` kiểu DOM để nhường chạm cho view native; `PanResponder` chạy trên JS thread nên dễ giật và xung đột với RNGH; còn dùng `Gesture.Exclusive` đặt `ScrollView` trước sẽ làm `Pan` không kích hoạt được khi đang ở đầu danh sách.",
+  },
+  {
+    id: "rn-sen-m73",
+    topic: "react",
+    q: "Màn hình chi tiết dùng `useSuspenseQuery` của TanStack Query v5 và được bọc bởi `ErrorBoundary`. Khi API lỗi, `ErrorBoundary` hiện nút 'Thử lại' chỉ gọi `this.setState({ hasError: false })`. Bấm nút xong thì màn hình vẫn bật lại giao diện lỗi ngay lập tức mà không gọi API lại. Thiếu bước nào?",
+    options: [
+      "Dùng `QueryErrorResetBoundary` (hoặc `queryClient.resetQueries`) kèm theo khi reset `ErrorBoundary`",
+      "Đặt `staleTime: 0` cho `useSuspenseQuery` để query tự coi dữ liệu lỗi là cũ và gọi lại khi render",
+      "Chuyển `useSuspenseQuery` sang `useEffect` vì `ErrorBoundary` không bắt được lỗi từ bất kỳ hook nào",
+      "Gắn `key` thay đổi theo `id` cho `ErrorBoundary` thay vì reset state bên trong component cha",
+    ],
+    answer: 0,
+    explain: "Khi `useSuspenseQuery` lỗi, trạng thái lỗi vẫn được giữ trong cache của `QueryClient`. Nếu chỉ reset state của `ErrorBoundary`, component con render lại sẽ đọc đúng trạng thái lỗi đó và ném ra lại ngay lập tức. Cần bọc bằng `QueryErrorResetBoundary` (gọi hàm `reset` của nó cùng lúc reset `ErrorBoundary`, hoặc gọi `queryClient.resetQueries`) để đánh dấu cho phép fetch lại. `staleTime: 0` vốn là mặc định và không tự xoá trạng thái lỗi khi render lại; đổi `key` của `ErrorBoundary` cũng không đụng tới cache của `QueryClient`; còn `useSuspenseQuery` cố tình ném lỗi trong lúc render nên `ErrorBoundary` vẫn bắt được bình thường.",
+  },
 ];

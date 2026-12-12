@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn React Native Senior (50 câu có đáp án) — Mobile Interview</title>
-<meta name="description" content="50 câu hỏi phỏng vấn React Native Senior kèm đáp án mẫu và 70 câu quiz trắc nghiệm: New Architecture (JSI, Fabric, TurboModules), Hermes, performance, kiến t…">
+<title>Câu hỏi phỏng vấn React Native Senior (53 câu có đáp án) — Mobile Interview</title>
+<meta name="description" content="53 câu hỏi phỏng vấn React Native Senior kèm đáp án mẫu và 73 câu quiz trắc nghiệm: New Architecture (JSI, Fabric, TurboModules), Hermes, performance, kiến t…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/phong-van/react-native/senior/">
 <meta name="theme-color" content="#0b1220">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mobile Interview">
-<meta property="og:title" content="Câu hỏi phỏng vấn React Native Senior (50 câu có đáp án) — Mobile Interview">
-<meta property="og:description" content="50 câu hỏi phỏng vấn React Native Senior kèm đáp án mẫu và 70 câu quiz trắc nghiệm: New Architecture (JSI, Fabric, TurboModules), Hermes, performance, kiến t…">
+<meta property="og:title" content="Câu hỏi phỏng vấn React Native Senior (53 câu có đáp án) — Mobile Interview">
+<meta property="og:description" content="53 câu hỏi phỏng vấn React Native Senior kèm đáp án mẫu và 73 câu quiz trắc nghiệm: New Architecture (JSI, Fabric, TurboModules), Hermes, performance, kiến t…">
 <meta property="og:url" content="https://trongmobile.github.io/flutter-prep/phong-van/react-native/senior/">
 <meta property="og:image" content="https://trongmobile.github.io/flutter-prep/assets/og-react-native.png">
 <meta property="og:image:width" content="1200">
@@ -47,7 +47,7 @@
 <header class="view-head rank-purple">
   <div class="eyebrow">phỏng vấn · react native · senior (4+ năm)</div>
   <h1>Câu hỏi phỏng vấn React Native Senior</h1>
-  <p class="subtitle">New Architecture (JSI, Fabric, TurboModules), Hermes, performance, kiến trúc lớn, release &amp; OTA, system design. Gồm 50 câu hỏi kèm đáp án mẫu và 70 câu quiz trắc nghiệm.</p>
+  <p class="subtitle">New Architecture (JSI, Fabric, TurboModules), Hermes, performance, kiến trúc lớn, release &amp; OTA, system design. Gồm 53 câu hỏi kèm đáp án mẫu và 73 câu quiz trắc nghiệm.</p>
   <div class="btn-row">
     <a class="btn btn-rank rank-purple" href="../../../#/react-native/study/senior">Ôn bằng flashcard</a>
     <a class="btn btn-ghost" href="../../../#/react-native/quiz?rank=senior&amp;start=1">Làm quiz Senior</a>
@@ -64,9 +64,9 @@
   <ul>
     <li><a href="#js">JavaScript &amp; TypeScript</a> <span class="count">1</span></li>
     <li><a href="#react">React &amp; Hooks</a> <span class="count">2</span></li>
-    <li><a href="#components">Component &amp; Styling</a> <span class="count">3</span></li>
-    <li><a href="#state">State Management</a> <span class="count">1</span></li>
-    <li><a href="#navigation">Navigation</a> <span class="count">1</span></li>
+    <li><a href="#components">Component &amp; Styling</a> <span class="count">4</span></li>
+    <li><a href="#state">State Management</a> <span class="count">2</span></li>
+    <li><a href="#navigation">Navigation</a> <span class="count">2</span></li>
     <li><a href="#native">Native &amp; New Architecture</a> <span class="count">6</span></li>
     <li><a href="#data">Networking &amp; Storage</a> <span class="count">2</span></li>
     <li><a href="#animation">Animation &amp; Gesture</a> <span class="count">2</span></li>
@@ -76,7 +76,7 @@
     <li><a href="#security">Security</a> <span class="count">5</span></li>
     <li><a href="#design">System Design</a> <span class="count">7</span></li>
     <li><a href="#soft">Behavioral</a> <span class="count">5</span></li>
-    <li><a href="#quiz">Quiz trắc nghiệm</a> <span class="count">70</span></li>
+    <li><a href="#quiz">Quiz trắc nghiệm</a> <span class="count">73</span></li>
   </ul>
 </nav>
 <section id="js">
@@ -309,6 +309,30 @@ it(<span class="tk-str">&#39;nút Thanh toán đọc được và bấm được
       </div>
     </details>
     </li>
+    <li class="qa-item">
+      <h3 class="qa-q"><a href="../../../s/rn-sen-q53.html">Khi làm ô nhập số tiền hoặc thẻ ngân hàng trong RN bằng controlled <code>&lt;TextInput value={formatted} onChangeText={...} /&gt;</code>, gõ nhanh hay bị nhảy con trỏ về cuối hoặc mất ký tự, nhất là trên Android tầm thấp. Vì sao cơ chế của RN gây ra hiện tượng này, và bạn giải quyết thế nào cho mượt ở production?</a></h3>
+      <details class="reveal">
+      <summary>Xem đáp án mẫu</summary>
+      <div class="model-answer">
+        <div class="answer-text">Trong React Native, controlled <code>TextInput</code> đi qua hai luồng: khi user gõ, control native (<code>EditText</code> trên Android hoặc <code>UITextField</code> trên iOS) hiển thị ký tự ngay trên UI thread rồi mới gửi sự kiện sang JS; JS xử lý <code>onChangeText</code>, định dạng lại chuỗi, set state và gửi ngược <code>value</code> về native. Nếu JS thread đang bận re-render hoặc user gõ nhanh hơn một vòng khứ hồi JS-Native, giá trị cũ từ JS có thể ghi đè lên ký tự mới bên native gây nháy hoặc mất chữ; dù New Architecture (Fabric) đã dùng <code>mostRecentEventCount</code> để chặn các cập nhật lỗi thời ghi đè văn bản thuần, việc format hay mask chuỗi ở JS làm thay đổi độ dài văn bản vẫn khiến native mất vị trí con trỏ và đẩy về cuối. Ở production, trước hết với các ô nhập thông thường không cần mask theo từng phím, nên dùng kiểu uncontrolled (<code>defaultValue</code> kèm <code>ref</code> hoặc React Hook Form ở chế độ uncontrolled) và cô lập component nhập liệu để mỗi phím gõ không làm re-render cả màn hình cha. Khi bắt buộc phải format theo thời gian thực (tiền tệ, số thẻ, ngày tháng), giải pháp mượt nhất là xử lý ngay trên UI thread phía native bằng <code>TextWatcher</code> (Android) và <code>UITextFieldDelegate</code> (iOS) thông qua thư viện native mask hoặc một Fabric component mỏng, giúp đổi chuỗi và tính lại vị trí con trỏ trong cùng một frame. Trường hợp buộc phải format ở JS, cần giữ state cục bộ ngay trong input, tính và truyền kèm prop <code>selection</code> tương ứng với số ký tự vừa chèn hoặc xoá, đồng thời đẩy các tác vụ nặng như tìm kiếm hay validate toàn form sang debounce hoặc <code>useDeferredValue</code>.</div>
+        <pre class="code-block"><code><span class="tk-kw">function</span> <span class="tk-type">AmountInput</span>({ onCommit }: { onCommit: (rawDigits: <span class="tk-kw">string</span>) =&gt; <span class="tk-kw">void</span> }) {
+  <span class="tk-kw">const</span> rawRef = useRef(<span class="tk-str">&#39;&#39;</span>);
+
+  <span class="tk-kw">return</span> (
+    &lt;<span class="tk-type">TextInput</span>
+      keyboardType=<span class="tk-str">&quot;numeric&quot;</span>
+      defaultValue=<span class="tk-str">&quot;&quot;</span>
+      onChangeText={(text) =&gt; {
+        rawRef.current = text.replace(/\<span class="tk-type">D</span>/g, <span class="tk-str">&#39;&#39;</span>);
+      }}
+      onEndEditing={() =&gt; onCommit(rawRef.current)}
+    /&gt;
+  );
+}</code></pre>
+        <p class="doc-link"><a href="https://reactnative.dev/docs/textinput" target="_blank" rel="noopener">Đọc thêm trong tài liệu · reactnative.dev ↗</a></p>
+      </div>
+    </details>
+    </li>
   </ol>
 </section>
 <section id="state">
@@ -341,6 +365,39 @@ it(<span class="tk-str">&#39;nút Thanh toán đọc được và bấm được
   reducer: { ...legacyReducers, [ordersApi.reducerPath]: ordersApi.reducer }, <span class="tk-com">// legacyReducers: các reducer hiện có</span>
   middleware: (getDefault) =&gt; getDefault().concat(sagaMiddleware, ordersApi.middleware),
 });</code></pre>
+        
+      </div>
+    </details>
+    </li>
+    <li class="qa-item">
+      <h3 class="qa-q"><a href="../../../s/rn-sen-q52.html">Luồng eKYC hoặc thanh toán 3DS trong app có nhiều bước bất đồng bộ (xin quyền camera, chụp giấy tờ, upload, polling kết quả, retry khi rớt mạng, tạm dừng khi user chuyển app). Vì sao cách dùng nhiều boolean flag (<code>isLoading</code>, <code>isUploading</code>, <code>isRetrying</code>) kèm <code>useEffect</code> dễ sinh bug ở quy mô lớn, và bạn thiết kế state management cho luồng này thế nào?</a></h3>
+      <details class="reveal">
+      <summary>Xem đáp án mẫu</summary>
+      <div class="model-answer">
+        <div class="answer-text">Cách giữ nhiều cờ boolean rời rạc như <code>isLoading</code>, <code>isUploading</code>, <code>isPolling</code>, <code>isError</code> kết hợp chuỗi <code>useEffect</code> dễ vỡ ở app lớn vì số tổ hợp trạng thái tăng theo cấp số nhân, sinh ra các trạng thái vô lý (vừa <code>isUploading</code> vừa <code>isError</code>), tạo phụ thuộc ngầm giữa các effect và dễ dính race condition khi request cũ trả về sau lúc user huỷ hoặc đổi bước. Giải pháp bền vững là mô hình hoá luồng thành Finite State Machine tường minh bằng discriminated union trong TypeScript và một reducer thuần (hoặc dùng thư viện như XState nếu luồng có nhiều nhánh phức tạp). Mỗi trạng thái chỉ mang đúng dữ liệu hợp lệ của bước đó, ví dụ bước <code>polling</code> giữ <code>sessionId</code> và <code>attempt</code>, còn <code>failed</code> giữ <code>reason</code> và <code>retryable</code>; mọi sự kiện (<code>CAPTURED</code>, <code>UPLOADED</code>, <code>APP_BACKGROUND</code>, <code>RETRY</code>) chỉ hợp lệ ở những trạng thái cho phép nên việc bấm đúp nút gửi trong lúc <code>uploading</code> tự động bị bỏ qua. Toàn bộ side effect như upload kèm <code>AbortController</code>, timer polling hay phiên camera được tách khỏi UI và gắn chặt vào chuyển đổi trạng thái: khi rời <code>polling</code> do huỷ hoặc app xuống nền (<code>AppState</code>), effect dọn dẹp lập tức abort request và huỷ timer để tránh cập nhật ma. Lúc user mở lại app từ nền (<code>AppState</code> chuyển sang <code>active</code>), machine chuyển từ <code>paused</code> về lại <code>polling</code> hoặc bước kiểm tra tiếp theo với đúng <code>sessionId</code> đã có. Vì state của machine là dữ liệu thuần JSON, bạn còn có thể lưu tạm xuống MMKV để khôi phục đúng bước nếu OS kill process, đồng thời viết unit test cho toàn bộ chuyển trạng thái mà không cần render UI.</div>
+        <pre class="code-block"><code><span class="tk-kw">type</span> <span class="tk-type">KycState</span> =
+  | { status: <span class="tk-str">&#39;capturing&#39;</span> }
+  | { status: <span class="tk-str">&#39;uploading&#39;</span>; fileUri: <span class="tk-kw">string</span> }
+  | { status: <span class="tk-str">&#39;polling&#39;</span>; sessionId: <span class="tk-kw">string</span>; attempt: <span class="tk-kw">number</span> }
+  | { status: <span class="tk-str">&#39;paused&#39;</span>; sessionId: <span class="tk-kw">string</span> }
+  | { status: <span class="tk-str">&#39;failed&#39;</span>; reason: <span class="tk-kw">string</span>; retryable: <span class="tk-kw">boolean</span> };
+
+<span class="tk-kw">type</span> <span class="tk-type">KycEvent</span> =
+  | { <span class="tk-kw">type</span>: <span class="tk-str">&#39;CAPTURED&#39;</span>; fileUri: <span class="tk-kw">string</span> }
+  | { <span class="tk-kw">type</span>: <span class="tk-str">&#39;UPLOADED&#39;</span>; sessionId: <span class="tk-kw">string</span> }
+  | { <span class="tk-kw">type</span>: <span class="tk-str">&#39;APP_BACKGROUND&#39;</span> }
+  | { <span class="tk-kw">type</span>: <span class="tk-str">&#39;APP_ACTIVE&#39;</span> }
+  | { <span class="tk-kw">type</span>: <span class="tk-str">&#39;FAIL&#39;</span>; reason: <span class="tk-kw">string</span>; retryable: <span class="tk-kw">boolean</span> };
+
+<span class="tk-kw">function</span> kycReducer(state: <span class="tk-type">KycState</span>, event: <span class="tk-type">KycEvent</span>): <span class="tk-type">KycState</span> {
+  <span class="tk-kw">if</span> (state.status === <span class="tk-str">&#39;polling&#39;</span> &amp;&amp; event.<span class="tk-kw">type</span> === <span class="tk-str">&#39;APP_BACKGROUND&#39;</span>) {
+    <span class="tk-kw">return</span> { status: <span class="tk-str">&#39;paused&#39;</span>, sessionId: state.sessionId };
+  }
+  <span class="tk-kw">if</span> (state.status === <span class="tk-str">&#39;paused&#39;</span> &amp;&amp; event.<span class="tk-kw">type</span> === <span class="tk-str">&#39;APP_ACTIVE&#39;</span>) {
+    <span class="tk-kw">return</span> { status: <span class="tk-str">&#39;polling&#39;</span>, sessionId: state.sessionId, attempt: <span class="tk-num">0</span> };
+  }
+  <span class="tk-kw">return</span> state;
+}</code></pre>
         
       </div>
     </details>
@@ -385,6 +442,47 @@ it(<span class="tk-str">&#39;nút Thanh toán đọc được và bấm được
   }, [isLoggedIn, pendingUrl, linkTo, setPendingUrl]);
 }</code></pre>
         <p class="doc-link"><a href="https://reactnavigation.org/docs/deep-linking/" target="_blank" rel="noopener">Đọc thêm trong tài liệu · reactnavigation.org ↗</a></p>
+      </div>
+    </details>
+    </li>
+    <li class="qa-item">
+      <h3 class="qa-q"><a href="../../../s/rn-sen-q51.html">App RN production của bạn có luồng nhiều bước phức tạp; khi người dùng chuyển sang app ngân hàng để lấy OTP rồi quay lại, Android thỉnh thoảng kill process ở nền làm mất sạch màn hình đang làm dở. Bạn thiết kế lưu và khôi phục navigation state thế nào để an toàn khi nâng cấp app hoặc mở từ deep link?</a></h3>
+      <details class="reveal">
+      <summary>Xem đáp án mẫu</summary>
+      <div class="model-answer">
+        <div class="answer-text">Trên Android, khi hệ điều hành kill process lúc app ở nền rồi khởi động lại <code>Activity</code>, Android truyền <code>savedInstanceState</code> vào <code>onCreate</code> khiến <code>react-native-screens</code> cố khôi phục native Fragment trước khi JS kịp dựng lại cây điều hướng và gây crash. Vì vậy bước đầu tiên là sửa <code>MainActivity</code> gọi <code>super.onCreate(null)</code> để tắt khôi phục Fragment tự động của Android và giao toàn quyền khôi phục cho phía JS. Ở tầng JS, bạn gắn <code>onStateChange</code> trên <code>NavigationContainer</code> để lưu cây state vào storage nhanh và đồng bộ như MMKV (có debounce để tránh ghi quá dày khi chuyển màn liên tục), rồi truyền lại qua <code>initialState</code> lúc khởi động sau, đồng thời giữ splash screen cho tới khi đọc xong để không bị chớp màn hình. Để tránh crash hoặc kẹt luồng sau khi nâng cấp app hay OTA, state lưu lại phải gắn kèm số phiên bản schema điều hướng (<code>NAV_STATE_VERSION</code>) và xoá bỏ nếu lệch phiên bản hoặc khi user đăng xuất. Ngoài ra cần lọc bỏ các màn tạm thời hoặc nhạy cảm (như màn OTP, modal xác nhận) trước khi lưu hoặc lúc khôi phục, và kiểm tra <code>Linking.getInitialURL()</code> hay notification intent trước: nếu app được mở từ deep link hoặc push notification thì bỏ qua <code>initialState</code> để không ghi đè đích đến của link. Cuối cùng cần nhớ <code>initialState</code> chỉ khôi phục ngăn xếp màn hình và <code>params</code>, nên dữ liệu form đang nhập dở vẫn phải lưu riêng (ví dụ draft theo <code>id</code> trong MMKV hoặc store) để màn hình đọc lại sau khi dựng lên.</div>
+        <pre class="code-block"><code><span class="tk-kw">const</span> <span class="tk-type">NAV_STATE_KEY</span> = <span class="tk-str">&#39;nav_state_v3&#39;</span>;
+
+<span class="tk-kw">export</span> <span class="tk-kw">function</span> <span class="tk-type">App</span>() {
+  <span class="tk-kw">const</span> [isReady, setIsReady] = useState(<span class="tk-kw">false</span>);
+  <span class="tk-kw">const</span> [initialState, setInitialState] = useState&lt;<span class="tk-type">InitialState</span>&gt;();
+
+  useEffect(() =&gt; {
+    <span class="tk-kw">const</span> restore = <span class="tk-kw">async</span> () =&gt; {
+      <span class="tk-kw">try</span> {
+        <span class="tk-kw">const</span> initialUrl = <span class="tk-kw">await</span> <span class="tk-type">Linking</span>.getInitialURL();
+        <span class="tk-kw">if</span> (<span class="tk-type">Platform</span>.<span class="tk-type">OS</span> !== <span class="tk-str">&#39;web&#39;</span> &amp;&amp; initialUrl == <span class="tk-kw">null</span> &amp;&amp; isLoggedIn()) {
+          <span class="tk-kw">const</span> raw = storage.getString(<span class="tk-type">NAV_STATE_KEY</span>);
+          <span class="tk-kw">if</span> (raw) setInitialState(<span class="tk-type">JSON</span>.parse(raw));
+        }
+      } <span class="tk-kw">finally</span> {
+        setIsReady(<span class="tk-kw">true</span>);
+      }
+    };
+    restore();
+  }, []);
+
+  <span class="tk-kw">if</span> (!isReady) <span class="tk-kw">return</span> <span class="tk-kw">null</span>;
+  <span class="tk-kw">return</span> (
+    &lt;<span class="tk-type">NavigationContainer</span>
+      initialState={initialState}
+      onStateChange={(state) =&gt; {
+        <span class="tk-kw">if</span> (state) storage.<span class="tk-kw">set</span>(<span class="tk-type">NAV_STATE_KEY</span>, <span class="tk-type">JSON</span>.stringify(state));
+      }}
+    /&gt;
+  );
+}</code></pre>
+        <p class="doc-link"><a href="https://reactnavigation.org/docs/state-persistence" target="_blank" rel="noopener">Đọc thêm trong tài liệu · reactnavigation.org ↗</a></p>
       </div>
     </details>
     </li>
@@ -1373,6 +1471,9 @@ module.exports = config;</code></pre>
     <li><a href="../../../s/rn-sen-m68.html">App offline-first đồng bộ ghi chú bằng GET /notes?updatedSince=&lt;mốc&gt; rồi cập nhật DB cục bộ. Người dùng xoá một ghi chú trên máy khác, nhưng máy này không bao giờ thấy nó biến mất dù đã đồng bộ nhiều lần. Muốn giữ cách đồng bộ theo delta, cần bổ sung gì?</a> <span class="tag">Quiz</span></li>
     <li><a href="../../../s/rn-sen-m69.html">Nhóm 6 người build iOS: mỗi dev tự tạo certificate và provisioning profile trên tài khoản Apple Developer của công ty, CI thường báo thiếu certificate hoặc profile không chứa thiết bị mới. Cách quản lý chữ ký phù hợp nhất cho đội là gì?</a> <span class="tag">Quiz</span></li>
     <li><a href="../../../s/rn-sen-m70.html">Bản iOS vừa nộp lên App Store Connect; QA nội bộ cần cài thử ngay trong vài giờ, còn nhóm khách hàng thân thiết sẽ thử sau. Nhận định nào về TestFlight đúng?</a> <span class="tag">Quiz</span></li>
+    <li><a href="../../../s/rn-sen-m71.html">Test E2E bằng Detox chạy tới màn hình Home thì treo mãi rồi timeout dù màn hình đã tải xong dữ liệu. Trên màn Home có một banner chạy Animated.loop vô hạn và một setInterval cập nhật đồng hồ đếm ngược mỗi giây. Nguyên nhân và hướng xử lý đúng là gì?</a> <span class="tag">Quiz</span></li>
+    <li><a href="../../../s/rn-sen-m72.html">Bạn dựng bottom sheet kéo thả bằng Gesture.Pan() của Gesture Handler v2, bên trong chứa một ScrollView dài. Khi user vuốt lên xuống để cuộn nội dung trong ScrollView, gesture Pan của sheet lại cướp sự kiện hoặc chặn cuộn. Cách phối hợp đúng trong Gesture Handler v2 là gì?</a> <span class="tag">Quiz</span></li>
+    <li><a href="../../../s/rn-sen-m73.html">Màn hình chi tiết dùng useSuspenseQuery của TanStack Query v5 và được bọc bởi ErrorBoundary. Khi API lỗi, ErrorBoundary hiện nút &#39;Thử lại&#39; chỉ gọi this.setState({ hasError: false }). Bấm nút xong thì màn hình vẫn bật lại giao diện lỗi ngay lập tức mà không gọi API lại. Thiếu bước nào?</a> <span class="tag">Quiz</span></li>
   </ul>
 </section>
 </main>
