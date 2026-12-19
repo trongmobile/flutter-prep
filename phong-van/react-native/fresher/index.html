@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn React Native Fresher (50 câu có đáp án) — Mobile Interview</title>
-<meta name="description" content="50 câu hỏi phỏng vấn React Native Fresher kèm đáp án mẫu và 70 câu quiz trắc nghiệm: JavaScript/TypeScript cơ bản, component, props/state, Flexbox, StyleShee…">
+<title>Câu hỏi phỏng vấn React Native Fresher (53 câu có đáp án) — Mobile Interview</title>
+<meta name="description" content="53 câu hỏi phỏng vấn React Native Fresher kèm đáp án mẫu và 73 câu quiz trắc nghiệm: JavaScript/TypeScript cơ bản, component, props/state, Flexbox, StyleShee…">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/phong-van/react-native/fresher/">
 <meta name="theme-color" content="#0b1220">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mobile Interview">
-<meta property="og:title" content="Câu hỏi phỏng vấn React Native Fresher (50 câu có đáp án) — Mobile Interview">
-<meta property="og:description" content="50 câu hỏi phỏng vấn React Native Fresher kèm đáp án mẫu và 70 câu quiz trắc nghiệm: JavaScript/TypeScript cơ bản, component, props/state, Flexbox, StyleShee…">
+<meta property="og:title" content="Câu hỏi phỏng vấn React Native Fresher (53 câu có đáp án) — Mobile Interview">
+<meta property="og:description" content="53 câu hỏi phỏng vấn React Native Fresher kèm đáp án mẫu và 73 câu quiz trắc nghiệm: JavaScript/TypeScript cơ bản, component, props/state, Flexbox, StyleShee…">
 <meta property="og:url" content="https://trongmobile.github.io/flutter-prep/phong-van/react-native/fresher/">
 <meta property="og:image" content="https://trongmobile.github.io/flutter-prep/assets/og-react-native.png">
 <meta property="og:image:width" content="1200">
@@ -47,7 +47,7 @@
 <header class="view-head rank-green">
   <div class="eyebrow">phỏng vấn · react native · fresher (0–1 năm)</div>
   <h1>Câu hỏi phỏng vấn React Native Fresher</h1>
-  <p class="subtitle">JavaScript/TypeScript cơ bản, component, props/state, Flexbox, StyleSheet, FlatList. Gồm 50 câu hỏi kèm đáp án mẫu và 70 câu quiz trắc nghiệm.</p>
+  <p class="subtitle">JavaScript/TypeScript cơ bản, component, props/state, Flexbox, StyleSheet, FlatList. Gồm 53 câu hỏi kèm đáp án mẫu và 73 câu quiz trắc nghiệm.</p>
   <div class="btn-row">
     <a class="btn btn-rank rank-green" href="../../../#/react-native/study/fresher">Ôn bằng flashcard</a>
     <a class="btn btn-ghost" href="../../../#/react-native/quiz?rank=fresher&amp;start=1">Làm quiz Fresher</a>
@@ -65,16 +65,16 @@
     <li><a href="#js">JavaScript &amp; TypeScript</a> <span class="count">11</span></li>
     <li><a href="#react">React &amp; Hooks</a> <span class="count">10</span></li>
     <li><a href="#components">Component &amp; Styling</a> <span class="count">10</span></li>
-    <li><a href="#state">State Management</a> <span class="count">1</span></li>
+    <li><a href="#state">State Management</a> <span class="count">2</span></li>
     <li><a href="#navigation">Navigation</a> <span class="count">4</span></li>
     <li><a href="#native">Native &amp; New Architecture</a> <span class="count">2</span></li>
     <li><a href="#data">Networking &amp; Storage</a> <span class="count">4</span></li>
     <li><a href="#tooling">Expo, Build &amp; Release</a> <span class="count">3</span></li>
     <li><a href="#perf">Performance</a> <span class="count">1</span></li>
     <li><a href="#testing">Testing &amp; CI/CD</a> <span class="count">2</span></li>
-    <li><a href="#design">System Design</a> <span class="count">1</span></li>
-    <li><a href="#soft">Behavioral</a> <span class="count">1</span></li>
-    <li><a href="#quiz">Quiz trắc nghiệm</a> <span class="count">70</span></li>
+    <li><a href="#design">System Design</a> <span class="count">2</span></li>
+    <li><a href="#soft">Behavioral</a> <span class="count">2</span></li>
+    <li><a href="#quiz">Quiz trắc nghiệm</a> <span class="count">73</span></li>
   </ul>
 </nav>
 <section id="js">
@@ -808,6 +808,33 @@ setCart((prev) =&gt; prev.map((i) =&gt; (i.id === <span class="tk-num">2</span> 
       </div>
     </details>
     </li>
+    <li class="qa-item">
+      <h3 class="qa-q"><a href="../../../s/rn-fre-q51.html">Khi làm form đăng ký có 4–5 ô nhập (<code>name</code>, <code>email</code>, <code>phone</code>, <code>password</code>), bạn chọn tách thành nhiều <code>useState</code> riêng lẻ hay gom vào một <code>useState</code> dạng object? Mỗi cách có ưu nhược điểm gì, và cập nhật một trường trong object state thế nào cho đúng?</a></h3>
+      <details class="reveal">
+      <summary>Xem đáp án mẫu</summary>
+      <div class="model-answer">
+        <div class="answer-text">Với form khoảng 4–5 ô nhập, cả hai cách đều dùng tốt miễn nhất quán, tuỳ mức độ liên quan giữa các trường. Tách nhiều <code>useState</code> riêng lẻ giúp code đơn giản, mỗi ô có hàm <code>set</code> riêng nên không phải copy lại object cũ mỗi lần gõ phím, rất hợp khi các trường độc lập hoặc có logic riêng biệt; nhược điểm là phần khai báo dài và khi truyền xuống component con sẽ phải truyền nhiều props. Gom vào một <code>useState</code> dạng object giúp giữ các dữ liệu cùng nhóm gọn một chỗ, viết được một hàm <code>updateField</code> dùng chung, dễ reset toàn bộ form về giá trị ban đầu hoặc gửi thẳng object đó lên API; nhược điểm là không được gán trực tiếp như <code>form.email = text</code> mà phải tạo object mới bằng spread <code>...</code>. Khi cập nhật một trường trong object state, nên dùng dạng hàm cập nhật <code>setForm((prev) =&gt; ({ ...prev, [field]: value }))</code> để luôn dựa trên state mới nhất và giữ nguyên các trường còn lại.</div>
+        <pre class="code-block"><code><span class="tk-kw">type</span> <span class="tk-type">RegisterForm</span> = {
+  name: <span class="tk-kw">string</span>;
+  email: <span class="tk-kw">string</span>;
+  phone: <span class="tk-kw">string</span>;
+  password: <span class="tk-kw">string</span>;
+};
+
+<span class="tk-kw">const</span> [form, setForm] = useState&lt;<span class="tk-type">RegisterForm</span>&gt;({
+  name: <span class="tk-str">&#39;&#39;</span>,
+  email: <span class="tk-str">&#39;&#39;</span>,
+  phone: <span class="tk-str">&#39;&#39;</span>,
+  password: <span class="tk-str">&#39;&#39;</span>,
+});
+
+<span class="tk-kw">const</span> updateField = (field: <span class="tk-kw">keyof</span> <span class="tk-type">RegisterForm</span>, value: <span class="tk-kw">string</span>) =&gt; {
+  setForm((prev) =&gt; ({ ...prev, [field]: value }));
+};</code></pre>
+        
+      </div>
+    </details>
+    </li>
   </ol>
 </section>
 <section id="navigation">
@@ -1227,6 +1254,17 @@ describe(<span class="tk-str">&#39;formatPrice&#39;</span>, () =&gt; {
       </div>
     </details>
     </li>
+    <li class="qa-item">
+      <h3 class="qa-q"><a href="../../../s/rn-fre-q52.html">Màn hình <code>ProfileScreen</code> của bạn dài gần 400 dòng JSX gồm phần ảnh đại diện, thẻ thống kê, danh sách menu cài đặt và nút đăng xuất, khiến code rối và khó sửa. Bạn dựa vào dấu hiệu nào để tách thành các component nhỏ hơn, và nên tránh chia nhỏ quá mức ra sao?</a></h3>
+      <details class="reveal">
+      <summary>Xem đáp án mẫu</summary>
+      <div class="model-answer">
+        <div class="answer-text">Dấu hiệu rõ nhất để tách là khi bạn nhìn vào <code>return</code> của màn hình mà không nắm nhanh được bố cục tổng thể, khi có những khối giao diện đảm nhiệm vai trò riêng biệt như <code>ProfileHeader</code>, <code>StatsCard</code> hay <code>SettingsItem</code>, hoặc khi một mẫu giao diện lặp đi lặp lại nhiều lần với dữ liệu khác nhau. Ngoài ra, nếu một phần nhỏ có state cục bộ riêng như hộp thoại xác nhận đăng xuất, tách riêng giúp cô lập state và làm màn hình chính gọn hơn; mỗi component con chỉ nên nhận đúng những props nó cần dùng. Ngược lại, bạn cần tránh chia nhỏ quá mức kiểu tách một dòng <code>Text</code> đơn giản chỉ xuất hiện một lần thành file riêng kèm hàng loạt props cấu hình, vì làm vậy khiến người đọc phải nhảy qua nhiều file mới hiểu được một màn hình và dễ phát sinh việc truyền props qua nhiều tầng không cần thiết. Thực tế, những component chỉ phục vụ riêng cho <code>ProfileScreen</code> có thể đặt cạnh nó trong cùng thư mục hoặc cùng file nếu còn nhỏ, chỉ đưa ra thư mục dùng chung khi có từ hai màn hình trở lên sử dụng.</div>
+        
+        
+      </div>
+    </details>
+    </li>
   </ol>
 </section>
 <section id="soft">
@@ -1238,6 +1276,17 @@ describe(<span class="tk-str">&#39;formatPrice&#39;</span>, () =&gt; {
       <summary>Xem đáp án mẫu</summary>
       <div class="model-answer">
         <div class="answer-text">Nhà tuyển dụng muốn biết bạn thực sự làm được gì, nên trả lời theo cấu trúc ngắn trong khoảng hai phút: app làm gì cho ai; công nghệ chính (Expo hay CLI, TypeScript, React Navigation, cách gọi API, cách quản lý state); phần bạn tự làm; một khó khăn cụ thể và cách bạn gỡ; cuối cùng là bài học hoặc điều bạn sẽ làm khác nếu làm lại. Hãy chuẩn bị sẵn một chi tiết kỹ thuật bạn nhớ rõ, ví dụ <code>FlatList</code> tải trùng trang khi cuộn tới cuối, app gọi <code>localhost</code> không được trên Android Emulator, hay bàn phím che nút đăng nhập; nói được nguyên nhân và cách sửa sẽ thuyết phục hơn nhiều so với liệt kê tính năng. Về lý do chọn React Native, câu trả lời tốt nêu lý do thực tế: một codebase cho cả iOS và Android, tận dụng JavaScript/TypeScript và React đã biết, Fast Refresh giúp thử nhanh, hệ sinh thái lớn; và biết đủ hạn chế để không nói quá, như hiệu năng với tác vụ nặng hoặc việc phụ thuộc vào thư viện native. Hãy trung thực về phần nào tự làm, phần nào làm theo hướng dẫn, vì người phỏng vấn sẽ hỏi sâu &quot;vì sao dùng X chứ không phải Y&quot;. Nếu chưa có dự án thật, hãy tự làm một app nhỏ (đọc tin, todo) gọi API thật, chạy được trên cả hai nền tảng và đưa lên GitHub.</div>
+        
+        
+      </div>
+    </details>
+    </li>
+    <li class="qa-item">
+      <h3 class="qa-q"><a href="../../../s/rn-fre-q53.html">Khi làm một task mới mà bị kẹt ở một lỗi trong vài tiếng không giải quyết được (ví dụ app báo lỗi build hoặc giao diện hiển thị sai), bạn làm gì trước khi nhờ senior hỗ trợ, và khi hỏi thì bạn trình bày thế nào?</a></h3>
+      <details class="reveal">
+      <summary>Xem đáp án mẫu</summary>
+      <div class="model-answer">
+        <div class="answer-text">Trước hết, bạn cần đọc kỹ toàn bộ thông báo lỗi từ trên xuống dưới thay vì chỉ lướt qua dòng cuối, đối chiếu xem mình vừa sửa phần nào trước khi lỗi xảy ra và tìm cách tái hiện lỗi ổn định. Tiếp theo, hãy tự kiểm tra các điểm cơ bản như log giá trị đầu vào, kiểm tra kiểu dữ liệu, đọc lại tài liệu chính thức của React Native hoặc thư viện liên quan, rồi mới tìm theo đúng thông báo lỗi trên Google hoặc GitHub Issues. Bạn nên đặt giới hạn thời gian tự gỡ hợp lý khoảng 30 đến 60 phút cho một vấn đề; nếu vẫn bế tắc thì chủ động nhờ đồng nghiệp hỗ trợ thay vì giữ im lặng quá lâu làm trễ tiến độ. Khi đi hỏi, tránh nhắn chung chung kiểu app không chạy được mà hãy tóm tắt rõ bạn đang muốn làm gì, lỗi xảy ra ở bước nào trên iOS hay Android, gửi kèm ảnh chụp hoặc log lỗi đầy đủ và nêu ngắn gọn những cách bạn đã thử nhưng chưa hiệu quả để người hỗ trợ nắm bối cảnh ngay.</div>
         
         
       </div>
@@ -1318,6 +1367,9 @@ describe(<span class="tk-str">&#39;formatPrice&#39;</span>, () =&gt; {
     <li><a href="../../../s/rn-fre-m68.html">Test dưới đây kiểm tra hàm async fetchUser. Nhận định nào đúng?</a> <span class="tag">Quiz</span></li>
     <li><a href="../../../s/rn-fre-m69.html">Bạn lỡ commit file .env chứa API key trả phí của dịch vụ bên thứ ba lên repo GitHub public, rồi xoá file ở commit sau và push. Nhận định nào đúng?</a> <span class="tag">Quiz</span></li>
     <li><a href="../../../s/rn-fre-m70.html">Ô nhập email trong form đăng nhập cần hiện bàn phím có ký tự @ và không tự viết hoa chữ cái đầu. Cách khai báo nào đúng với TextInput?</a> <span class="tag">Quiz</span></li>
+    <li><a href="../../../s/rn-fre-m71.html">Đoạn code dưới đây tạo hiệu ứng hiện dần cho thẻ khi mở màn hình, nhưng khi chạy thì thẻ vẫn ẩn (opacity giữ ở 0) và không đổi. Nguyên nhân là gì?</a> <span class="tag">Quiz</span></li>
+    <li><a href="../../../s/rn-fre-m72.html">Khi gọi API thật bằng http://api.example.com (không có s), iOS và Android mặc định chặn request. Một bạn định sửa cấu hình native để cho phép toàn bộ traffic HTTP thường cho tiện chạy thử. Nhận định nào đúng?</a> <span class="tag">Quiz</span></li>
+    <li><a href="../../../s/rn-fre-m73.html">Trên màn hình chi tiết ghi chú có một TextInput không nằm trong ScrollView. Khi người dùng nhấn vào vùng trống trên màn hình để đóng bàn phím ảo, cách nào của React Native core xử lý đúng?</a> <span class="tag">Quiz</span></li>
   </ul>
 </section>
 </main>

@@ -318,4 +318,24 @@ export default [
     a: "`if (cond) Widget()` trong danh sách `children` (collection if) bỏ hẳn widget khỏi cây khi điều kiện sai: không chiếm chỗ, không tốn tài nguyên, nhưng state của nó bị mất khi ẩn. `Visibility(visible: ...)` mặc định cũng thay bằng `SizedBox.shrink()`; muốn giữ chỗ và state thì đặt `maintainSize`, `maintainState`, `maintainAnimation` thành `true` (phải bật đủ các cờ đi kèm). `Opacity(opacity: 0)` chỉ làm trong suốt nhưng widget vẫn nằm trong cây, vẫn chiếm chỗ, vẫn được vẽ và vẫn nhận chạm, nên không dùng để 'ẩn' nút; cần hiệu ứng mờ dần thì dùng `AnimatedOpacity` hoặc `FadeTransition`. `Offstage(offstage: true)` giữ state và vẫn build widget nhưng không vẽ, không chiếm chỗ và không nhận chạm, hợp khi cần ẩn tạm mà giữ state (ví dụ trang đã tải). `IgnorePointer` chặn chạm nhưng vẫn hiển thị. Hãy chọn theo ba câu hỏi: có cần giữ chỗ không, có cần giữ state không, và có cần tiếp tục build không.",
     code: "Column(\n  children: [\n    if (isLoggedIn) const WelcomeBanner(), // sai điều kiện: widget không tồn tại trong cây\n\n    Visibility(\n      visible: hasUnread,\n      maintainSize: true, // giữ chỗ để layout không nhảy\n      maintainAnimation: true,\n      maintainState: true,\n      child: const Badge(label: Text('3')),\n    ),\n\n    Offstage(offstage: !showDetail, child: const ExpensiveDetail()), // giữ state, không vẽ, không chiếm chỗ\n  ],\n)",
   },
+  {
+    id: "fre-q49",
+    topic: "soft",
+    q: "Khi mới nhận task đầu tiên trên một dự án Flutter đã có sẵn nhiều màn hình và code lạ, bạn thường làm gì trong vài ngày đầu để nắm bắt codebase?",
+    a: "Trước hết mình dựng và chạy thử app trên máy để hình dung các luồng chính từ góc nhìn người dùng, rồi đọc `pubspec.yaml` để biết dự án đang dùng những package nào cho state management, điều hướng và gọi API. Tiếp theo mình xem `main.dart` và cấu hình router để lần theo cấu trúc thư mục, tìm một màn hình tương tự task được giao để học theo quy ước đặt tên, cách chia widget và dùng theme của team. Trong lúc đọc code, nếu gặp chỗ chưa hiểu mình tự tìm kiếm trong repo và thử khoanh vùng khoảng 15 đến 30 phút trước, sau đó gom các câu hỏi cụ thể kèm ngữ cảnh và file liên quan để hỏi mentor một lượt thay vì hỏi lặt vặt liên tục hoặc im lặng tự đoán sai.",
+  },
+  {
+    id: "fre-q50",
+    topic: "navigation",
+    q: "Làm sao tạo màn hình có các tab vuốt ngang qua lại ở phía trên (như 'Chờ xác nhận', 'Đang giao', 'Đã giao') trong Flutter? Khi nào dùng `DefaultTabController` và khi nào cần tự tạo `TabController`?",
+    a: "Flutter cung cấp cặp `TabBar` (hiển thị thanh tiêu đề tab, thường đặt ở `bottom` của `AppBar`) và `TabBarView` (hiển thị nội dung từng tab và hỗ trợ vuốt ngang). Để hai widget này đồng bộ vị trí với nhau, cần có một `TabController` chung. Với trường hợp đơn giản chỉ cần chuyển tab qua thao tác bấm hoặc vuốt của người dùng, bạn bọc `Scaffold` bằng `DefaultTabController(length: ...)` là đủ mà không phải quản lý vòng đời controller. Ngược lại, khi cần điều khiển chuyển tab bằng code như gọi `tabController.animateTo(1)`, lắng nghe sự kiện đổi tab qua `addListener`, hoặc khi số lượng tab thay đổi linh hoạt, bạn cần tự khai báo `TabController` trong `State` kèm mixin `SingleTickerProviderStateMixin` để cung cấp `vsync` và nhớ gọi `dispose()` khi huỷ widget.",
+    code: "DefaultTabController(\n  length: 3,\n  child: Scaffold(\n    appBar: AppBar(\n      title: const Text('Đơn hàng'),\n      bottom: const TabBar(\n        tabs: [Tab(text: 'Chờ xác nhận'), Tab(text: 'Đang giao'), Tab(text: 'Đã giao')],\n      ),\n    ),\n    body: const TabBarView(\n      children: [PendingTab(), ShippingTab(), DoneTab()],\n    ),\n  ),\n )",
+    doc: "https://api.flutter.dev/flutter/material/TabBar-class.html",
+  },
+  {
+    id: "fre-q51",
+    topic: "arch",
+    q: "File `analysis_options.yaml` và lệnh `flutter analyze` dùng để làm gì trong dự án Flutter? Vì sao nên sửa cảnh báo lint thay vì thêm `// ignore:` để tắt chúng?",
+    a: "`analysis_options.yaml` là file cấu hình trình phân tích tĩnh (Dart analyzer) và bộ quy tắc lint (mặc định thường kế thừa `package:flutter_lints/flutter.yaml`) cho cả dự án. Khi chạy `flutter analyze`, công cụ sẽ quét toàn bộ code để báo lỗi tiềm ẩn, code thừa và các vi phạm quy tắc như quên `const`, biến không dùng, hoặc dùng `BuildContext` không an toàn sau `await`, giúp phát hiện bug sớm và giữ phong cách code đồng nhất trong team (thường chạy cả trên CI trước khi merge PR). Không nên lạm dụng `// ignore:` để che cảnh báo vì nhiều rule đang chỉ ra lỗi thật về hiệu năng hoặc rò rỉ tài nguyên; chỉ dùng `// ignore:` trong trường hợp hiếm thực sự có lý do chính đáng và nên kèm chú thích giải thích vì sao.",
+  },
 ];

@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Câu hỏi phỏng vấn Flutter Fresher (50 câu có đáp án) — Mobile Interview</title>
-<meta name="description" content="50 câu hỏi phỏng vấn Flutter Fresher kèm đáp án mẫu và 70 câu quiz trắc nghiệm: Cú pháp Dart, widget cơ bản, layout, setState, điều hướng đơn giản.">
+<title>Câu hỏi phỏng vấn Flutter Fresher (53 câu có đáp án) — Mobile Interview</title>
+<meta name="description" content="53 câu hỏi phỏng vấn Flutter Fresher kèm đáp án mẫu và 73 câu quiz trắc nghiệm: Cú pháp Dart, widget cơ bản, layout, setState, điều hướng đơn giản.">
 <link rel="canonical" href="https://trongmobile.github.io/flutter-prep/phong-van/flutter/fresher/">
 <meta name="theme-color" content="#0b1220">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mobile Interview">
-<meta property="og:title" content="Câu hỏi phỏng vấn Flutter Fresher (50 câu có đáp án) — Mobile Interview">
-<meta property="og:description" content="50 câu hỏi phỏng vấn Flutter Fresher kèm đáp án mẫu và 70 câu quiz trắc nghiệm: Cú pháp Dart, widget cơ bản, layout, setState, điều hướng đơn giản.">
+<meta property="og:title" content="Câu hỏi phỏng vấn Flutter Fresher (53 câu có đáp án) — Mobile Interview">
+<meta property="og:description" content="53 câu hỏi phỏng vấn Flutter Fresher kèm đáp án mẫu và 73 câu quiz trắc nghiệm: Cú pháp Dart, widget cơ bản, layout, setState, điều hướng đơn giản.">
 <meta property="og:url" content="https://trongmobile.github.io/flutter-prep/phong-van/flutter/fresher/">
 <meta property="og:image" content="https://trongmobile.github.io/flutter-prep/assets/og-flutter.png">
 <meta property="og:image:width" content="1200">
@@ -47,7 +47,7 @@
 <header class="view-head rank-green">
   <div class="eyebrow">phỏng vấn · flutter · fresher (0–1 năm)</div>
   <h1>Câu hỏi phỏng vấn Flutter Fresher</h1>
-  <p class="subtitle">Cú pháp Dart, widget cơ bản, layout, setState, điều hướng đơn giản. Gồm 50 câu hỏi kèm đáp án mẫu và 70 câu quiz trắc nghiệm.</p>
+  <p class="subtitle">Cú pháp Dart, widget cơ bản, layout, setState, điều hướng đơn giản. Gồm 53 câu hỏi kèm đáp án mẫu và 73 câu quiz trắc nghiệm.</p>
   <div class="btn-row">
     <a class="btn btn-rank rank-green" href="../../../#/flutter/study/fresher">Ôn bằng flashcard</a>
     <a class="btn btn-ghost" href="../../../#/flutter/quiz?rank=fresher&amp;start=1">Làm quiz Fresher</a>
@@ -67,12 +67,13 @@
     <li><a href="#widget">Widget &amp; Lifecycle</a> <span class="count">12</span></li>
     <li><a href="#layout">Layout &amp; Rendering</a> <span class="count">9</span></li>
     <li><a href="#state">State Management</a> <span class="count">2</span></li>
-    <li><a href="#navigation">Navigation</a> <span class="count">4</span></li>
-    <li><a href="#arch">Kiến trúc &amp; DI</a> <span class="count">1</span></li>
+    <li><a href="#navigation">Navigation</a> <span class="count">5</span></li>
+    <li><a href="#arch">Kiến trúc &amp; DI</a> <span class="count">2</span></li>
     <li><a href="#data">Networking &amp; Storage</a> <span class="count">2</span></li>
     <li><a href="#native">Native &amp; Platform</a> <span class="count">1</span></li>
     <li><a href="#perf">Performance</a> <span class="count">1</span></li>
-    <li><a href="#quiz">Quiz trắc nghiệm</a> <span class="count">70</span></li>
+    <li><a href="#soft">Behavioral</a> <span class="count">1</span></li>
+    <li><a href="#quiz">Quiz trắc nghiệm</a> <span class="count">73</span></li>
   </ul>
 </nav>
 <section id="dart">
@@ -911,6 +912,30 @@ onPressed: () =&gt; <span class="tk-type">Navigator</span>.pop(context, <span cl
       </div>
     </details>
     </li>
+    <li class="qa-item">
+      <h3 class="qa-q"><a href="../../../s/fre-q50.html">Làm sao tạo màn hình có các tab vuốt ngang qua lại ở phía trên (như &#39;Chờ xác nhận&#39;, &#39;Đang giao&#39;, &#39;Đã giao&#39;) trong Flutter? Khi nào dùng <code>DefaultTabController</code> và khi nào cần tự tạo <code>TabController</code>?</a></h3>
+      <details class="reveal">
+      <summary>Xem đáp án mẫu</summary>
+      <div class="model-answer">
+        <div class="answer-text">Flutter cung cấp cặp <code>TabBar</code> (hiển thị thanh tiêu đề tab, thường đặt ở <code>bottom</code> của <code>AppBar</code>) và <code>TabBarView</code> (hiển thị nội dung từng tab và hỗ trợ vuốt ngang). Để hai widget này đồng bộ vị trí với nhau, cần có một <code>TabController</code> chung. Với trường hợp đơn giản chỉ cần chuyển tab qua thao tác bấm hoặc vuốt của người dùng, bạn bọc <code>Scaffold</code> bằng <code>DefaultTabController(length: ...)</code> là đủ mà không phải quản lý vòng đời controller. Ngược lại, khi cần điều khiển chuyển tab bằng code như gọi <code>tabController.animateTo(1)</code>, lắng nghe sự kiện đổi tab qua <code>addListener</code>, hoặc khi số lượng tab thay đổi linh hoạt, bạn cần tự khai báo <code>TabController</code> trong <code>State</code> kèm mixin <code>SingleTickerProviderStateMixin</code> để cung cấp <code>vsync</code> và nhớ gọi <code>dispose()</code> khi huỷ widget.</div>
+        <pre class="code-block"><code><span class="tk-type">DefaultTabController</span>(
+  length: <span class="tk-num">3</span>,
+  child: <span class="tk-type">Scaffold</span>(
+    appBar: <span class="tk-type">AppBar</span>(
+      title: <span class="tk-kw">const</span> <span class="tk-type">Text</span>(<span class="tk-str">&#39;Đơn hàng&#39;</span>),
+      bottom: <span class="tk-kw">const</span> <span class="tk-type">TabBar</span>(
+        tabs: [<span class="tk-type">Tab</span>(text: <span class="tk-str">&#39;Chờ xác nhận&#39;</span>), <span class="tk-type">Tab</span>(text: <span class="tk-str">&#39;Đang giao&#39;</span>), <span class="tk-type">Tab</span>(text: <span class="tk-str">&#39;Đã giao&#39;</span>)],
+      ),
+    ),
+    body: <span class="tk-kw">const</span> <span class="tk-type">TabBarView</span>(
+      children: [<span class="tk-type">PendingTab</span>(), <span class="tk-type">ShippingTab</span>(), <span class="tk-type">DoneTab</span>()],
+    ),
+  ),
+ )</code></pre>
+        <p class="doc-link"><a href="https://api.flutter.dev/flutter/material/TabBar-class.html" target="_blank" rel="noopener">Đọc thêm trong tài liệu · api.flutter.dev ↗</a></p>
+      </div>
+    </details>
+    </li>
   </ol>
 </section>
 <section id="arch">
@@ -927,6 +952,17 @@ flutter pub add dio                   # thêm package vào pubspec.yaml
 flutter analyze                       # lỗi và lint
 flutter test                          # chạy toàn bộ test
 flutter clean &amp;&amp; flutter pub <span class="tk-kw">get</span>      # khi build lỗi lạ sau khi đổi dependency hoặc cấu hình native</code></pre>
+        
+      </div>
+    </details>
+    </li>
+    <li class="qa-item">
+      <h3 class="qa-q"><a href="../../../s/fre-q51.html">File <code>analysis_options.yaml</code> và lệnh <code>flutter analyze</code> dùng để làm gì trong dự án Flutter? Vì sao nên sửa cảnh báo lint thay vì thêm <code>// ignore:</code> để tắt chúng?</a></h3>
+      <details class="reveal">
+      <summary>Xem đáp án mẫu</summary>
+      <div class="model-answer">
+        <div class="answer-text"><code>analysis_options.yaml</code> là file cấu hình trình phân tích tĩnh (Dart analyzer) và bộ quy tắc lint (mặc định thường kế thừa <code>package:flutter_lints/flutter.yaml</code>) cho cả dự án. Khi chạy <code>flutter analyze</code>, công cụ sẽ quét toàn bộ code để báo lỗi tiềm ẩn, code thừa và các vi phạm quy tắc như quên <code>const</code>, biến không dùng, hoặc dùng <code>BuildContext</code> không an toàn sau <code>await</code>, giúp phát hiện bug sớm và giữ phong cách code đồng nhất trong team (thường chạy cả trên CI trước khi merge PR). Không nên lạm dụng <code>// ignore:</code> để che cảnh báo vì nhiều rule đang chỉ ra lỗi thật về hiệu năng hoặc rò rỉ tài nguyên; chỉ dùng <code>// ignore:</code> trong trường hợp hiếm thực sự có lý do chính đáng và nên kèm chú thích giải thích vì sao.</div>
+        
         
       </div>
     </details>
@@ -1014,6 +1050,22 @@ flutter clean &amp;&amp; flutter pub <span class="tk-kw">get</span>      # khi b
     </li>
   </ol>
 </section>
+<section id="soft">
+  <div class="section-head"><h2>Behavioral</h2><a class="section-sub" href="../../../phong-van/flutter/chu-de/soft/">Mọi rank →</a></div>
+  <ol class="qa-list">
+    <li class="qa-item">
+      <h3 class="qa-q"><a href="../../../s/fre-q49.html">Khi mới nhận task đầu tiên trên một dự án Flutter đã có sẵn nhiều màn hình và code lạ, bạn thường làm gì trong vài ngày đầu để nắm bắt codebase?</a></h3>
+      <details class="reveal">
+      <summary>Xem đáp án mẫu</summary>
+      <div class="model-answer">
+        <div class="answer-text">Trước hết mình dựng và chạy thử app trên máy để hình dung các luồng chính từ góc nhìn người dùng, rồi đọc <code>pubspec.yaml</code> để biết dự án đang dùng những package nào cho state management, điều hướng và gọi API. Tiếp theo mình xem <code>main.dart</code> và cấu hình router để lần theo cấu trúc thư mục, tìm một màn hình tương tự task được giao để học theo quy ước đặt tên, cách chia widget và dùng theme của team. Trong lúc đọc code, nếu gặp chỗ chưa hiểu mình tự tìm kiếm trong repo và thử khoanh vùng khoảng 15 đến 30 phút trước, sau đó gom các câu hỏi cụ thể kèm ngữ cảnh và file liên quan để hỏi mentor một lượt thay vì hỏi lặt vặt liên tục hoặc im lặng tự đoán sai.</div>
+        
+        
+      </div>
+    </details>
+    </li>
+  </ol>
+</section>
 <section id="quiz">
   <div class="section-head"><h2>Quiz trắc nghiệm Flutter Fresher</h2><a class="section-sub" href="../../../#/flutter/quiz?rank=fresher&amp;start=1">Làm quiz trong app →</a></div>
   <ul class="link-list">
@@ -1087,6 +1139,9 @@ flutter clean &amp;&amp; flutter pub <span class="tk-kw">get</span>      # khi b
     <li><a href="../../../s/fre-m68.html">App gọi API của server chạy trên máy dev bằng http://localhost:3000/api. Chạy trên iOS Simulator thì ổn, nhưng trên Android Emulator bị từ chối kết nối. Nguyên nhân và cách sửa là gì?</a> <span class="tag">Quiz</span></li>
     <li><a href="../../../s/fre-m69.html">Một team Flutter áp dụng mô hình MVVM: View là widget, ViewModel giữ state và logic, Repository lấy dữ liệu. Đoạn mô tả nào dưới đây đặt SAI chỗ?</a> <span class="tag">Quiz</span></li>
     <li><a href="../../../s/fre-m70.html">Trong PR đầu tiên của bạn, reviewer comment rằng tên hàm doIt() không rõ nghĩa, nhưng bạn thấy tên đó vẫn ổn. Cách phản hồi phù hợp nhất là gì?</a> <span class="tag">Quiz</span></li>
+    <li><a href="../../../s/fre-m71.html">Màn hình có tiêu đề AppBar(title: Text(&#39;Đăng nhập&#39;)) và một nút ElevatedButton(child: Text(&#39;Đăng nhập&#39;), ...). Khi chạy widget test với await tester.tap(find.text(&#39;Đăng nhập&#39;));, test báo lỗi Bad state: Too many elements. Cách sửa phù hợp nhất là gì?</a> <span class="tag">Quiz</span></li>
+    <li><a href="../../../s/fre-m72.html">Ở debug mode, khi bấm nút gọi đoạn code dưới đây thì điều gì xảy ra?</a> <span class="tag">Quiz</span></li>
+    <li><a href="../../../s/fre-m73.html">Một màn hình có ảnh banner ở trên và danh sách 2.000 sản phẩm ở dưới. Lập trình viên bọc cả hai trong SingleChildScrollView rồi đặt ListView.builder(shrinkWrap: true, physics: NeverScrollableScrollPhysics(), ...) thì thấy lúc mở màn hình bị khựng vài giây. Nguyên nhân chính là gì?</a> <span class="tag">Quiz</span></li>
   </ul>
 </section>
 </main>

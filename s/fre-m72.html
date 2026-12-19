@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ở debug mode, khi bấm nút gọi đoạn code dưới đây thì điều gì xảy ra? | Quiz Flutter Fresher</title>
+<meta name="description" content="Trong Dart, kiểu trả về void chấp nhận cả hàm trả về Future&lt;void&gt;, nên setState(() async { ... }) vẫn biên dịch được. Tuy nhiên khi bấm nút ở debug mode, set…">
+<link rel="canonical" href="https://trongmobile.github.io/flutter-prep/s/fre-m72.html">
+<meta name="theme-color" content="#0b1220">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mobile Interview">
+<meta property="og:title" content="Quiz Flutter Fresher: Ở debug mode, khi bấm nút gọi đoạn code dưới đây thì điều gì xảy ra?">
+<meta property="og:description" content="Câu trắc nghiệm 4 đáp án — bạn chọn đúng không? Làm thử và xem giải thích chi tiết.">
+<meta property="og:url" content="https://trongmobile.github.io/flutter-prep/s/fre-m72.html">
+<meta property="og:image" content="https://trongmobile.github.io/flutter-prep/assets/og-flutter.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="vi_VN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 3h10a5 5 0 0 1 5 5v5a5 5 0 0 1-5 5h-7l-4.2 3.4a.6.6 0 0 1-1-.47V17.6A5 5 0 0 1 2 13V8a5 5 0 0 1 5-5z' fill='%233fb8d6'/%3E%3Cpath d='M7.5 8l3 2.5-3 2.5M12.5 13h4' fill='none' stroke='%230b1220' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/styles.css">
+<script>try{var p=JSON.parse(localStorage.getItem("fip.prefs.v1")||"{}");if(p.theme==="light"||p.theme==="dark")document.documentElement.dataset.theme=p.theme}catch(e){}</script>
+<script data-goatcounter="https://interview.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://trongmobile.github.io/flutter-prep/"},{"@type":"ListItem","position":2,"name":"Câu hỏi phỏng vấn","item":"https://trongmobile.github.io/flutter-prep/phong-van/"},{"@type":"ListItem","position":3,"name":"Flutter","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/"},{"@type":"ListItem","position":4,"name":"Fresher","item":"https://trongmobile.github.io/flutter-prep/phong-van/flutter/fresher/"},{"@type":"ListItem","position":5,"name":"Ở debug mode, khi bấm nút gọi đoạn code dưới đâ…","item":"https://trongmobile.github.io/flutter-prep/s/fre-m72.html"}]}</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path class="brand-mark-bubble" d="M7 3h10a5 5 0 0 1 5 5v5a5 5 0 0 1-5 5h-7l-4.2 3.4a.6.6 0 0 1-1-.47V17.6A5 5 0 0 1 2 13V8a5 5 0 0 1 5-5z"/><path class="brand-mark-prompt" d="M7.5 8l3 2.5-3 2.5M12.5 13h4"/></svg>Interview</a>
+    <nav class="nav" aria-label="Câu hỏi phỏng vấn theo nền tảng">
+      <a href="../phong-van/flutter/" class="active" aria-current="page">Flutter</a>
+      <a href="../phong-van/android/">Android</a>
+      <a href="../phong-van/ios/">iOS</a>
+      <a href="../phong-van/react-native/">React Native</a>
+    </nav>
+    <div class="topbar-actions"><a class="btn btn-primary static-cta" href="../#/flutter">Mở app ôn luyện</a></div>
+  </div>
+</header>
+<main class="page static-page">
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="../">Trang chủ</a> <span class="crumb-sep">›</span> <a href="../phong-van/">Câu hỏi phỏng vấn</a> <span class="crumb-sep">›</span> <a href="../phong-van/flutter/">Flutter</a> <span class="crumb-sep">›</span> <a href="../phong-van/flutter/fresher/">Fresher</a> <span class="crumb-sep">›</span> <span aria-current="page">Ở debug mode, khi bấm nút gọi đoạn code dưới đâ…</span>
+</nav>
+
+<article class="card question-page rank-green">
+  <div class="quiz-tags"><span class="tag">Flutter</span><span class="rank-tag rank-green">Fresher</span><a class="tag" href="../phong-van/flutter/chu-de/state/">State Management</a><span class="tag">Quiz trắc nghiệm</span></div>
+  <h1 class="question-title">Ở debug mode, khi bấm nút gọi đoạn code dưới đây thì điều gì xảy ra?</h1>
+  
+  <pre class="code-block"><code><span class="tk-type">ElevatedButton</span>(
+  onPressed: () {
+    setState(() <span class="tk-kw">async</span> {
+      <span class="tk-kw">final</span> name = <span class="tk-kw">await</span> fetchUserName();
+      _userName = name;
+    });
+  },
+  child: <span class="tk-kw">const</span> <span class="tk-type">Text</span>(<span class="tk-str">&#39;Tải tên&#39;</span>),
+ )</code></pre>
+    <ol class="options static-options">
+      <li class="opt"><span class="opt-key">A</span><span class="opt-text">Báo lỗi biên dịch ngay vì <code>VoidCallback</code> không chấp nhận một hàm có từ khoá <code>async</code> bên trong</span></li>
+      <li class="opt"><span class="opt-key">B</span><span class="opt-text">Hoạt động bình thường: <code>setState</code> chờ <code>fetchUserName()</code> xong rồi mới gọi <code>build</code> cập nhật giao diện</span></li>
+      <li class="opt"><span class="opt-key">C</span><span class="opt-text">Không báo lỗi nhưng giao diện không bao giờ đổi vì <code>await</code> làm dừng luồng vẽ của Flutter</span></li>
+      <li class="opt"><span class="opt-key">D</span><span class="opt-text">Biên dịch được nhưng ném <code>FlutterError</code> lúc chạy vì callback của <code>setState</code> không được là <code>async</code></span></li>
+    </ol>
+    <details class="reveal">
+      <summary>Xem đáp án</summary>
+      <div class="explain ok"><strong>Đáp án đúng: D</strong><div>Trong Dart, kiểu trả về <code>void</code> chấp nhận cả hàm trả về <code>Future&lt;void&gt;</code>, nên <code>setState(() async { ... })</code> vẫn biên dịch được. Tuy nhiên khi bấm nút ở debug mode, <code>setState</code> kiểm tra giá trị trả về của callback và ném <code>FlutterError</code> (<code>setState() callback argument returned a Future</code>) vì <code>setState</code> chỉ dùng để đánh dấu widget cần dựng lại một cách đồng bộ, không chờ thao tác bất đồng bộ. Cách viết đúng là đưa <code>async</code>/<code>await</code> ra ngoài (<code>onPressed: () async</code>), đợi <code>fetchUserName()</code> xong, kiểm tra <code>if (!mounted) return;</code> rồi mới gọi <code>setState(() =&gt; _userName = name);</code>. Hai nhận định cho rằng nó báo lỗi compile hoặc chờ xong mới <code>build</code> đều hiểu nhầm cơ chế này, còn <code>await</code> cũng không làm đứng luồng vẽ.</div></div>
+      <p class="doc-link"><a href="https://api.flutter.dev/flutter/widgets/State/setState.html" target="_blank" rel="noopener">Đọc thêm trong tài liệu · api.flutter.dev ↗</a></p>
+    </details>
+  <div class="btn-row"><a class="btn btn-primary" href="../#/q/fre-m72">Luyện câu này trong app</a></div>
+</article>
+<nav class="pager" aria-label="Câu trước, câu sau">
+  <a href="../s/fre-m71.html"><span class="muted small">← Câu trước</span><span>Màn hình có tiêu đề AppBar(title: Text(&#39;Đăng nhập&#39;)) và một nút ElevatedButton(…</span></a>
+  <a class="pager-next" href="../s/fre-m73.html"><span class="muted small">Câu sau →</span><span>Một màn hình có ảnh banner ở trên và danh sách 2.000 sản phẩm ở dưới. Lập trình…</span></a>
+</nav>
+<section class="card next-steps">
+  <h2>Ôn tiếp Flutter Fresher</h2>
+  <div class="btn-row">
+    <a class="btn btn-rank rank-green" href="../phong-van/flutter/fresher/">Tất cả câu hỏi Flutter Fresher</a>
+    <a class="btn btn-ghost" href="../#/flutter/quiz?rank=fresher&amp;start=1">Quiz Fresher 10 câu</a>
+    <a class="btn btn-ghost" href="../#/flutter/interview">Phỏng vấn thử</a>
+  </div>
+</section>
+<section>
+  <div class="section-head"><h2>Cùng chủ đề State Management</h2><a class="section-sub" href="../phong-van/flutter/chu-de/state/">Xem tất cả →</a></div>
+  <ul class="link-list">
+    <li><a href="../s/fre-q32.html">setState làm gì? Nếu đổi giá trị biến mà không gọi setState thì chuyện gì xảy ra?</a> <span class="rank-tag rank-green">Fresher</span></li>
+    <li><a href="../s/fre-q33.html">Hot reload, hot restart và chạy lại app (full restart) khác nhau thế nào?</a> <span class="rank-tag rank-green">Fresher</span></li>
+    <li><a href="../s/fre-m37.html">Bấm nút dưới đây 3 lần (không có gì khác khiến widget rebuild). Chữ trên nút hiển thị gì?</a> <span class="rank-tag rank-green">Fresher</span> <span class="tag">Quiz</span></li>
+    <li><a href="../s/fre-m38.html">Bạn sửa giá trị khởi tạo trong initState() (ví dụ count = 10 thay vì 0) rồi hot reload, nhưng màn hình không đổi. Vì sao?</a> <span class="rank-tag rank-green">Fresher</span> <span class="tag">Quiz</span></li>
+    <li><a href="../s/fre-m45.html">CategoryFilter và ProductList là hai widget anh em, cùng cần giá trị selectedCategory. Khi chưa dùng package quản lý state nào, cách làm đúng là gì?</a> <span class="rank-tag rank-green">Fresher</span> <span class="tag">Quiz</span></li>
+    <li><a href="../s/fre-m53.html">Ở debug mode, khi bấm nút dưới đây thì điều gì xảy ra?</a> <span class="rank-tag rank-green">Fresher</span> <span class="tag">Quiz</span></li>
+  </ul>
+</section>
+</main>
+<footer class="footer">
+  <p>Flutter · Android · iOS · React Native — câu hỏi phỏng vấn, flashcard, quiz &amp; phỏng vấn thử theo rank</p>
+  <p><a href="../phong-van/">Câu hỏi phỏng vấn</a> · <a href="../#/">Ôn luyện miễn phí</a> · <a href="../#/community">Cộng đồng &amp; góp ý</a> · <a href="../quyen-rieng-tu/">Quyền riêng tư</a></p>
+</footer>
+</body>
+</html>
